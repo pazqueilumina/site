@@ -1,5 +1,7 @@
 # Continuidade do projeto — Paz que Ilumina
 
+> **Protocolo obrigatório de leitura (28/11/2026):** em novos chats, obtenha o documento completo no GitHub, fixando o HEAD consultado. Divida o conteúdo em blocos sequenciais de até 15.000 caracteres (reduza se necessário), com intervalos numerados, sem lacunas. Leia todos os blocos, confira o comprimento total e não declare leitura integral se houver truncamento ou partes não consultadas. Decisões recentes prevalecem sobre registros históricos conflitantes; confira o código atual. O chat do site é separado do chat de cursos; não alterar o repositório privado pazqueilumina/cursos nem sua infraestrutura. Não é necessário ler documentação exclusiva de cursos para tarefas do site. Preserve todas as demais regras e confirme o deploy separadamente do commit.
+
 > **Atualizado em:** 23/11/2026 — passagem de contexto após o deploy da segunda revisão de impressão do Relatório Administrativo  
 > **Último commit de código verificado antes desta atualização documental:** `973e0bab6dcc855b4c93a51eb9bf59e2c34b8e5c` (**Cloudflare Pages: sucesso**). O commit de atualização deste próprio documento será posterior.  
 > **Repositório:** https://github.com/pazqueilumina/site  
