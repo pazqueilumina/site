@@ -66,7 +66,7 @@ export async function onRequestPost({env,request}){
  if(!(request.headers.get('Content-Type')||'').toLowerCase().startsWith('application/json'))return respond({message:'Formato inválido.'},415);
  const raw=await request.text();if(raw.length>1024)return respond({message:'Solicitação muito grande.'},413);
  let b;try{b=JSON.parse(raw);}catch{return respond({message:'Dados inválidos.'},400);}
- if(!TYPES.includes(b?.kind))return respond({message:'Tipo inválido.'},400);
+ if(b?.action!=='testBatch'&&!TYPES.includes(b?.kind))return respond({message:'Tipo inválido.'},400);
  const db=env.EMAIL_DB;if(!db?.prepare)return respond({message:'Banco não configurado.'},503);
  try{
   const names=await tables(db),st=await state(db,names);if(!st.active)return respond({message:'Worker de Comunicação não está conectado ou está desatualizado.'},503);
@@ -76,13 +76,17 @@ export async function onRequestPost({env,request}){
    if(result.meta?.changes!==1)return respond({message:'Configuração não encontrada.'},409);
    return respond({status:'ok',message:'Configuração salva. A próxima execução usará a nova situação.'});
   }
-  if(b.action==='test'&&b.confirm===true){
+  if(['test','testBatch'].includes(b.action)&&b.confirm===true){
+   const kinds=b.action==='test'?[b.kind]:b.kinds;
+   if(!Array.isArray(kinds)||kinds.length<1||kinds.length>6||new Set(kinds).size!==kinds.length||!kinds.every(k=>TYPES.includes(k)))return respond({message:'Seleção de modelos inválida.'},400);
    const email=String(b.email||'').trim().toLowerCase();
    if(email.length>254||!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(email))return respond({message:'E-mail de teste inválido.'},400);
-   const id=crypto.randomUUID(),since=new Date(Date.now()-3600000).toISOString();
-   const r=await db.prepare("INSERT INTO pqi_comm_tests(id,kind,email,status,created_at,updated_at) SELECT ?,?,?,'queued',?,? WHERE (SELECT COUNT(*) FROM pqi_comm_tests WHERE created_at>=?)<6 AND NOT EXISTS(SELECT 1 FROM pqi_comm_tests WHERE status IN ('queued','sending'))").bind(id,b.kind,email,now,now,since).run();
-   if(r.meta?.changes!==1)return respond({message:'Já existe um teste em andamento ou o limite de seis testes por hora foi atingido.'},429);
-   return respond({status:'ok',id,message:'Teste enfileirado. Confira o resultado no histórico após o próximo cron.'},202);
+   const ids=kinds.map(()=>crypto.randomUUID()),since=new Date(Date.now()-3600000).toISOString();
+   const values=kinds.map(()=>"(?,?,?,'queued',?,?)").join(',');
+   const args=kinds.flatMap((kind,i)=>[ids[i],kind,email,now,now]);
+   const r=await db.prepare("WITH jobs(id,kind,email,status,created_at,updated_at) AS (VALUES "+values+") INSERT INTO pqi_comm_tests(id,kind,email,status,created_at,updated_at) SELECT id,kind,email,status,created_at,updated_at FROM jobs WHERE (SELECT COUNT(*) FROM pqi_comm_tests WHERE created_at>=?)+?<=6 AND (SELECT COUNT(*) FROM pqi_comm_tests WHERE status IN ('queued','sending'))+?<=6").bind(...args,since,kinds.length,kinds.length).run();
+   if(r.meta?.changes!==kinds.length)return respond({message:'Limite de seis testes por hora ou seis pendentes atingido. Reduza a seleção ou aguarde.'},429);
+   return respond({status:'ok',ids,message:kinds.length+' teste(s) na fila. Confira o histórico após o próximo cron.'},202);
   }
   return respond({message:'Ação inválida.'},400);
  }catch(e){console.error('Falha na operação de Comunicação.');return respond({message:'Não foi possível executar a operação.'},503);}
