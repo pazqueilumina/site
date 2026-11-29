@@ -1438,3 +1438,10 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 29/11/2026 — Refinamento visual dos testes em lote (autorizado)
 
 - Modal Comunicação segue identidade administrativa: largura máxima 640px, cantos arredondados, fundo escurecido, título Georgia, botões existentes e campo de e-mail estilizado; opções em duas colunas no desktop e uma no celular. Selecionar/desmarcar todos, contador dinâmico, botão principal desativado sem seleção e fechamento por X ou Cancelar. Cache-busting CSS/JS. Nenhuma alteração na API, fila, Worker, cotas ou agendamentos. Sintaxe JS e vínculos dos controles verificados; inspeção visual em produção pendente. Ponto de retorno `076845894a5f326576450bcf8d365ac96ee7b725`.
+
+
+## 29/11/2026 — Comunicação: refinamento dos cartões (autorizado)
+
+- Horários do painel formatados centralmente em Brasília: 0h50min, 9h, 8h15min, 19h30min e 20h; datas preservadas. Aplica-se também ao histórico e indicadores que utilizam `when`.
+- Metadados dos modelos em fonte 10px, cinza discreto, sem negrito. Botão “Ver modelo” sem “/ teste”, preservando o envio de teste dentro da prévia. Ações em duas colunas alinhadas, com altura de cartões uniforme na mesma linha. Descrição da agenda semanal passa a “inscritos ativos”, sem modificar o filtro interno `weekly_opt_in`, consentimento ou destinatários.
+- Cache-busting JS/CSS; sete testes do formatador e sintaxe aprovados. Conferência visual em produção pendente. Nenhuma alteração no Worker, D1, API, cotas ou agendamentos. Ponto de retorno `fcd5304a701e2758a54665ae43d62454784f82a7`.
