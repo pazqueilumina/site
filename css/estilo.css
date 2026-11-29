@@ -1511,12 +1511,12 @@ body[data-page="inicio"] .hero-conteudo { display: none; }
 @media(max-width:650px){.filtro-agenda-publica{grid-template-columns:1fr;padding:14px}.filtro-agenda-botoes{justify-content:space-between;flex-wrap:wrap}.filtro-agenda-botoes button{flex:1}}
 
 /* ============ VÍDEOS: SHORTS EM CARTÕES CIRCULARES ============
-   Seis vídeos por linha em desktop, grade alinhada à esquerda.
+   Cinco vídeos por linha em desktop, grade alinhada à esquerda.
    Aro discreto e cartão leve delimitam cada Short sem transformar
    a miniatura em um cartão retangular de imagem. */
 body[data-page="videos"] .grade-cartoes {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
   width: 100%;
   max-width: none;
   margin-left: 0;
@@ -1525,8 +1525,11 @@ body[data-page="videos"] .grade-cartoes {
 body[data-page="videos"] .cartao-short {
   background: #ffffff;
   border: 1px solid #e5e3df;
-  border-radius: 18px;
-  box-shadow: 0 3px 11px rgba(18, 37, 63, .075);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(18, 37, 63, .055);
+  display:flex;
+  flex-direction:column;
+  min-height: 225px;
   overflow: visible;
 }
 body[data-page="videos"] .cartao-short:hover {
@@ -1535,22 +1538,22 @@ body[data-page="videos"] .cartao-short:hover {
 }
 body[data-page="videos"] .cartao-short .short-miniatura-link {
   display: block;
-  padding-top: 14px;
+  padding-top: 18px;
   overflow: visible;
 }
 body[data-page="videos"] .cartao-short .miniatura {
   --short-thumb-zoom: 1.72;
   aspect-ratio: 1 / 1;
-  width: calc(100% - 18px);
+  width: clamp(76px, 44%, 106px);
   height: auto;
   max-height: none;
   margin: 0 auto;
   border-radius: 50%;
-  border: 4px solid #fff;
+  border: 2px solid #fff;
   outline: 1px solid #d9e2ec;
   overflow: hidden;
   background: #192437;
-  box-shadow: 0 4px 12px rgba(21, 35, 58, .16);
+  box-shadow: 0 2px 6px rgba(21, 35, 58, .10);
 }
 body[data-page="videos"] .cartao-short .thumb-img {
   object-fit: cover;
@@ -1566,20 +1569,34 @@ body[data-page="videos"] .cartao-short .short-miniatura-link:hover .miniatura {
   box-shadow: 0 5px 16px rgba(21, 35, 58, .25);
 }
 body[data-page="videos"] .cartao-short .cartao-corpo {
-  padding: 13px 12px 14px;
-  gap: 12px;
-  min-height: 146px;
+  padding: 10px 14px 12px;
+  gap: 9px;
+  min-height: 0;
+  flex: 1;
+  display:flex;
+  flex-direction:column;
 }
 body[data-page="videos"] .cartao-short h3 {
-  font-family: var(--fonte-sans);
-  font-size: 13.5px;
-  font-weight: 650;
-  line-height: 1.35;
-  color: var(--navy);
+  font-family: var(--fonte-serif, Georgia, serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #344b63;
+  text-align: center;
+  margin: 0;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  overflow-wrap: anywhere;
 }
 body[data-page="videos"] .cartao-short .cartao-rodape {
   gap: 8px;
+  justify-content: center;
+  border-top: 1px solid #e5eaf0;
+  padding-top: 9px;
+  margin-top: auto;
 }
+body[data-page="videos"] .cartao-short .cartao-rodape .link-icone{font-size:12px;font-weight:500;}
 body[data-page="videos"] .cartao-short .etiqueta-short {
   text-transform: none;
   letter-spacing: .15px;
@@ -1595,7 +1612,8 @@ body[data-page="videos"] .cartao-short .etiqueta-short {
 }
 @media (max-width: 600px) {
   body[data-page="videos"] .grade-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  body[data-page="videos"] .cartao-short .cartao-corpo { padding: 10px; gap: 9px; min-height: 110px; }
+  body[data-page="videos"] .cartao-short .cartao-corpo { padding: 9px 10px 10px; gap: 8px; min-height: 0; }
+  body[data-page="videos"] .cartao-short { min-height: 190px; }
   body[data-page="videos"] .cartao-short h3 { font-size: 12.5px; }
   body[data-page="videos"] .cartao-short .cartao-rodape { flex-wrap: wrap; row-gap: 6px; }
   body[data-page="videos"] .cartao-short .short-miniatura-link { padding-top: 10px; }

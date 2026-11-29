@@ -795,7 +795,7 @@ function cartaoShort(s, i) {
     '<div class="cartao-corpo">' +
     "<h3>" + escapar(s.t) + "</h3>" +
     '<div class="cartao-rodape">' +
-    '<span class="etiqueta etiqueta-short">Short</span>' +
+    (document.body.dataset.page === "videos" ? "" : '<span class="etiqueta etiqueta-short">Short</span>') +
     '<a class="link-icone" href="' + escapar(link) + '"' + atributosEventoMidia("short", s) + ' target="_blank" rel="noopener">Assistir ' + icone("externo") + "</a>" +
     "</div></div></article>"
   );
