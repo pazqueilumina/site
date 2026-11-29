@@ -1382,6 +1382,29 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0081",
+      "titulo": "A Bênção da Dor",
+      "ativo": true,
+      "eventoId": "evt-0015",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-11-28",
+      "dataAproximada": false,
+      "youtubeId": "ZgrIII7edtM",
+      "serie": "temas",
+      "centroId": "grupo-espirita-saint-germain",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "publicacoes": {
+        "video": "2026-11-29T17:26:27.312Z"
+      }
     }
   ]
 }
