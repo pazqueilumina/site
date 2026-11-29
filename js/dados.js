@@ -175,7 +175,7 @@ const DADOS = {
       "id": "evt-8130b672-8317-4a3a-bc3c-8294db4ac426",
       "data": "2026-01-20",
       "horario": "20:00",
-      "titulo": "Eurípedes, o trabalhador da primeira hora.",
+      "titulo": "Eurípedes, o trabalhador da primeira hora",
       "local": "Consolador - Comunidade Espírita Cristã",
       "localId": "consolador-comunidade-espirita-crista"
     },
@@ -183,7 +183,7 @@ const DADOS = {
       "id": "evt-3f3758d4-293a-4ad3-b50e-d8f25d657092",
       "data": "2026-01-23",
       "horario": "19:30",
-      "titulo": "Eurípedes, o trabalhador da primeira hora.",
+      "titulo": "Eurípedes, o trabalhador da primeira hora",
       "local": "Grupo Espírita Fonte Viva",
       "localId": "grupo-espirita-fonte-viva"
     },
