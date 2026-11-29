@@ -103,10 +103,14 @@
     {
       "id": "grupo-espirita-yvonne-pereira",
       "nome": "Grupo Espírita Yvonne Pereira",
-      "endereco": "Travessa Coelho Gomes, casa 6",
+      "endereco": "Travessa Coelho Gomes, Casa 6",
       "bairro": "Icaraí",
       "cidade": "Niterói",
-      "uf": "RJ"
+      "uf": "RJ",
+      "latitude": "-22.9040779",
+      "longitude": "-43.1142033",
+      "verificacaoCoordenadas": "conferido",
+      "verificacaoEndereco": "responsavel"
     },
     {
       "id": "lar-de-frei-luiz",
