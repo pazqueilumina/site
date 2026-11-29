@@ -359,6 +359,7 @@ function renderPending(palestras,agenda,emails,locais,acervo){
   if(missingAudio)rows.push([missingAudio+' apresentações sem MP3','warn','/admin/palestras.html']);
   if(missingVideo)rows.push([missingVideo+' apresentações sem vídeo','warn','/admin/palestras.html']);
  }else rows.push(['Acervo indisponível no momento','warn','/admin/palestras.html']);
+ if(palestras&&agenda){const checks=[['semAgenda','palestras sem vínculo na Agenda','warn'],['dataAproximada','palestras com data aproximada','warn'],['vinculoProblema','palestras com vínculo inválido ou divergência de data','danger']];for(const [key,label,tone] of checks){const n=palestras.filter(p=>key==='dataAproximada'?p.dataAproximada===true:key==='vinculoProblema'?['vinculoInvalido','divergenciaData'].includes(situacaoVinculoAgenda(p,agenda)):situacaoVinculoAgenda(p,agenda)===key).length;if(n)rows.push([n+' '+label,tone,'/admin/palestras.html?filtro='+key]);}const missing=eventosSemAcervo(agenda,palestras,todayISO()).length;if(missing)rows.push([missing+' eventos passados sem apresentação vinculada','warn','/admin/agenda.html?filtro=semAcervo']);}
  if(locais){
   const semCoordenadas=locais.filter(l=>!l.latitude||!l.longitude).length;
   if(semCoordenadas)rows.push([semCoordenadas+' '+(semCoordenadas===1?'local sem coordenadas cadastradas':'locais sem coordenadas cadastradas'),'warn','/admin/locais.html']);

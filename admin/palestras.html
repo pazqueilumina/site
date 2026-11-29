@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="same-origin">
   <title>Palestras | Administração</title>
-  <link rel="stylesheet" href="/admin/admin.css?v=menu-20261129b">
+  <link rel="stylesheet" href="/admin/admin.css?v=vinculos-20261129">
   <link rel="stylesheet" href="/admin/palestras.css?v=sete-indicadores-20261124">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
-  <script defer src="/admin/palestras.js?v=titlecase-20261129"></script>
+  <script defer src="/js/vinculos-agenda.js?v=1"></script>
+  <script defer src="/admin/palestras.js?v=vinculos-20261129"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -41,7 +42,7 @@
         <div class="cartao-cabecalho"><div><h2 id="tituloAcervo">Acervo</h2><p>Selecione uma palestra para editar.</p></div><div class="acoes-acervo"><button id="exportarPdfP" class="botao secundario" type="button" title="Imprimir as palestras exibidas" aria-label="Exportar PDF das palestras exibidas">↓ PDF</button><button id="exportarFiltradoP" class="botao secundario" type="button" title="Baixar CSV das palestras exibidas (filtro, busca e ordem)" aria-label="Baixar CSV das palestras exibidas">↓ CSV</button></div></div>
         <div class="filtros">
           <label class="campo-busca"><span class="sr-only">Buscar palestra</span><input id="buscaP" type="search" placeholder="Título ou ID…"></label>
-          <select id="filtroP" aria-label="Filtrar palestras"><option value="todos">Todas</option><option value="ativas">Ativas</option><option value="inativas">Inativas</option><option value="semAudio">Sem áudio</option><option value="semPdf">Sem PDF</option><option value="pdfPendente">PDF pendente</option><option value="naoUtiliza">Não utiliza apresentação</option><option value="materialNaoInformado">Material não informado</option></select>
+          <select id="filtroP" aria-label="Filtrar palestras"><option value="todos">Todas</option><option value="ativas">Ativas</option><option value="inativas">Inativas</option><option value="semAudio">Sem áudio</option><option value="semPdf">Sem PDF</option><option value="pdfPendente">PDF pendente</option><option value="naoUtiliza">Não utiliza apresentação</option><option value="materialNaoInformado">Material não informado</option><option value="comAgenda">Com vínculo na Agenda</option><option value="semAgenda">Sem vínculo na Agenda</option><option value="dataAproximada">Data aproximada</option><option value="vinculoProblema">Vínculo inválido ou divergência</option><option value="divergenciaData">Divergência de data</option></select>
           <button id="ordenarP" class="botao-ordenacao" type="button" aria-pressed="false" aria-label="Mais antigas primeiro. Clique para mostrar as mais recentes primeiro." title="Mais antigas primeiro. Clique para mostrar as mais recentes primeiro.">↑↓</button>
         </div>
         <div id="listaP" class="lista-eventos" aria-label="Lista de palestras"></div>
@@ -58,11 +59,10 @@
           <div class="cartao-cabecalho"><div><h2 id="tituloP">Nova palestra</h2></div></div>
           <form id="formP">
             <label>ID permanente<input id="pid" readonly placeholder="Gerado automaticamente"></label>
-            <label>Título *<input id="titulo" maxlength="300" required></label>
-            <label>Vincular a um evento da Agenda (opcional)
+            <label>Evento da Agenda (preferencial)
               <select id="eventoId"><option value="">Sem vínculo com a Agenda</option></select>
             </label>
-            <p class="ajuda ajuda-vinculo">Use a data, o horário e o local do evento da <a href="/admin/agenda.html">Agenda</a>.</p>
+            <p class="ajuda ajuda-vinculo">Selecione primeiro o evento publicado na Agenda. O acervo histórico pode permanecer sem vínculo durante a regularização. <button type="button" id="criarEventoHistorico" class="botao discreto">Criar evento retroativo na Agenda ↗</button></p><label>Título *<input id="titulo" maxlength="300" required></label>
             <div id="resumoEvento" class="resumo-evento" hidden>
               <strong>Informações do evento na Agenda</strong>
               <p id="dadosEvento"></p>

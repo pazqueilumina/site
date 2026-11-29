@@ -2,7 +2,7 @@
 const API = '/api/admin/agenda';
 const $ = id => document.getElementById(id);
 const campos = ['data', 'horario', 'titulo', 'local', 'link'];
-const estado = { agenda: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, sequencia: 0, ordemDesc: false, importacao: null, locais: [], relatorioCsv: null };
+const estado = { agenda: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, sequencia: 0, ordemDesc: false, importacao: null, locais: [], relatorioCsv: null, acervo:null };
 function normalizarLocalIdentidade(valor) {
   return String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
 }
@@ -67,6 +67,7 @@ function renderizar() {
   const filtrados = estado.agenda.filter(e => {
     if (filtro === 'futuros' && e.data < hoje) return false;
     if (filtro === 'passados' && e.data >= hoje) return false;
+    if(filtro==='semAcervo'&&(!estado.acervo||e.data>=hoje||estado.acervo.some(p=>p.ativo!==false&&p.eventoId&&p.eventoId===e.id)))return false;
     return correspondeBuscaAgenda(e, busca, localDoEvento(e));
   });
   // Inverter apenas a apresentação, sem alterar os registros ou o estado de publicação.
@@ -90,6 +91,7 @@ function renderizar() {
     const titulo=document.createElement('strong');titulo.textContent=formatarTituloSite(e.titulo);
     const info=document.createElement('span');info.textContent=`${horarioAgendaVisivel(e.horario)} · ${String(e.local||'').replace(/you\s*tube/gi,'You Tube')}`;
     corpo.append(titulo,info);
+    if(filtro==='semAcervo'){const status=document.createElement('span');status.textContent='Sem apresentação vinculada';status.className='vinculo-agenda-status semAgenda';corpo.append(status);}
     if(contagens.get(chaveCompromisso(e,estado.locais))>1){const aviso=document.createElement('span');aviso.textContent='⚠ Evento duplicado';aviso.style.color='#a53a31';corpo.append(aviso);}
     const seta=document.createElement('span');seta.className='evento-seta';seta.textContent='›';
     b.append(data,corpo,seta);b.addEventListener('click',()=>selecionar(e._key));lista.append(b);
@@ -165,7 +167,8 @@ async function carregar() {
     if(!Array.isArray(data.agenda)||!data.sha)throw new Error('A resposta da agenda está incompleta.');
     estado.agenda=data.agenda.map(e=>({...e,_key:chave()}));estado.sha=data.sha;estado.alterado=false;estado.formularioAlterado=false;cancelarImportacaoCsv();
     await carregarLocais();
-    formularioEmBranco();
+    try{const r=await fetch('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const p=await r.json();if(!r.ok||!Array.isArray(p.dados?.palestras))throw Error('Acervo indisponível');estado.acervo=p.dados.palestras;}catch{estado.acervo=null;}
+    formularioEmBranco();const q=new URLSearchParams(location.search);if(q.get('filtro')==='semAcervo'){if(estado.acervo){$('filtro').value='semAcervo';renderizar();}else mensagem('Acervo indisponível; não foi possível conferir vínculos.','alerta');}if(q.get('novo')==='1'){if(q.get('titulo'))$('titulo').value=q.get('titulo').slice(0,180);$('data').value=/^\d{4}-\d{2}-\d{2}$/.test(q.get('data')||'')?q.get('data'):'';const local=estado.locais.find(l=>l.id===q.get('centro'));if(local)$('local').value=local.nome;atualizarAvisoLocal();estado.formularioAlterado=true;}
   }catch(e){mensagem('Não foi possível abrir a agenda: '+e.message,'erro');$('listaEventos').textContent='Verifique a configuração do Cloudflare Access e do token do GitHub.';}
 }
 async function publicar() {
