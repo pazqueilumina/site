@@ -2,7 +2,7 @@ function normalizarTituloVinculo(s){
  return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 }
 function sugerirVinculosAgenda(p,agenda,acervo=[]){
- if(!Array.isArray(agenda)||p.eventoId)return [];
+ if(!Array.isArray(agenda)||p.eventoId||p.situacaoAgenda==='online')return [];
  const norm=normalizarTituloVinculo,titulo=norm(p.titulo);
  if(!titulo)return [];
  const ocupados=new Set(acervo.filter(x=>x.pid!==p.pid&&x.ativo!==false&&x.eventoId).map(x=>x.eventoId));
@@ -19,6 +19,7 @@ function sugerirVinculosAgenda(p,agenda,acervo=[]){
  }).sort((a,b)=>b.score-a.score||a.distancia-b.distancia||a.evento.data.localeCompare(b.evento.data));
 }
 function situacaoVinculoAgenda(p,agenda,acervo=[]){
+ if(!p.eventoId&&p.situacaoAgenda==='online')return 'online';
  if(!Array.isArray(agenda))return 'indisponivel';
  if(!p.eventoId)return sugerirVinculosAgenda(p,agenda,acervo).length?'possivelAgenda':'semAgenda';
  const e=agenda.find(x=>x.id===p.eventoId);

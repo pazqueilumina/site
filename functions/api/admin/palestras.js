@@ -20,6 +20,8 @@ export async function onRequestPut({request,env}){
  if(!/^[a-f0-9]{40}$/.test(payload?.sha||''))return resp({erro:'Versão inválida.'},400);
  try{validarCadastro(payload.dados);}catch(e){return resp({erro:e.message},400);}
  try{const atual=await lerArquivo(env.GITHUB_TOKEN,branchDaRequisicao(request,env));if(atual.sha!==payload.sha)return resp({erro:'Cadastro alterado por outra operação. Recarregue.'},409);
+ const anteriores=new Map(atual.dados.palestras.map(p=>[p.pid,p]));
+ for(const p of payload.dados.palestras){const anterior=anteriores.get(p.pid);if(!p.data&&(!anterior||anterior.data))return resp({erro:'Data da apresentação obrigatória em '+p.pid},400);}
  registrarPublicacoesPalestras(payload.dados,atual.dados);
  validarCadastro(payload.dados);
  const resultado=await gravarArquivo(env.GITHUB_TOKEN,payload.dados,atual.sha,branchDaRequisicao(request,env));return resp({ok:true,...resultado,aviso:'Cadastro enviado ao GitHub. Aguarde o deploy do Cloudflare.'});

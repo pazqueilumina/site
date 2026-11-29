@@ -29,16 +29,24 @@ function boundaries(){
  const days=Number(k)||30,start=midnight(now);start.setDate(start.getDate()-(days-1));return [start,now];
 }
 const filtered=()=>{const [a,b]=boundaries();return records.filter(p=>p.when&&p.when>=a&&p.when<=b);};
+function modalidadeApresentacao(p){
+ if(p.situacaoAgenda==='online'&&!p.eventoId)return 'online';
+ const local=String([p.centroId,p.localAgenda,p.endereco].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(/\b(online|on.line|you\s*tube|instagram|web.radio|webradio|live)\b/.test(local))return 'online';
+ if(p.centroId||p.localAgenda)return 'presencial';
+ return 'indefinida';
+}
+
 function consolidarAtividades(presentations,agenda,now){
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const past=e=>e.data<now.date||(e.data===now.date&&e.horario<=now.time);
  const months=new Set(agenda.map(e=>e.data.slice(0,7))),used=new Set(),linked=new Map();
  for(const e of agenda){const exact=presentations.filter(p=>e.id&&p.eventoId===e.id);if(exact.length===1){linked.set(e,exact[0]);used.add(exact[0]);}}
- const candidates=(e,p)=>!p.eventoId&&norm(e.titulo)===norm(p.titulo)&&e.data===p.data&&!!e.localId&&e.localId===p.centroId;
+ const candidates=(e,p)=>p.situacaoAgenda!=='online'&&!p.eventoId&&norm(e.titulo)===norm(p.titulo)&&e.data===p.data&&!!e.localId&&e.localId===p.centroId;
  for(const e of agenda){if(linked.has(e))continue;const matches=presentations.filter(p=>!used.has(p)&&candidates(e,p));if(matches.length===1&&agenda.filter(x=>candidates(x,matches[0])).length===1){linked.set(e,matches[0]);used.add(matches[0]);}}
  const tipo=t=>/^programa\b/.test(norm(t))?'programa':/^live\b/.test(norm(t))?'live':'palestra';
- const records=agenda.filter(past).map(e=>{const p=linked.get(e);return {...(p||{}),titulo:e.titulo,data:e.data,when:date(e.data),horario:e.horario,centroId:e.localId||p?.centroId||'',localAgenda:e.local,eventoId:e.id||'',seconds:p?duration(p.duracao):null,approx:false,agendaOnly:!p,agendaLinked:!!p,tipo:tipo(e.titulo),source:'agenda'};});
- for(const p of presentations){if(used.has(p)||!date(p.data)||p.data>now.date||months.has(p.data.slice(0,7)))continue;records.push({...p,when:date(p.data),seconds:duration(p.duracao),approx:!!p.dataAproximada,tipo:tipo(p.titulo),source:'acervo'});}
+ const records=agenda.filter(past).map(e=>{const p=linked.get(e);return {...(p||{}),titulo:e.titulo,data:e.data,when:date(e.data),horario:e.horario,centroId:e.localId||p?.centroId||'',localAgenda:e.local,endereco:e.endereco,eventoId:e.id||'',seconds:p?duration(p.duracao):null,approx:false,agendaOnly:!p,agendaLinked:!!p,tipo:tipo(e.titulo),source:'agenda'};});
+ for(const p of presentations){if(used.has(p)||!date(p.data)||p.data>now.date||(p.situacaoAgenda!=='online'&&months.has(p.data.slice(0,7))))continue;records.push({...p,when:date(p.data),seconds:duration(p.duracao),approx:!!p.dataAproximada,tipo:tipo(p.titulo),source:'acervo'});}
  const reverse=new Map([...linked].map(([e,p])=>[p,e]));
  const materials=presentations.flatMap(p=>{const e=reverse.get(p);if(e&&!past(e))return [];const d=e?e.data:p.data;if(!date(d)||d>now.date)return [];return [{...p,data:d,when:date(d),seconds:duration(p.duracao),approx:e?false:!!p.dataAproximada,localAgenda:e?.local,centroId:e?.localId||p.centroId||''}];});
  return {records,materials};
@@ -48,7 +56,7 @@ const seconds=items=>items.reduce((n,p)=>n+(p.seconds||0),0);
 const knownSeconds=items=>items.filter(p=>p.seconds!==null);
 const total=items=>knownSeconds(items).length?hm(seconds(items)):'—';
 const unique=(items,key)=>new Set(items.map(p=>p[key]).filter(Boolean)).size;
-const hasCentre=p=>!!p.centroId;
+const hasCentre=p=>!!p.centroId&&modalidadeApresentacao(p)==='presencial';
 const displayPlatform=s=>String(s||'').replace(/you\s*tube/gi,'You Tube').replace(/\b(You Tube|Instagram)\s*\(online\)/gi,'$1');
 const centreName=p=>displayPlatform(p.localAgenda||(!p.centroId?'Centro Espírita não informado':p.centroId==='youtube'?'You Tube':places.get(p.centroId)||p.centroId));
 function countBy(items,key){const m=new Map();for(const p of items){const k=typeof key==='function'?key(p):p[key];m.set(k,(m.get(k)||0)+1);}return [...m.entries()].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]),'pt-BR'));}
@@ -857,6 +865,18 @@ function renderJourneyMap(trips){
  }
 }
 
+let modalidadeFiltro='';
+function renderModalidades(items){
+ const host=clear('modalidades'),counts={presencial:0,online:0,indefinida:0};for(const p of items)counts[modalidadeApresentacao(p)]++;
+ const grid=el('div',null,'speaker-modalidades-grid');
+ for(const [key,label] of [['presencial','Presenciais'],['online','On-line']]){
+  const btn=el('button',null,'speaker-modalidade '+key);btn.type='button';btn.setAttribute('aria-pressed',String(modalidadeFiltro===key));const pct=items.length?100*counts[key]/items.length:0;
+  btn.append(el('span',label),el('strong',nf(counts[key])),el('small',pct.toFixed(1).replace('.',',')+'% das apresentações'));btn.onclick=()=>{modalidadeFiltro=modalidadeFiltro===key?'':key;renderModalidades(items);history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);$('historico').scrollIntoView({block:'nearest',behavior:'smooth'});};grid.append(btn);
+ }host.append(grid);
+ const bar=el('div',null,'speaker-modalidades-bar');for(const key of ['presencial','online','indefinida']){const part=el('span',null,key);part.style.width=(items.length?100*counts[key]/items.length:0)+'%';bar.append(part);}host.append(bar);
+ if(counts.indefinida)host.append(el('small',nf(counts.indefinida)+' sem modalidade identificada.','speaker-modalidades-note'));
+ if(modalidadeFiltro){const reset=el('button','Limpar filtro do histórico','speaker-modalidades-reset');reset.type='button';reset.onclick=()=>{modalidadeFiltro='';renderModalidades(items);history(items);};host.append(reset);}
+}
 function annual(){
  const host=clear('anual'),years=[...new Set(records.filter(p=>p.when).map(p=>p.when.getFullYear()))].sort((a,b)=>b-a);
  if(!years.length){empty(host,'Ainda não há palestras com data informada.');return;}
@@ -908,7 +928,7 @@ function highlights(items){
   tile.append(top,num,name,el('p',item.detail,'speaker-highlight-detail'));host.append(tile);
  }
  const notes=[];
- const missing=items.filter(p=>!p.centroId).length;
+ const missing=items.filter(p=>!p.centroId&&modalidadeApresentacao(p)!=='online').length;
  if(missing)notes.push(nf(missing)+' palestra'+(missing===1?' está':'s estão')+' sem Centro Espírita informado; o ranking de Centros Espíritas é parcial.');
  const approximate=items.filter(p=>p.approx).length;
  if(approximate)notes.push('O mês de maior atividade considera datas estimadas.');
@@ -969,7 +989,7 @@ function render(){
  const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(media,'serie')));const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' neste mês':'Sem palestras no período');
  chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
  centreRanking();donut(media);
- renderJourneys();annual();highlights(items);calendar();history(items);
+ renderJourneys();renderModalidades(items);annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
  set('siteStatus','Dados atualizados');
 }
 async function load(){

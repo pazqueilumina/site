@@ -18,7 +18,9 @@
       "centroId": "youtube",
       "ativo": true,
       "eventoId": "",
-      "materialApresentacao": "nao-informado"
+      "materialApresentacao": "nao-informado",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0078",
