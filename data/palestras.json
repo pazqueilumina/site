@@ -1037,8 +1037,8 @@
       "pid": "PAL-0023",
       "youtubeId": "gorersQfT9c",
       "titulo": "A bênção da dor",
-      "data": "2026-06-07",
-      "dataAproximada": true,
+      "data": "2026-05-14",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:54:26",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0023.mp3",
@@ -1046,10 +1046,14 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:03:41.917Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0024",
