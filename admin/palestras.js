@@ -224,10 +224,27 @@ function preencherOpcoesAgenda(){
  }
  if(atual&&eventoDaAgenda(atual))select.value=atual;
 }
+function renderSugestoesAgenda(){
+ const host=$('sugestoesAgenda'),lista=$('listaSugestoesAgenda');lista.replaceChildren();host.hidden=true;
+ const p=state.dados.palestras.find(x=>x.pid===state.selecionado);
+ if(!p||!state.agendaDisponivel||$('eventoId').value)return;
+ const sugestoes=sugerirVinculosAgenda(p,state.agenda,state.dados.palestras);
+ if(!sugestoes.length)return;
+ host.hidden=false;
+ for(const s of sugestoes){
+  const e=s.evento,row=document.createElement('div');row.className='sugestao-agenda-row';
+  const info=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('small'),reason=document.createElement('small');
+  title.textContent=formatarTituloSite(e.titulo);const h=/^(\d{2}):(\d{2})$/.exec(e.horario||'');detail.textContent=fmtDataAgenda(e.data)+' · '+(h?Number(h[1])+'h'+(h[2]==='00'?'':h[2]+'min'):e.horario||'')+' · '+e.local;
+  reason.textContent=[s.forte?'Alta confiança — confirme':s.exato?'Título coincidente':'Título semelhante',s.dia?'Mesma data':p.data?'Data diferente':'Data do Acervo ausente',s.centro?'Mesmo local':s.conflito?'Local diferente':'Local não confirmado',p.dataAproximada?'Data do Acervo aproximada':''].filter(Boolean).join(' · ');
+  info.append(title,detail,reason);const b=document.createElement('button');b.type='button';b.className='botao secundario';b.textContent='Selecionar vínculo';b.addEventListener('click',()=>{if(!confirm('Vincular esta palestra ao evento de '+fmtDataAgenda(e.data)+' em '+e.local+'? A data do Acervo será atualizada ao salvar.'))return;$('eventoId').value=e.id;$('eventoId').dispatchEvent(new Event('change',{bubbles:true}));state.formDirty=true;renderSugestoesAgenda();});row.append(info,b);lista.append(row);
+ }
+}
+
 function atualizarVinculoAgenda(){
  const id=$('eventoId').value,evento=eventoDaAgenda(id);
  $('dadosSemAgenda').hidden=!!id;
  $('resumoEvento').hidden=!id;
+ renderSugestoesAgenda();
  if(!id)return;
  const texto=$('dadosEvento'),aviso=$('avisoEvento');
  if(!evento){
@@ -263,7 +280,7 @@ function preencher(p){
  const centro=$('centroId');if(p.centroId&&!Array.from(centro.options).some(o=>o.value===p.centroId)){
   const opt=document.createElement('option');opt.value=p.centroId;opt.textContent='Centro não encontrado: '+p.centroId;centro.append(opt);
  }centro.value=p.centroId||'';
- $('tituloP').textContent='Editar palestra';
+ $('tituloP').textContent='Editar palestra';renderSugestoesAgenda();
 }
 function atualizarAbas(){
  for(const [nome,id] of [['editar','abaEditar'],['nova','abaNova'],['importar','abaImportar']]){
@@ -326,10 +343,10 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
  const i=state.dados.palestras.findIndex(x=>x.pid===pid);if(i>=0)state.dados.palestras[i]=p;else state.dados.palestras.push(p);
  state.selecionado=pid;state.dirty=true;state.formDirty=false;state.aba='editar';if(preservarArquivos)$('pid').value=pid;else preencher(p);atualizarAbas();render();if(!state.autoSaving)msg('Alteração preparada. Clique em “Publicar alterações” para enviá-la ao GitHub.','alerta');return true;
 }
-function statusVinculo(p){return situacaoVinculoAgenda(p,state.agendaDisponivel?state.agenda:null);}
+function statusVinculo(p){return situacaoVinculoAgenda(p,state.agendaDisponivel?state.agenda:null,state.dados.palestras);}
 function palestrasVisiveis(){
  const term=$('buscaP').value.trim().toLocaleLowerCase('pt-BR'),filtro=$('filtroP').value;
- return state.dados.palestras.filter(p=>(!somenteAtivas||p.ativo!==false)&&(!somentePendencias||materialPodeSerPendente(p,state.agendaDisponivel?state.agenda:null))&&(!term||(p.pid+' '+p.titulo).toLocaleLowerCase('pt-BR').includes(term))&&(filtro==='todos'||(filtro==='dataAproximada'&&p.dataAproximada===true)||(filtro==='vinculoProblema'&&['vinculoInvalido','divergenciaData'].includes(statusVinculo(p)))||(['comAgenda','semAgenda','divergenciaData','vinculoInvalido'].includes(filtro)&&statusVinculo(p)===filtro)||(filtro==='semVideo'&&!p.youtubeId)||(filtro==='semAudio'&&!p.audio)||(filtro==='semPdf'&&!p.pdf)||(filtro==='pdfPendente'&&pdfPendente(p))||(filtro==='naoUtiliza'&&!p.pdf&&p.materialApresentacao==='nao-utiliza')||(filtro==='materialNaoInformado'&&!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado'))||(filtro==='ativas'&&p.ativo!==false)||(filtro==='inativas'&&p.ativo===false)))
+ return state.dados.palestras.filter(p=>(!somenteAtivas||p.ativo!==false)&&(!somentePendencias||materialPodeSerPendente(p,state.agendaDisponivel?state.agenda:null))&&(!term||(p.pid+' '+p.titulo).toLocaleLowerCase('pt-BR').includes(term))&&(filtro==='todos'||(filtro==='dataAproximada'&&p.dataAproximada===true)||(filtro==='vinculoProblema'&&['vinculoInvalido','divergenciaData'].includes(statusVinculo(p)))||(['comAgenda','semAgenda','possivelAgenda','divergenciaData','vinculoInvalido'].includes(filtro)&&statusVinculo(p)===filtro)||(filtro==='semVideo'&&!p.youtubeId)||(filtro==='semAudio'&&!p.audio)||(filtro==='semPdf'&&!p.pdf)||(filtro==='pdfPendente'&&pdfPendente(p))||(filtro==='naoUtiliza'&&!p.pdf&&p.materialApresentacao==='nao-utiliza')||(filtro==='materialNaoInformado'&&!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado'))||(filtro==='ativas'&&p.ativo!==false)||(filtro==='inativas'&&p.ativo===false)))
  .sort((a,b)=>{const comparacao=(dataEfetivaPalestra(a)||'9999').localeCompare(dataEfetivaPalestra(b)||'9999')||a.pid.localeCompare(b.pid);return state.ordemDesc?-comparacao:comparacao;});
 }
 function mesclarMudancas(local,base,remoto){
@@ -367,7 +384,7 @@ function render(){atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled
   const row=document.createElement('div');row.className='evento evento-registro'+(state.selecionado===p.pid?' ativo':'')+(p.ativo===false?' evento-registro--inativa':'');
   const b=document.createElement('button');b.type='button';b.className='evento-selecionar';b.setAttribute('aria-label','Editar '+p.titulo);
   const n=document.createElement('span');n.className='evento-data';const strong=document.createElement('strong');strong.textContent=String(numerosOrdem.get(p.pid)??(i+1)).padStart(3,'0');const small=document.createElement('span');small.textContent='ORDEM';n.append(strong,small);
-  const body=document.createElement('span');body.className='evento-corpo';const t=document.createElement('strong');t.textContent=tituloFraseAdmin(p.titulo);const meta=document.createElement('span');meta.textContent=fmtDataAgenda(dataEfetivaPalestra(p))+(p.dataAproximada?' · Data aproximada':'');const vinculo=document.createElement('span');const st=statusVinculo(p);vinculo.className='vinculo-agenda-status '+st;vinculo.textContent='● '+({comAgenda:'Vinculada à Agenda',semAgenda:'Sem vínculo na Agenda',divergenciaData:'Divergência de data',vinculoInvalido:'Vínculo inválido',indisponivel:'Agenda indisponível'}[st]);
+  const body=document.createElement('span');body.className='evento-corpo';const t=document.createElement('strong');t.textContent=tituloFraseAdmin(p.titulo);const meta=document.createElement('span');meta.textContent=fmtDataAgenda(dataEfetivaPalestra(p))+(p.dataAproximada?' · Data aproximada':'');const vinculo=document.createElement('span');const st=statusVinculo(p);vinculo.className='vinculo-agenda-status '+st;vinculo.textContent='● '+({comAgenda:'Vinculada à Agenda',semAgenda:'Sem correspondência na Agenda',possivelAgenda:'Possível correspondência na Agenda',divergenciaData:'Divergência de data',vinculoInvalido:'Vínculo inválido',indisponivel:'Agenda indisponível'}[st]);
   const flags=document.createElement('small');flags.textContent=`Vídeo ${p.youtubeId?'✓':'—'}   MP3 ${p.audio?'✓':'—'}   `;const indicador=document.createElement('span');const [simbolo,descricao,classe]=p.pdf?['✓','PDF disponível','disponivel']:p.materialApresentacao==='possui'?['!','Possui apresentação, PDF pendente','pendente']:p.materialApresentacao==='nao-utiliza'?['—','Não utiliza apresentação','sem']:['?','Material não informado','desconhecido'];indicador.textContent='PDF '+simbolo;indicador.title=descricao;indicador.setAttribute('aria-label',descricao);indicador.className='pdf-indicador pdf-'+classe;flags.append(indicador);body.append(t,meta,vinculo,flags);b.append(n,body);b.addEventListener('click',()=>selecionar(p.pid));
   const status=document.createElement('button');status.type='button';status.className='status-palestra '+(p.ativo===false?'status-palestra--inativa':'status-palestra--ativa');
   status.textContent=p.ativo===false?'● Inativa':'● Ativa';status.title=p.ativo===false?'Clique para reativar a palestra':'Clique para desativar a palestra e seus materiais';
@@ -557,4 +574,4 @@ $('aplicarUrlsP').addEventListener('click',()=>{const urls=$('urlsP').value.spli
  // URLs novas precisam de título; gerar rascunho a partir do identificador, para revisão manual obrigatória.
  for(const it of items){const id=idYoutube(it.youtube);it.titulo=id?'Palestra a revisar — '+id:'';}
  importar(items);});
-window.addEventListener('beforeunload',e=>{if(state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().then(carregar);consultarR2();
+window.addEventListener('beforeunload',e=>{if(state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().then(carregar);consultarR2();

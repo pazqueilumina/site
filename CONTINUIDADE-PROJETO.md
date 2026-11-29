@@ -1478,3 +1478,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 29/11/2026 — Ocultar ID permanente no formulário de Palestras (autorizado)
 
 - Campo técnico PAL mantido como input hidden, com mesmo id DOM `pid`, preservando geração, edição, importação, publicação e referências existentes. Removida apenas a exposição visual no cadastro e edição. Nenhum dado ou Worker alterado. Ponto de retorno `917949d12f1214aa3552243b037bc0adce79d4c4`.
+
+
+## 29/11/2026 — Sugestões de vínculo Agenda ↔ Acervo (autorizado)
+
+- Compara título normalizado (exato ou prefixo significativo), data e Centro; ordena por confiança, sinaliza diferenças, exclui eventos já vinculados a outra palestra ativa. Mesmo dia isoladamente nunca autoriza sugestão. Título/dia/Centro coincidentes com data não aproximada indicam alta confiança, ainda exigem confirmação. Nenhuma associação automática. Lista Palestras e Pendências distinguem possível correspondência (azul) de sem correspondência (laranja), preservam filtros e vínculos confirmados/inválidos. Editor apresenta sugestões com data, local e justificativas; seleção explícita usa fluxo existente de salvar/publicar. Dados reais verificados: {"semAgenda":74,"possivelAgenda":5,"comAgenda":1}. Pendência inversa continua exigindo vínculo confirmado. Sem regravar Acervo/Agenda nem alterar Worker. Sintaxe e quatro cenários sintéticos aprovados; interface em produção pendente. Ponto de retorno `a0e130ac2f078a5149303b634eed86dd0959edf8`.
