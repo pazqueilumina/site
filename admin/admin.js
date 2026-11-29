@@ -44,6 +44,7 @@ function correspondeBuscaAgenda(e, busca, cadastro) {
   return texto.includes(q)||dataTexto.includes(q);
 }
 
+function horarioAgendaVisivel(value){const m=/^(\d{2}):(\d{2})$/.exec(String(value||''));return m?Number(m[1])+'h'+(m[2]==='00'?'':m[2]+'min'):String(value||'');}
 function chave() { return 'e' + (++estado.sequencia); }
 function novoEventoId() { return 'evt-' + crypto.randomUUID(); }
 function hojeISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
@@ -86,8 +87,8 @@ function renderizar() {
     const mes=document.createElement('span');mes.textContent=MESES[Number(e.data.slice(5,7))-1] || '';
     data.append(dia,mes);
     const corpo=document.createElement('span');corpo.className='evento-corpo';
-    const titulo=document.createElement('strong');titulo.textContent=e.titulo;
-    const info=document.createElement('span');info.textContent=`${e.horario.replace(':00','h').replace(':','h')} · ${String(e.local||'').replace(/you\s*tube/gi,'You Tube')}`;
+    const titulo=document.createElement('strong');titulo.textContent=formatarTituloSite(e.titulo);
+    const info=document.createElement('span');info.textContent=`${horarioAgendaVisivel(e.horario)} · ${String(e.local||'').replace(/you\s*tube/gi,'You Tube')}`;
     corpo.append(titulo,info);
     if(contagens.get(chaveCompromisso(e,estado.locais))>1){const aviso=document.createElement('span');aviso.textContent='⚠ Evento duplicado';aviso.style.color='#a53a31';corpo.append(aviso);}
     const seta=document.createElement('span');seta.className='evento-seta';seta.textContent='›';
