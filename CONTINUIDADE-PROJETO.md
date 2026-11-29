@@ -1473,3 +1473,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 
 - Materiais (vídeo, MP3, PDF pendente, material não informado) só geram pendência a partir do dia posterior à data efetiva do evento, em Brasília. Data da Agenda prevalece; registros históricos sem vínculo usam data cadastrada, inclusive aproximada. Vínculo inválido ou Agenda indisponível não gera pendência de material até conferência; pendências cadastrais preservadas. Filtros abertos pelo Dashboard aplicam o mesmo critério; filtros manuais e indicadores gerais do Acervo preservados. Eventos sem acervo também usam dia de Brasília.
 - Presença no cabeçalho das seis páginas de gestão, não nos Dashboards. API protegida por Access, identidade validada pelo middleware, D1 EMAIL_DB, uma linha por e-mail, último local ativo, pulso a cada 30s em aba visível, expiração em 2min. E-mails visíveis somente aos administradores autorizados. Sem alterações no Worker; tabela própria criada na primeira consulta. Não é monitor de visitantes públicos ou de edição concorrente. Cinco testes de datas/fuso e sintaxe aprovados; D1 e presença real pendentes de validação em produção. Ponto de retorno `864532e62a51a73fc4e7331b4247e938e54535c4`.
+
+
+## 29/11/2026 — Ocultar ID permanente no formulário de Palestras (autorizado)
+
+- Campo técnico PAL mantido como input hidden, com mesmo id DOM `pid`, preservando geração, edição, importação, publicação e referências existentes. Removida apenas a exposição visual no cadastro e edição. Nenhum dado ou Worker alterado. Ponto de retorno `917949d12f1214aa3552243b037bc0adce79d4c4`.
