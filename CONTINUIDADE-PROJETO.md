@@ -1337,3 +1337,15 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 - Alertas preventivos de capacidade com base em inscritos, próximos disparos, coincidência de agendas e reserva transacional; distinguir consumo real de estimativas.
 - Limites e reservas configuráveis no painel, com validação e autorização, para eventual mudança de plano ou fornecedor; avaliar consumo compartilhado com cursos antes de integrar.
 - Não contratar plano pago, modificar Worker, lógica de envios, banco ou telas por causa desta pendência sem nova autorização explícita. Esta atualização é exclusivamente documental.
+
+
+## Pendência futura — integração do Brevo como segundo provedor de e-mails (28/11/2026)
+
+**Planejada para implementação futura a pedido do responsável. Não implementar nem publicar agora.**
+
+- Integrar o Brevo (https://www.brevo.com/pt/) via API REST ao Worker de comunicação, mantendo o Resend. Referência discutida: plano gratuito Brevo de 300 destinatários/dia (aproximadamente 9.000 em 30 dias, sem acumular créditos diários), contra 100/dia e 3.000/mês no Resend. Revalidar condições comerciais, limites, regras antispam e disponibilidade da API antes da implementação.
+- Distribuição proposta: Brevo para agendas mensal e semanal; Resend para confirmações de inscrição/cancelamento, boas-vindas, lembretes e testes administrativos. Capacidade combinada teórica de 400/dia e aproximadamente 12.000 em 30 dias; não tratar cotas como intercambiáveis nem garantir esse volume sem verificar as restrições de cada conta.
+- Criar abstração de provedores com roteamento configurável por tipo de e-mail, reutilizando modelos HTML, banco D1, consentimentos, descadastro e painel Comunicação. Preservar estados de ativação, remetente e identidade visual. Verificar autenticação do domínio e DNS (SPF, DKIM e DMARC) sem prejudicar o Resend.
+- Exibir consumo diário/mensal, saldo, limites, alertas, histórico e situação por provedor, distinguindo métricas oficiais de estimativas; integrar com a pendência de filas, prioridades e reservas transacionais. Evitar disparos duplicados, inclusive em falhas de resposta ou troca de provedor. Preservar supressões, descadastros e tratamento de rejeições.
+- Testar inicialmente com destinatários autorizados e sem ativar disparos em massa; avaliar eventual compartilhamento de capacidade com cursos. Guardar chaves exclusivamente como segredos no Cloudflare. Qualquer troca automática de provedor deve respeitar consentimentos, cotas, idempotência e políticas de ambos os serviços.
+- Nenhuma contratação, criação de conta, alteração no Worker, DNS, banco, código ou configuração está autorizada por este registro. Manter o Resend atual até autorização específica.
