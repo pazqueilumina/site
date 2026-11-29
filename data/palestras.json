@@ -213,7 +213,7 @@
       "youtubeId": "XMa_vzRZofE",
       "titulo": "O escândalo é necessário, mas ai daquele por quem o escândalo vem",
       "data": "2026-10-07",
-      "dataAproximada": true,
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:39:49",
       "audio": "https://archive.org/details/o-esca-ndalo-e-necessa-rio-mas-ai-daquele-por-quem-o-esca-ndalo-vem",
@@ -221,7 +221,11 @@
       "pdf": "https://archive.org/details/escandalos_202611",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "existente"
+      "statusPdf": "existente",
+      "ativo": true,
+      "eventoId": "evt-0001",
+      "centroId": "",
+      "materialApresentacao": "nao-informado"
     },
     {
       "pid": "PAL-0057",
