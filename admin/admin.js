@@ -18,6 +18,31 @@ function chaveCompromisso(evento, locais) {
 }
 
 const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+const MESES_EXTENSO = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function correspondeBuscaAgenda(e, busca, cadastro) {
+  const q=normalizarLocalIdentidade(busca);
+  if(!q)return true;
+  const [ano,mes,dia]=String(e.data||'').split('-');
+  const numeroMes=Number(mes), nomeMes=normalizarLocalIdentidade(MESES_EXTENSO[numeroMes-1]||''), abreviado=(MESES[numeroMes-1]||'').toLowerCase();
+  const texto=normalizarLocalIdentidade([e.titulo,e.local,cadastro?.nome,e.endereco,cadastro?.endereco].filter(Boolean).join(' '));
+  // Datas estruturadas não são confundidas com fragmentos de títulos.
+  const completa=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(q);
+  if(completa)return Number(completa[1])===Number(dia)&&Number(completa[2])===numeroMes&&completa[3]===ano;
+  const mesAno=/^(\d{1,2})[\/.-](\d{4})$/.exec(q);
+  if(mesAno)return Number(mesAno[1])===numeroMes&&mesAno[2]===ano;
+  const diaMes=/^(\d{1,2})[\/.-](\d{1,2})$/.exec(q);
+  if(diaMes)return Number(diaMes[1])===Number(dia)&&Number(diaMes[2])===numeroMes;
+  if(/^\d{4}-\d{2}(?:-\d{2})?$/.test(q))return e.data===q||e.data.startsWith(q+'-');
+  if(/^\d{4}$/.test(q))return ano===q||texto.includes(q);
+  const mesNome=/^([a-z]+)\.?(?:\s+(?:de\s+)?(\d{4}))?$/.exec(q);
+  if(mesNome){
+    const token=mesNome[1],mesReconhecido=MESES_EXTENSO.some((m,i)=>normalizarLocalIdentidade(m)===token||MESES[i].toLowerCase()===token);
+    if(mesReconhecido)return ((token===nomeMes||token===abreviado)&&(!mesNome[2]||mesNome[2]===ano))||(!mesNome[2]&&texto.includes(q));
+  }
+  const dataTexto=normalizarLocalIdentidade([dia+' de '+nomeMes+' de '+ano,Number(dia)+' de '+nomeMes+' de '+ano,nomeMes+' '+ano,abreviado+' '+ano,dia+'/'+mes+'/'+ano,e.data].join(' '));
+  return texto.includes(q)||dataTexto.includes(q);
+}
+
 function chave() { return 'e' + (++estado.sequencia); }
 function novoEventoId() { return 'evt-' + crypto.randomUUID(); }
 function hojeISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
@@ -40,7 +65,7 @@ function renderizar() {
   const filtrados = estado.agenda.filter(e => {
     if (filtro === 'futuros' && e.data < hoje) return false;
     if (filtro === 'passados' && e.data >= hoje) return false;
-    return !busca || [e.titulo, localDoEvento(e)?.nome || e.local, localDoEvento(e)?.endereco || e.endereco || ''].join(' ').toLocaleLowerCase('pt-BR').includes(busca);
+    return correspondeBuscaAgenda(e, busca, localDoEvento(e));
   });
   // Inverter apenas a apresentação, sem alterar os registros ou o estado de publicação.
   if (estado.ordemDesc) filtrados.reverse();
@@ -48,7 +73,12 @@ function renderizar() {
   const contagens=new Map();for(const e of estado.agenda){const k=chaveCompromisso(e,estado.locais);contagens.set(k,(contagens.get(k)||0)+1);}
   const duplicados=[...contagens.values()].filter(n=>n>1).reduce((a,n)=>a+n,0);$('avisoDuplicados').hidden=!duplicados;$('avisoDuplicados').textContent=duplicados?`${duplicados} eventos em conflito de data, horário e local. Revise os registros sinalizados; nenhum foi excluído.`:'';
   if (!filtrados.length) { const p=document.createElement('p');p.className='vazio';p.textContent='Nenhum evento encontrado.';lista.append(p); }
+  let anoAnterior=null;
   for (const e of filtrados) {
+    const ano=e.data.slice(0,4);
+    if(ano!==anoAnterior){
+      const separador=document.createElement('div');separador.className='agenda-separador-ano';separador.textContent=ano;separador.setAttribute('role','heading');separador.setAttribute('aria-level','3');lista.append(separador);anoAnterior=ano;
+    }
     const b=document.createElement('button');b.type='button';b.className='evento' + (e._key === estado.selecionado ? ' ativo' : '');
     const data=document.createElement('span');data.className='evento-data';
     const dia=document.createElement('strong');dia.textContent=e.data.slice(8,10);

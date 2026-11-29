@@ -181,3 +181,7 @@
 /* Seletor de centro da Agenda: mesmo padrão dos campos do editor. */
 .pagina-agenda .editor label select#local{display:block;margin-top:8px;width:100%;min-width:0;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 32px 0 12px;color:var(--ink);font-size:13px;background-color:white;appearance:auto}
 .pagina-agenda .editor label select#local:focus{outline:2px solid #afc6d5;outline-offset:1px;border-color:var(--navy2)}
+
+/* Separação de anos na lista administrativa, sem alterar a ordenação. */
+.pagina-agenda .agenda-separador-ano{padding:7px 24px;background:#edf2f5;color:var(--navy);font-size:12px;font-weight:700;line-height:1.4;border-bottom:1px solid var(--line);letter-spacing:.03em}
+@media(max-width:590px){.pagina-agenda .agenda-separador-ano{padding:7px 16px}}

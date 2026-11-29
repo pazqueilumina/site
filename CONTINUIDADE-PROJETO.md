@@ -1379,3 +1379,10 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 
 - Ponto de retorno `06b1321031a60487aa3abec12fbc334fe6e470dd`. Aplicado ao seletor `#local` da Agenda o mesmo padrão dos inputs (largura integral, altura de 43px, margem superior de 8px, bordas arredondadas, foco acessível e seta nativa). CSS restrito ao formulário da Agenda, inclusive em telas estreitas; cache-busting atualizado.
 - Sem alterações no JavaScript, API, dados, opção YouTube, validação de conflitos ou Worker. Validação visual em produção ainda pendente.
+
+
+## 29/11/2026 — Busca ampliada e separação de anos na Agenda (autorizada)
+
+- Ponto de retorno `f1388527f51eace3880f4b7ca1d2ef76c9912233`. Mantido um único campo de busca, sem novos filtros de mês/ano. Busca por título, local, endereço, data DD/MM ou DD/MM/AAAA, mês por nome/abreviação, MM/AAAA, mês e ano, ano e data ISO; insensível a acentos e caixa. Filtro Todos/Próximos/Realizados e ordenação existentes preservados.
+- Separador visual discreto com o ano no início de cada grupo, inclusive em ordem inversa e resultados filtrados. CSS restrito à Agenda, cache-busting atualizado. Nenhuma mudança em dados, Worker, importação ou regras de validação.
+- Sintaxe e 17 casos de busca testados; conferência visual e deploy Cloudflare ainda não confirmados independentemente.
