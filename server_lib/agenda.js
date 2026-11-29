@@ -102,12 +102,13 @@ function normalizarLocalIdentidade(valor) {
 function localAgendaIdentificado(evento, locais) {
   const nome=normalizarLocalIdentidade(evento.local);
   if (/^you\s*tube(?:\s*\(on-?line\))?$/.test(nome)) return {id:'',nome:'YouTube',virtual:true};
+  if (/^instagram(?:\s*\(on-?line\))?$/.test(nome)) return {id:'',nome:'Instagram',virtual:true};
   const semPlataforma=nome.replace(/\s*\(you\s*tube\)$/, '');
   return locais.find(l=>l.id===evento.localId) || locais.find(l=>normalizarLocalIdentidade(l.nome)===nome || normalizarLocalIdentidade(l.nome)===semPlataforma);
 }
 function chaveCompromisso(evento, locais) {
   const l=localAgendaIdentificado(evento,locais);
-  return JSON.stringify([evento.data,evento.horario,l?.virtual?'plataforma:youtube':l?'id:'+l.id:evento.localId?'id:'+evento.localId:'nome:'+normalizarLocalIdentidade(evento.local)]);
+  return JSON.stringify([evento.data,evento.horario,l?.virtual?'plataforma:'+l.nome.toLowerCase():l?'id:'+l.id:evento.localId?'id:'+evento.localId:'nome:'+normalizarLocalIdentidade(evento.local)]);
 }
 
 export function validarConflitosAgenda(events, anteriores, locais) {
@@ -118,8 +119,10 @@ export function validarConflitosAgenda(events, anteriores, locais) {
     const anterior=anteriores.find(a=>e.id&&a.id===e.id);
     const preservado=anterior&&anterior.local===e.local&&(anterior.localId||'')===(e.localId||'');
     if(!l&&!preservado&&!anteriores.some(a=>!a.id&&!e.id&&a.local===e.local&&(a.localId||'')===(e.localId||'')&&a.data===e.data&&a.horario===e.horario))throw new Error('Centro ou local não cadastrado: '+e.local+'.');
-    if(l?.virtual&&(e.localId||e.endereco||e.bairro||e.mapa||e.enderecoProprio))throw new Error('YouTube não deve possuir vínculo com local físico.');
+    if(l?.virtual&&(e.localId||e.endereco||e.bairro||e.mapa||e.enderecoProprio))throw new Error('YouTube e Instagram não devem possuir vínculo com local físico.');
     const k=chaveCompromisso(e,locais);const g=grupos.get(k)||[];g.push(e);grupos.set(k,g);
   }
   for(const [k,g] of grupos)if(g.length>1)throw new Error('Evento duplicado: '+g[0].local+' em '+g[0].data+' às '+g[0].horario+'. Resolva os registros em conflito antes de publicar.');
 }
+
+export function contarVinculosLocal(agenda,local,locais){return agenda.filter(e=>e.localId===local.id||localAgendaIdentificado(e,locais)?.id===local.id).length;}

@@ -9,12 +9,13 @@ function normalizarLocalIdentidade(valor) {
 function localAgendaIdentificado(evento, locais) {
   const nome=normalizarLocalIdentidade(evento.local);
   if (/^you\s*tube(?:\s*\(on-?line\))?$/.test(nome)) return {id:'',nome:'YouTube',virtual:true};
+  if (/^instagram(?:\s*\(on-?line\))?$/.test(nome)) return {id:'',nome:'Instagram',virtual:true};
   const semPlataforma=nome.replace(/\s*\(you\s*tube\)$/, '');
   return locais.find(l=>l.id===evento.localId) || locais.find(l=>normalizarLocalIdentidade(l.nome)===nome || normalizarLocalIdentidade(l.nome)===semPlataforma);
 }
 function chaveCompromisso(evento, locais) {
   const l=localAgendaIdentificado(evento,locais);
-  return JSON.stringify([evento.data,evento.horario,l?.virtual?'plataforma:youtube':l?'id:'+l.id:evento.localId?'id:'+evento.localId:'nome:'+normalizarLocalIdentidade(evento.local)]);
+  return JSON.stringify([evento.data,evento.horario,l?.virtual?'plataforma:'+l.nome.toLowerCase():l?'id:'+l.id:evento.localId?'id:'+evento.localId:'nome:'+normalizarLocalIdentidade(evento.local)]);
 }
 
 const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
@@ -394,10 +395,11 @@ async function carregarLocais() {
   estado.locais=d.locais;
   const lista=$('local');lista.replaceChildren();
   const inicial=document.createElement('option');inicial.value='';inicial.textContent='Selecione um centro ou local';lista.append(inicial);
-  for(const local of estado.locais.filter(l=>!/^you\s*tube$/i.test(l.nome))) {
+  for(const local of estado.locais.filter(l=>!/^(?:you\s*tube|instagram)$/i.test(l.nome))) {
     const opt=document.createElement('option');opt.value=local.nome;opt.textContent=local.nome;lista.append(opt);
   }
   const youtube=document.createElement('option');youtube.value='YouTube';youtube.textContent='YouTube';lista.append(youtube);
+  const instagram=document.createElement('option');instagram.value='Instagram';instagram.textContent='Instagram';lista.append(instagram);
 }
 function atualizarAvisoLocal() {
   const l=encontrarLocal($('local').value);
