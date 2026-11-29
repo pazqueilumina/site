@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const API = '/api/admin/locais';
-const estado = { locais: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, verificacao: new Map(), verificando: false, verificadosNaRodada: 0, pendentesNovos: new Set(), filtroErros: false, sugestaoCoordenadas: null };
+const estado = { locais: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, verificacao: new Map(), verificando: false, verificadosNaRodada: 0, pendentesNovos: new Set(), filtroErros: false, filtroSemCoordenadas:false, sugestaoCoordenadas: null };
 const CHAVE_VERIFICACAO='pazqueilumina-locais-verificacao-v1';
 const campos = { nome:'nomeLocal', endereco:'enderecoLocal', bairro:'bairroLocal', cidade:'cidadeLocal', uf:'ufLocal', maps:'mapsLocal', latitude:'latitudeLocal', longitude:'longitudeLocal', kmIdaVolta:'kmIdaVoltaLocal' };
 const normalizar = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g, ' ');
@@ -318,7 +318,7 @@ function renderizar() {
   atualizarSugestaoCoordenadas();
   const busca=normalizar($('buscaLocal').value);
   const lista=$('listaLocais'); lista.replaceChildren();
-  const locais=estado.locais.filter(l=>(!estado.filtroErros||['erro','divergente'].includes(resultadoLocal(l)?.status))&&(!busca||normalizar([l.nome,l.endereco,l.bairro,l.cidade,l.uf].join(' ')).includes(busca)))
+  const locais=estado.locais.filter(l=>(!estado.filtroSemCoordenadas||!l.latitude||!l.longitude)&&(!estado.filtroErros||['erro','divergente'].includes(resultadoLocal(l)?.status))&&(!busca||normalizar([l.nome,l.endereco,l.bairro,l.cidade,l.uf].join(' ')).includes(busca)))
     .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
   if (!locais.length) { const p=document.createElement('p');p.className='vazio';p.textContent=estado.filtroErros?'Nenhum endereço com erro identificado.':'Nenhum local encontrado.';lista.append(p);return; }
   for(const l of locais){
@@ -425,7 +425,7 @@ function salvar(){
 }
 async function carregar(){
   $('publicarLocais').disabled=true;$('mensagemLocais').hidden=true;
-  try{const r=await fetch(API,{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.erro||`HTTP ${r.status}`);if(!Array.isArray(d.locais)||!d.sha)throw new Error('Resposta incompleta.');estado.locais=d.locais;estado.sha=d.sha;estado.alterado=false;restaurarHistoricoVerificacao();estado.pendentesNovos.clear();estado.filtroErros=false;limpar();}
+  try{const r=await fetch(API,{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.erro||`HTTP ${r.status}`);if(!Array.isArray(d.locais)||!d.sha)throw new Error('Resposta incompleta.');estado.locais=d.locais;estado.sha=d.sha;estado.alterado=false;restaurarHistoricoVerificacao();estado.pendentesNovos.clear();const filtro=new URLSearchParams(location.search).get('filtro');estado.filtroErros=filtro==='erros';estado.filtroSemCoordenadas=filtro==='semCoordenadas';$('filtroLocais').value=filtro==='erros'||filtro==='semCoordenadas'?filtro:'todos';limpar();}
   catch(e){mensagem('Não foi possível carregar os locais: '+e.message,'erro');$('listaLocais').textContent='Confira o acesso e o arquivo data/locais.json no GitHub.';}
 }
 async function publicar(){
@@ -480,12 +480,12 @@ $('limparLocal').addEventListener('click',()=>{if(confirmarDescarte())limpar();}
 $('excluirLocal').addEventListener('click',async()=>{const l=estado.locais.find(x=>x.id===estado.selecionado);if(!l)return;try{const r=await fetch('/api/admin/agenda',{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok||!Array.isArray(d.agenda))throw Error(d.erro||'Agenda indisponível');const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');const n=d.agenda.filter(e=>e.localId===l.id||(!e.localId&&norm(e.local).replace(/\s*\(you\s*tube\)$/,'')===norm(l.nome))).length;if(n){mensagem(`Não é possível excluir “${l.nome}”: ${n} evento(s) vinculado(s) na Agenda.`,'erro');return;}}catch(e){mensagem('Não foi possível verificar os vínculos da Agenda: '+e.message,'erro');return;}if(estado.selecionado!==l.id)return;if(!confirm(`Excluir o cadastro de “${l.nome}”?`))return;estado.locais=estado.locais.filter(x=>x.id!==l.id);estado.verificacao.delete(l.id);estado.pendentesNovos.delete(l.id);salvarHistoricoVerificacao();estado.alterado=true;limpar();mensagem('Local excluído da lista. Publique para efetivar.','alerta');});
 $('fecharMensagemLocais').addEventListener('click',()=>{ $('mensagemLocais').hidden=true; });
 $('publicarLocais').addEventListener('click',publicar);
-$('buscaLocal').addEventListener('input',renderizar);
+$('buscaLocal').addEventListener('input',renderizar);$('filtroLocais').addEventListener('change',()=>{estado.filtroErros=$('filtroLocais').value==='erros';estado.filtroSemCoordenadas=$('filtroLocais').value==='semCoordenadas';renderizar();});
 $('verificarLocais').addEventListener('click',verificarEnderecos);
 $('guardarCoordenadas').addEventListener('click',prepararCoordenadasConfirmadas);
 $('aplicarCoordenadas').addEventListener('click',aplicarCoordenadasSugeridas);
 $('filtrarErrosLocais').addEventListener('click',()=>{
- estado.filtroErros=!estado.filtroErros;
+ estado.filtroErros=!estado.filtroErros;estado.filtroSemCoordenadas=false;$('filtroLocais').value=estado.filtroErros?'erros':'todos';
  renderizar();
 });
 window.addEventListener('beforeunload',e=>{if(estado.alterado||estado.formularioAlterado){e.preventDefault();e.returnValue='';}});

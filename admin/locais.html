@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin">
   <title>Cadastro de Locais | Estudos e Reflexões Espíritas</title>
-  <link rel="stylesheet" href="/admin/admin.css?v=menu-20261129b"><script defer src="/admin/locais.js?v=protege-vinculos-20261129"></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=menu-20261129b"><script defer src="/admin/locais.js?v=pendencias-20261129"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -35,7 +35,7 @@
       <div class="indicador" id="cartaoSituacaoLocais"><span>Situação</span><strong id="situacaoLocais" class="situacao">Carregando</strong></div>
     </div>
     <div class="painel">
-      <section class="cartao lista"><div class="cartao-cabecalho"><div><h2>Centros e locais</h2><p>Selecione um local para editar.</p></div><button type="button" id="novoLocal" class="botao secundario">+ Novo local</button></div><div class="filtros"><label class="campo-busca"><span class="sr-only">Buscar locais</span><input id="buscaLocal" type="search" placeholder="Buscar por nome, bairro ou cidade…"></label></div><div id="listaLocais" class="lista-eventos"><p class="vazio">Carregando…</p></div></section>
+      <section class="cartao lista"><div class="cartao-cabecalho"><div><h2>Centros e locais</h2><p>Selecione um local para editar.</p></div><button type="button" id="novoLocal" class="botao secundario">+ Novo local</button></div><div class="filtros"><label class="campo-busca"><span class="sr-only">Buscar locais</span><input id="buscaLocal" type="search" placeholder="Buscar por nome, bairro ou cidade…"></label><select id="filtroLocais" aria-label="Filtrar locais"><option value="todos">Todos</option><option value="semCoordenadas">Sem coordenadas</option><option value="erros">Endereços com erro</option></select></div><div id="listaLocais" class="lista-eventos"><p class="vazio">Carregando…</p></div></section>
       <section class="cartao editor"><div class="cartao-cabecalho"><div><h2 id="tituloEditorLocal">Novo local</h2><p>Campos com * são obrigatórios.</p></div></div>
         <form id="formLocal">
           <label>Nome do Centro / Local *<input id="nomeLocal" maxlength="180" required placeholder="Ex.: Consolador – Comunidade Espírita Cristã"></label>

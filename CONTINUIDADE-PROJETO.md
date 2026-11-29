@@ -1460,3 +1460,10 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 29/11/2026 — Integridade Agenda ↔ Acervo (autorizado)
 
 - Lista Palestras oculta PAL técnico, mantém indicadores Vídeo/MP3/PDF, acrescenta data aproximada e status de vínculo (verde/laranja/vermelho), filtros e links no quadro Pendências existente. IDs preservados internamente. Agenda passada sem acervo ativo recebe filtro próprio. Fluxo novo prioriza evento publicado, preenche título em novo registro, sincroniza data e Centro no salvamento, bloqueia duplicação de vínculo ativo; permite legado sem vínculo. Botão de criação retroativa abre Agenda com título e data somente se não aproximada; exige confirmação/publicação manual, não inventa horário. Não grava registros automaticamente, não altera mapa, Worker ou cálculo de Palestrante nesta etapa. Pendências de data histórica permanecem para regularização. Sintaxe e seis verificações de status/vínculo aprovadas. Ponto de retorno `b98b4b8c4ccd62366181671bff13c142a4aebc23`. Validação visual pendente.
+
+
+## 29/11/2026 — Atalhos de pendências, monitor de e-mails e próximos eventos (autorizado)
+
+- Pendências abrem filtros específicos de MP3, vídeo, material, PDF, vínculo, data, eventos sem acervo e locais sem coordenadas/erros. Filtros de palestras ativas correspondem aos indicadores; alteração manual do filtro remove essa restrição. Locais usa o histórico de verificação do navegador. Corrigido singular/plural de MP3/vídeo.
+- Monitor anual separa envios reais e testes, consulta pqi_comm_attempts e histórico legado anterior a installedAt, incluindo boas-vindas, com mesma classificação do painel Comunicação. Mantém monitor de cron, falhas e link Comunicação. Contagem de tentativas aceitas pelo Resend, não entregas confirmadas; histórico antigo pode ser incompleto. Sem alteração de Worker/D1.
+- Próximos eventos: três, horário brasileiro 20h/19h30min, exclui compromissos já iniciados, link filtra mês/ano do primeiro evento na Agenda. Sintaxe JS verificada; conferência de consultas D1 e renderização em produção pendente. Ponto de retorno `284c2cd19ec365edc6140c77e9b7bf0042eab69b`.

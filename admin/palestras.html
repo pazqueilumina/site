@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/admin/palestras.css?v=sete-indicadores-20261124">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=1"></script>
-  <script defer src="/admin/palestras.js?v=vinculos-20261129"></script>
+  <script defer src="/admin/palestras.js?v=pendencias-20261129"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -42,7 +42,7 @@
         <div class="cartao-cabecalho"><div><h2 id="tituloAcervo">Acervo</h2><p>Selecione uma palestra para editar.</p></div><div class="acoes-acervo"><button id="exportarPdfP" class="botao secundario" type="button" title="Imprimir as palestras exibidas" aria-label="Exportar PDF das palestras exibidas">↓ PDF</button><button id="exportarFiltradoP" class="botao secundario" type="button" title="Baixar CSV das palestras exibidas (filtro, busca e ordem)" aria-label="Baixar CSV das palestras exibidas">↓ CSV</button></div></div>
         <div class="filtros">
           <label class="campo-busca"><span class="sr-only">Buscar palestra</span><input id="buscaP" type="search" placeholder="Título ou ID…"></label>
-          <select id="filtroP" aria-label="Filtrar palestras"><option value="todos">Todas</option><option value="ativas">Ativas</option><option value="inativas">Inativas</option><option value="semAudio">Sem áudio</option><option value="semPdf">Sem PDF</option><option value="pdfPendente">PDF pendente</option><option value="naoUtiliza">Não utiliza apresentação</option><option value="materialNaoInformado">Material não informado</option><option value="comAgenda">Com vínculo na Agenda</option><option value="semAgenda">Sem vínculo na Agenda</option><option value="dataAproximada">Data aproximada</option><option value="vinculoProblema">Vínculo inválido ou divergência</option><option value="divergenciaData">Divergência de data</option></select>
+          <select id="filtroP" aria-label="Filtrar palestras"><option value="todos">Todas</option><option value="ativas">Ativas</option><option value="inativas">Inativas</option><option value="semAudio">Sem MP3</option><option value="semVideo">Sem vídeo</option><option value="semPdf">Sem PDF</option><option value="pdfPendente">PDF pendente</option><option value="naoUtiliza">Não utiliza apresentação</option><option value="materialNaoInformado">Material não informado</option><option value="comAgenda">Com vínculo na Agenda</option><option value="semAgenda">Sem vínculo na Agenda</option><option value="dataAproximada">Data aproximada</option><option value="vinculoProblema">Vínculo inválido ou divergência</option><option value="divergenciaData">Divergência de data</option></select>
           <button id="ordenarP" class="botao-ordenacao" type="button" aria-pressed="false" aria-label="Mais antigas primeiro. Clique para mostrar as mais recentes primeiro." title="Mais antigas primeiro. Clique para mostrar as mais recentes primeiro.">↑↓</button>
         </div>
         <div id="listaP" class="lista-eventos" aria-label="Lista de palestras"></div>

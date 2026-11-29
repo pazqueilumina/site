@@ -12,7 +12,7 @@ function respond(body,status=200) {
 }
 const safeCount = n => Number.isFinite(Number(n)) ? Math.max(0,Number(n)) : 0;
 const safeText = (value,max=160) => String(value||'').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[e-mail]').slice(0,max);
-const VALID_TABLES = new Set(['reminder_deliveries','monthly_deliveries','weekly_deliveries','email_worker_runs']);
+const VALID_TABLES = new Set(['reminder_deliveries','monthly_deliveries','weekly_deliveries','email_worker_runs','pqi_comm_state','pqi_comm_attempts','subscription_welcome_deliveries']);
 async function tableExists(db,name) {
   if(!VALID_TABLES.has(name)) throw Error('Tabela não permitida');
   return !!(await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").bind(name).first());
@@ -45,6 +45,22 @@ async function deliveryStats(db,table,start,end,now) {
     }))
   };
 }
+async function unifiedHistory(db,start,end,recentStart,now){
+ if(!await tableExists(db,'pqi_comm_state')||!await tableExists(db,'pqi_comm_attempts'))return null;
+ const state=await db.prepare('SELECT data FROM pqi_comm_state WHERE id=1').first();
+ let cut;try{cut=JSON.parse(state?.data||'{}').installedAt;}catch{return null;}
+ if(!cut||!Number.isFinite(Date.parse(cut)))return null;
+ const sources=[];
+ for(const [table,kind] of [['reminder_deliveries',"CASE WHEN event_id LIKE 'evt-teste-%' THEN 'test:'||reminder_type ELSE reminder_type END"],['monthly_deliveries',"CASE WHEN month_key LIKE 'test-%' THEN 'test:monthly' ELSE 'monthly' END"],['weekly_deliveries',"CASE WHEN week_key LIKE 'test-%' THEN 'test:weekly' ELSE 'weekly' END"]]){
+  if(await tableExists(db,table))sources.push({sql:"SELECT "+kind+" AS kind,status,updated_at AS at,last_error AS error FROM "+table+" WHERE updated_at<?",args:[cut]});
+ }
+ if(await tableExists(db,'subscription_welcome_deliveries'))sources.push({sql:"SELECT 'welcome' AS kind,CASE WHEN sent_at IS NOT NULL THEN 'sent' WHEN last_error IS NOT NULL THEN 'failed' ELSE 'pending' END AS status,COALESCE(sent_at,created_at) AS at,last_error AS error FROM subscription_welcome_deliveries WHERE COALESCE(sent_at,created_at)<?",args:[cut]});
+ sources.push({sql:"SELECT kind,status,at,error FROM pqi_comm_attempts WHERE at>=?",args:[cut]});
+ const union=sources.map(s=>s.sql).join(' UNION ALL '),args=sources.flatMap(s=>s.args);
+ async function stats(a,b){const r=await db.prepare("WITH history AS ("+union+") SELECT COALESCE(SUM(CASE WHEN status='sent' AND kind NOT LIKE 'test:%' THEN 1 ELSE 0 END),0) AS realSent,COALESCE(SUM(CASE WHEN status='sent' AND kind LIKE 'test:%' THEN 1 ELSE 0 END),0) AS testSent,COALESCE(SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END),0) AS failed FROM history WHERE at>=? AND at<?").bind(...args,a,b).first();const list=await db.prepare("WITH history AS ("+union+") SELECT kind,status,at,error FROM history WHERE at>=? AND at<? AND status='failed' ORDER BY at DESC LIMIT 12").bind(...args,a,b).all();const labels={monthly:'Agenda mensal',weekly:'Agenda semanal','24h':'Lembrete de 24 horas','1h':'Lembrete de 1 hora',signup:'Confirmação de inscrição',cancel:'Confirmação de cancelamento',welcome:'Boas-vindas'};return {realSent:safeCount(r.realSent),testSent:safeCount(r.testSent),failed:safeCount(r.failed),failures:list.results.map(x=>({label:(x.kind.startsWith('test:')?'Teste · ':'')+(labels[x.kind.replace(/^test:/,'')]||safeText(x.kind)),at:x.at,error:safeText(x.error),status:'failed'}))};}
+ return {annual:await stats(start,end),recent:await stats(recentStart,now)};
+}
+
 export async function onRequestGet({env,request}) {
   if(!env.EMAIL_DB || typeof env.EMAIL_DB.prepare!=='function') {
     return respond({status:'not_configured',message:'Vincule o banco D1 pazqueilumina-lembretes ao projeto Pages com o nome EMAIL_DB.'});
@@ -87,6 +103,7 @@ export async function onRequestGet({env,request}) {
     const executionErrors=runs.filter(r=>!!r.error);
     const failures=[...reminder.failures,...(monthly?.failures||[]),...(weekly?.failures||[])].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,12);
     const recentFailures=[...recentReminder.failures,...(recentMonthly?.failures||[]),...(recentWeekly?.failures||[])].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,12);
+    const unified=await unifiedHistory(db,start,end,recentStart,nowIso);
     return respond({
       status:'ok',year,periodStart:start,periodEnd:end,
       deliveries:{
@@ -94,11 +111,11 @@ export async function onRequestGet({env,request}) {
         stalled:reminder.stalled+(monthly?.stalled||0)+(weekly?.stalled||0),
         lastSentAt:[reminder.lastSentAt,monthly?.lastSentAt,weekly?.lastSentAt].filter(Boolean).sort().at(-1)||null,
         reminders:reminder,monthly:monthly?{...monthly,failures:undefined}:null,
-        monthlyReady:hasMonthly,weeklyReady:hasWeekly,failures
+        monthlyReady:hasMonthly,weeklyReady:hasWeekly,failures,...(unified?{unified:true,realSent:unified.annual.realSent,testSent:unified.annual.testSent,sent:unified.annual.realSent+unified.annual.testSent,failed:unified.annual.failed,failures:unified.annual.failures}: {})
       },
       alerts:{
         windowDays:30,failed:recentReminder.failed+(recentMonthly?.failed||0)+(recentWeekly?.failed||0),
-        stalled:recentReminder.stalled+(recentMonthly?.stalled||0)+(recentWeekly?.stalled||0),failures:recentFailures
+        stalled:recentReminder.stalled+(recentMonthly?.stalled||0)+(recentWeekly?.stalled||0),failures:recentFailures,...(unified?{failed:unified.recent.failed,failures:unified.recent.failures}:{})
       },
       monitor:{
         installed:hasRuns,pending:hasRuns&&!cron,lastRunAt:cron?.lastRunAt||null,lastSuccessAt:cron?.lastSuccessAt||null,

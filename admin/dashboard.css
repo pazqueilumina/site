@@ -260,3 +260,5 @@
 .content-row .content-media--audio .content-media-icon{background:#ffebd9;border-color:#f7c89f;color:#f28b32}
 .content-row .content-media--pdf .content-media-icon{background:#fce5e8;border-color:#f0b4bd;color:#e05260}
 .content-row .content-media--original .content-media-icon{color:#32b95d}
+
+@media(min-width:1000px){.email-monitor-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -356,15 +356,15 @@ function renderPending(palestras,agenda,emails,locais,acervo){
   const [, , , , pendentes, , naoInformados]=situacaoAcervo(acervo);
   if(naoInformados)rows.push([naoInformados+' '+(naoInformados===1?'palestra com material não informado':'palestras com material não informado'),'warn','/admin/palestras.html?filtro=materialNaoInformado']);
   if(pendentes)rows.push([pendentes+' '+(pendentes===1?'palestra com PDF pendente':'palestras com PDF pendente'),'warn','/admin/palestras.html?filtro=pdfPendente']);
-  if(missingAudio)rows.push([missingAudio+' apresentações sem MP3','warn','/admin/palestras.html']);
-  if(missingVideo)rows.push([missingVideo+' apresentações sem vídeo','warn','/admin/palestras.html']);
+  if(missingAudio)rows.push([missingAudio+' '+(missingAudio===1?'apresentação sem MP3':'apresentações sem MP3'),'warn','/admin/palestras.html?filtro=semAudio&ativas=1']);
+  if(missingVideo)rows.push([missingVideo+' '+(missingVideo===1?'apresentação sem vídeo':'apresentações sem vídeo'),'warn','/admin/palestras.html?filtro=semVideo&ativas=1']);
  }else rows.push(['Acervo indisponível no momento','warn','/admin/palestras.html']);
- if(palestras&&agenda){const checks=[['semAgenda','palestras sem vínculo na Agenda','warn'],['dataAproximada','palestras com data aproximada','warn'],['vinculoProblema','palestras com vínculo inválido ou divergência de data','danger']];for(const [key,label,tone] of checks){const n=palestras.filter(p=>key==='dataAproximada'?p.dataAproximada===true:key==='vinculoProblema'?['vinculoInvalido','divergenciaData'].includes(situacaoVinculoAgenda(p,agenda)):situacaoVinculoAgenda(p,agenda)===key).length;if(n)rows.push([n+' '+label,tone,'/admin/palestras.html?filtro='+key]);}const missing=eventosSemAcervo(agenda,palestras,todayISO()).length;if(missing)rows.push([missing+' eventos passados sem apresentação vinculada','warn','/admin/agenda.html?filtro=semAcervo']);}
+ if(palestras&&agenda){const checks=[['semAgenda','palestras sem vínculo na Agenda','warn'],['dataAproximada','palestras com data aproximada','warn'],['vinculoProblema','palestras com vínculo inválido ou divergência de data','danger']];for(const [key,label,tone] of checks){const n=palestras.filter(p=>key==='dataAproximada'?p.dataAproximada===true:key==='vinculoProblema'?['vinculoInvalido','divergenciaData'].includes(situacaoVinculoAgenda(p,agenda)):situacaoVinculoAgenda(p,agenda)===key).length;if(n)rows.push([n+' '+label,tone,'/admin/palestras.html?filtro='+key+'&ativas=1']);}const missing=eventosSemAcervo(agenda,palestras,todayISO()).length;if(missing)rows.push([missing+' eventos passados sem apresentação vinculada','warn','/admin/agenda.html?filtro=semAcervo']);}
  if(locais){
   const semCoordenadas=locais.filter(l=>!l.latitude||!l.longitude).length;
-  if(semCoordenadas)rows.push([semCoordenadas+' '+(semCoordenadas===1?'local sem coordenadas cadastradas':'locais sem coordenadas cadastradas'),'warn','/admin/locais.html']);
+  if(semCoordenadas)rows.push([semCoordenadas+' '+(semCoordenadas===1?'local sem coordenadas cadastradas':'locais sem coordenadas cadastradas'),'warn','/admin/locais.html?filtro=semCoordenadas']);
   const erros=contarErrosEnderecos(locais);
-  if(erros)rows.push([erros+' '+(erros===1?'endereço com erro':'endereços com erro')+' (verificação neste navegador)','warn','/admin/locais.html']);
+  if(erros)rows.push([erros+' '+(erros===1?'endereço com erro':'endereços com erro')+' (verificação neste navegador)','warn','/admin/locais.html?filtro=erros']);
  }
  if(agenda){const incomplete=agenda.filter(e=>!e.titulo||!e.local||!e.data||!e.horario).length;if(incomplete)rows.push([incomplete+' eventos com informações incompletas','warn','/admin/agenda.html']);}
  if(!emails||emails.status!=='ok'){
@@ -385,7 +385,7 @@ function renderPending(palestras,agenda,emails,locais,acervo){
 function emailDate(value){
  if(!value||!Number.isFinite(Date.parse(value)))return '—';
  const parts=Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
- return parts.day+'/'+parts.month+' às '+parts.hour+'h'+(parts.minute==='00'?'':parts.minute);
+ return parts.day+'/'+parts.month+' às '+Number(parts.hour)+'h'+(parts.minute==='00'?'':parts.minute+'min');
 }
 function renderSubscriberSummary(data){
  const ok=data?.status==='ok'&&data.monthly,monthly=data?.monthly||{},summary=data?.summary||{};
@@ -444,7 +444,7 @@ async function loadSubscriberStats(){
 function renderEmailStatus(data){
  const toggle=$('emailFailed'),panel=$('emailFailuresPanel'),info=$('emailMonitorInfo');
  const healthy=data?.status==='ok';
- set('emailSent',healthy?nf(data.deliveries.sent):'—');
+ set('emailSent',healthy?nf(data.deliveries.realSent??data.deliveries.sent):'—');set('emailTestSent',healthy&&data.deliveries.testSent!=null?nf(data.deliveries.testSent):'—');
  set('emailExecutionErrors',healthy&&data.monitor?.installed?nf(data.monitor.executionErrors):'—');
  set('emailLastRun',healthy?emailDate(data.monitor?.lastRunAt):'—');
  toggle.textContent=healthy?nf(Number(data.deliveries.failed||0)+Number(data.deliveries.stalled||0)):'—';
@@ -456,7 +456,7 @@ function renderEmailStatus(data){
   toggle.disabled=true;panel.hidden=true;toggle.setAttribute('aria-expanded','false');return;
  }
  const issues=[...(data.deliveries?.failures||[]).map(r=>({
-  title:(r.kind==='mensal'?'Agenda Mensal':r.kind==='semanal'?'Agenda Semanal':'Lembrete '+r.category)+(r.eventId?' · '+r.eventId:''),
+  title:r.label||(r.kind==='mensal'?'Agenda Mensal':r.kind==='semanal'?'Agenda Semanal':'Lembrete '+r.category)+(r.eventId?' · '+r.eventId:''),
   detail:r.error||'Envio não concluído.',at:r.at
  })),...(data.monitor?.errors||[]).map(r=>({
   title:'Execução · '+({cron:'Agendamento',reminders:'Lembretes',monthly:'Agenda Mensal',weekly:'Agenda Semanal',test_templates:'Teste dos lembretes',test_monthly:'Teste mensal',test_weekly:'Teste semanal'}[r.job]||r.job),
@@ -465,7 +465,7 @@ function renderEmailStatus(data){
  if(data.monitor?.stale)issues.unshift({title:'Agendamento sem execução recente',detail:'A última execução registrada tem mais de 15 minutos.',at:data.monitor.lastRunAt});
  if(!data.monitor?.installed)issues.push({title:'Monitor de execução pendente',detail:'O Worker ainda precisa gravar seu estado no D1.',at:null});
  if(data.monitor?.pending)issues.push({title:'Aguardando primeira execução',detail:'A tabela do monitor existe, mas ainda não há execução registrada.',at:null});
- if(!data.deliveries?.monthlyReady)issues.push({title:'Agenda Mensal',detail:'Aguardando o primeiro registro de envio mensal no D1.',at:null});
+ if(!data.deliveries?.unified&&!data.deliveries?.monthlyReady)issues.push({title:'Agenda Mensal',detail:'Aguardando o primeiro registro de envio mensal no D1.',at:null});
  for(const item of issues.slice(0,14)){
   const row=txt('div','','email-issue-row');
   row.append(txt('strong',item.title),txt('small',item.detail+(item.at?' · '+emailDate(item.at):'')));
@@ -478,15 +478,15 @@ function renderEmailStatus(data){
  if(!data.monitor?.installed)notices.push('Monitor de execução pendente');
  if(data.monitor?.pending)notices.push('Aguardando primeira execução');
  if(data.monitor?.stale)notices.push('Agendamento atrasado');
- if(!data.deliveries?.monthlyReady)notices.push('Agenda Mensal ainda sem registros');
+ if(!data.deliveries?.unified&&!data.deliveries?.monthlyReady)notices.push('Agenda Mensal ainda sem registros');
  const failureCount=Number(data.alerts?.failed||0)+Number(data.alerts?.stalled||0)+Number(data.monitor?.executionErrors||0);
  if(failureCount)notices.unshift(failureCount+' ocorrência(s) para verificar');
  const annualFailures=Number(data.deliveries?.failed||0)+Number(data.deliveries?.stalled||0);
  if(annualFailures)notices.push(annualFailures+' envio(s) com falha no histórico de '+data.year);
- info.textContent=notices.join(' · ')||'Nenhuma falha recente nos últimos 30 dias.';
+ info.textContent=(notices.join(' · ')||'Nenhuma falha recente nos últimos 30 dias.')+(data.deliveries?.unified?' · Histórico registrado no D1; envios aceitos pelo Resend, não confirmação de entrega.':' · Histórico antigo; testes podem estar misturados.');
  info.className='email-monitor-info'+(notices.length?' warning':'');
 }
-function renderEvents(agenda){const host=clear('eventos');if(!agenda){host.append(txt('p','Agenda indisponível.','empty-text'));return;}const upcoming=agenda.filter(e=>e.data>=todayISO()).sort((a,b)=>a.data.localeCompare(b.data)||(a.horario||'').localeCompare(b.horario||'')).slice(0,2);if(!upcoming.length){host.append(txt('p','Nenhum evento futuro cadastrado.','empty-text'));return;}upcoming.forEach(e=>{const row=txt('div','','event-row'),date=txt('span','','event-date');date.append(txt('strong',e.data.slice(8,10)),txt('span',new Date(e.data+'T12:00:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','').toUpperCase()));const info=txt('span','','event-text');info.append(txt('strong',formatarTituloSite(e.titulo)),txt('small',e.local||'Local não informado'));row.append(date,info,txt('span',e.horario||'—','event-time'));host.append(row);});}
+function renderEvents(agenda){const host=clear('eventos'),link=$('upcomingAgendaLink');link.href='/admin/agenda.html';link.textContent='Ver agenda completa →';if(!agenda){host.append(txt('p','Agenda indisponível.','empty-text'));return;}const now=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value])),today=now.year+'-'+now.month+'-'+now.day,time=now.hour+':'+now.minute;const upcoming=agenda.filter(e=>e.data>today||(e.data===today&&e.horario>=time)).sort((a,b)=>a.data.localeCompare(b.data)||(a.horario||'').localeCompare(b.horario||'')).slice(0,3);if(!upcoming.length){host.append(txt('p','Nenhum evento futuro cadastrado.','empty-text'));return;}const month=upcoming[0].data.slice(0,7);link.href='/admin/agenda.html?mes='+encodeURIComponent(month);link.textContent='Ver Agenda de '+formatarTituloSite(new Date(month+'-01T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))+' →';upcoming.forEach(e=>{const row=txt('div','','event-row'),date=txt('span','','event-date');date.append(txt('strong',e.data.slice(8,10)),txt('span',new Date(e.data+'T12:00:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','').toUpperCase()));const info=txt('span','','event-text');info.append(txt('strong',formatarTituloSite(e.titulo)),txt('small',e.local||'Local não informado'));const h=/^(\d{2}):(\d{2})$/.exec(e.horario||'');row.append(date,info,txt('span',h?Number(h[1])+'h'+(h[2]==='00'?'':h[2]+'min'):e.horario||'—','event-time'));host.append(row);});}
 function renderSummary(palestras,shorts){
  const host=clear('resumo');
  const totalShorts=Array.isArray(shorts)?shorts.length:null;
