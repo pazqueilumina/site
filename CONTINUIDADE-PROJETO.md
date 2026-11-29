@@ -1373,3 +1373,9 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 - Ponto de retorno `b7ff0cf7bff36108f1053583e909906fb413085c`. Alterações na interface administrativa e API da agenda. Duplicidade por data, horário e identidade do local, independentemente do título, bloqueada em cadastro/edição, CSV e publicação no servidor. Registros em conflito são sinalizados, nunca excluídos automaticamente. Edição do próprio evento não conta como duplicidade. Local identificado por ID ou nome normalizado, incluindo registros antigos com sufixo (YouTube).
 - Campo Centro ou local passa a ser seletor explícito para permitir troca na edição. Opção fixa YouTube no fim, sem cadastrar em Locais, sem localId ou endereço físico. Link específico existente preservado; aviso para revisão quando trocar de centro. Eventos antigos mantidos; endereço próprio e metadados preservados ao editar sem trocar centro. Links não inventados. CSV aceita YouTube.
 - 61 eventos existentes validados e preservados; nenhum dado de agenda ou locais alterado neste commit. Site público e Worker já reconhecem YouTube pelo nome como on-line; não alterar Worker. Testes de sintaxe e validação simulada de conflito, horários diferentes e opção virtual aprovados; teste visual/autenticado e deploy ainda a confirmar.
+
+
+## 29/11/2026 — Correção visual do seletor da Agenda (autorizada)
+
+- Ponto de retorno `06b1321031a60487aa3abec12fbc334fe6e470dd`. Aplicado ao seletor `#local` da Agenda o mesmo padrão dos inputs (largura integral, altura de 43px, margem superior de 8px, bordas arredondadas, foco acessível e seta nativa). CSS restrito ao formulário da Agenda, inclusive em telas estreitas; cache-busting atualizado.
+- Sem alterações no JavaScript, API, dados, opção YouTube, validação de conflitos ou Worker. Validação visual em produção ainda pendente.

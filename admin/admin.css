@@ -177,3 +177,7 @@
 .pagina-locais #formLocal input::placeholder{color:#8995a0;font-weight:400;opacity:1}
 
 .pagina-locais .status-coordenadas-local[hidden]{display:none}
+
+/* Seletor de centro da Agenda: mesmo padrão dos campos do editor. */
+.pagina-agenda .editor label select#local{display:block;margin-top:8px;width:100%;min-width:0;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 32px 0 12px;color:var(--ink);font-size:13px;background-color:white;appearance:auto}
+.pagina-agenda .editor label select#local:focus{outline:2px solid #afc6d5;outline-offset:1px;border-color:var(--navy2)}
