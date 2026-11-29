@@ -1,39 +1,23 @@
-/* Formatação de exibição dos títulos das palestras em todo o site.
-   Separadores com espaços (-, – e —) iniciam trecho com maiúscula;
-   hífens internos de palavras compostas permanecem inalterados.
-   Não modifica os títulos originais salvos no cadastro. */
+/* Padrão editorial de títulos do Paz que Ilumina: Title Case em português. Não regrava dados históricos. */
 function formatarTituloSite(titulo) {
-  const nomesProprios = [
-    ["doutrina espírita", "Doutrina Espírita"],
-    ["espírito santo", "Espírito Santo"],
-    ["chico xavier", "Chico Xavier"],
-    ["luiz gonzaga", "Luiz Gonzaga"],
-    ["pedro leopoldo", "Pedro Leopoldo"],
-    ["eurípides barsanulfo", "Eurípides Barsanulfo"],
-    ["setembro amarelo", "Setembro Amarelo"],
-    ["francisco de assis", "Francisco de Assis"],
-    ["zé", "Zé"],
-    ["jesus", "Jesus"], ["cristo", "Cristo"], ["deus", "Deus"],
-    ["consolador", "Consolador"], ["espiritismo", "Espiritismo"],
-    ["evangelho", "Evangelho"], ["kardec", "Kardec"],
-    ["allan", "Allan"], ["judas", "Judas"], ["lázaro", "Lázaro"],
-    ["pedro", "Pedro"], ["zaqueu", "Zaqueu"], ["jerusalém", "Jerusalém"],
-    ["getsêmani", "Getsêmani"], ["césar", "César"], ["miriam", "Miriam"],
-    ["saulo", "Saulo"], ["tarso", "Tarso"], ["maria", "Maria"],
-    ["nazaré", "Nazaré"], ["frança", "França"], ["brasil", "Brasil"],
-    ["uberaba", "Uberaba"], ["terra", "Terra"], ["chico", "Chico"], ["jericó", "Jericó"]
-  ];
-  let texto = String(titulo || "").toLocaleLowerCase("pt-BR");
-  texto = texto.replace(/\bd\.\s*c\./g, "d.C.").replace(/\ba\.\s*c\./g, "a.C.");
-  texto = texto.replace(/\braio x\b/g, "raio X");
-  texto = texto.replace(/(?<!\p{L})(?:ii|iii|iv|vi|vii|viii|ix|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)(?!\p{L})/gu,
-    numeral => numeral.toUpperCase());
-  for (const [nome, grafia] of nomesProprios) {
-    texto = texto.replace(new RegExp("(^|[^\\p{L}])(" + nome + ")(?=$|[^\\p{L}])", "giu"),
-      (_, antes) => antes + grafia);
-  }
-  return texto.replace(/(^|[.!?:]\s+|\s+[-–—]\s+)([\p{L}])/gu,
-    (_, inicio, letra) => inicio + letra.toLocaleUpperCase("pt-BR"));
+  const texto = String(titulo || '').trim().toLocaleLowerCase('pt-BR');
+  const pequenas = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas num numa nuns numas ao aos à às por pelo pela pelos pelas para com sem sob sobre entre contra até desde após perante ante durante e ou nem mas que se como quando enquanto porque porém pois qual quais cujo cuja cujos cujas onde janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado domingo').split(' '));
+  const especiais = {youtube:'YouTube', instagram:'Instagram', whatsapp:'WhatsApp', eua:'EUA', tdah:'TDAH', toc:'TOC', ibge:'IBGE', pdf:'PDF', csv:'CSV', onu:'ONU', oms:'OMS', feb:'FEB', ti:'TI', ia:'IA', qr:'QR', ddd:'DDD', 'd.c.':'d.C.', 'a.c.':'a.C.'};
+  const inicial = palavra => palavra.charAt(0).toLocaleUpperCase('pt-BR') + palavra.slice(1);
+  let anterior = 0, inicio = true;
+  return texto.replace(/(?:[ad]\.\s*c\.|[\p{L}\p{M}\p{N}]+(?:[-’'][\p{L}\p{M}\p{N}]+)*)/gu, (palavra, pos) => {
+    const separador = texto.slice(anterior, pos);
+    if (/[.!?:]/.test(separador) || /\s[-–—]\s/.test(separador)) inicio = true;
+    anterior = pos + palavra.length;
+    const abreviatura = palavra.replace(/\s/g,'');
+    let resultado;
+    if (Object.hasOwn(especiais, abreviatura)) resultado = especiais[abreviatura];
+    else if (/^(?:ii|iii|iv|vi|vii|viii|ix|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)$/.test(palavra)) resultado = palavra.toUpperCase();
+    else if (palavra === 'x' && /raio\s+$/.test(texto.slice(0,pos))) resultado = 'X';
+    else resultado = inicio || !pequenas.has(palavra) ? inicial(palavra) : palavra;
+    inicio = false;
+    return resultado;
+  });
 }
 
 /* Normaliza caixa alta sem alterar títulos já escritos em caixa mista. */

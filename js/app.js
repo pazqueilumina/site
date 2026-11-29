@@ -1275,7 +1275,7 @@ function montarResultadosGlobais(termo) {
   });
   (DADOS.agenda || []).forEach((e) => {
     if (corresponde(e.titulo, e.local, e.endereco, e.horario, e.data))
-      itens.push({ tipo: "Agenda", titulo: e.titulo, detalhe: [e.data, e.horario, e.local].filter(Boolean).join(" · "), url: "agenda.html?q=" + encodeURIComponent(termo) });
+      itens.push({ tipo: "Agenda", titulo: formatarTituloSite(e.titulo), detalhe: [e.data, e.horario, e.local].filter(Boolean).join(" · "), url: "agenda.html?q=" + encodeURIComponent(termo) });
   });
   if (DADOS.livro && corresponde(DADOS.livro.titulo, DADOS.livro.autor, (DADOS.livro.texto || []).join(" ")))
     itens.push({ tipo: "Livro", titulo: DADOS.livro.titulo, url: "livro.html" });

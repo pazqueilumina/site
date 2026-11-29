@@ -219,7 +219,7 @@ function preencherOpcoesAgenda(){
  for(const e of [...state.agenda].sort((a,b)=>b.data.localeCompare(a.data)||b.horario.localeCompare(a.horario))){
   if(!e.id)continue;
   const opt=document.createElement('option');opt.value=e.id;
-  opt.textContent=fmtDataAgenda(e.data)+' · '+e.horario+' · '+e.titulo+' — '+e.local;
+  opt.textContent=fmtDataAgenda(e.data)+' · '+e.horario+' · '+formatarTituloSite(e.titulo)+' — '+e.local;
   select.append(opt);
  }
  if(atual&&eventoDaAgenda(atual))select.value=atual;
@@ -236,7 +236,7 @@ function atualizarVinculoAgenda(){
   aviso.classList.add('vinculo-invalido');
   return;
  }
- texto.textContent=fmtDataAgenda(evento.data)+' às '+evento.horario+' · '+evento.local+' · '+evento.titulo;
+ texto.textContent=fmtDataAgenda(evento.data)+' às '+evento.horario+' · '+evento.local+' · '+formatarTituloSite(evento.titulo);
  aviso.textContent='Para alterar data, horário ou local, edite o evento na Agenda.';
  aviso.classList.remove('vinculo-invalido');
 }
