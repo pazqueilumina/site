@@ -25,7 +25,7 @@
       "youtubeId": "kzVKjXgBc-c",
       "titulo": "Desvendando o perispírito",
       "data": "2026-11-12",
-      "dataAproximada": true,
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "01:01:46",
       "audio": "/audio/DESVENDANDO%20O%20PERISP%C3%8DRITO.mp3",
@@ -34,7 +34,10 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "centroId": "consolador-comunidade-espirita-crista"
+      "centroId": "consolador-comunidade-espirita-crista",
+      "ativo": true,
+      "eventoId": "",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0077",
