@@ -1226,13 +1226,16 @@ function renderizarSobre() {
   const paragrafos = (DADOS.sobre.texto || [])
     .map((t) => "<p" + (t.startsWith("\"") || t.startsWith("“") ? ' class="serif-citacao"' : "") + ">" + comLinks(t) + "</p>")
     .join("");
+  const biografiaIdealizador = ["Faço parte da geração de profissionais de TI que ajudou a implementar a internet no Brasil, e essa trajetória me ensinou que tecnologia só vale a pena quando serve para aproximar pessoas.","Atualmente, sou servidor do IBGE e trabalhador do Consolador – Comunidade Espírita Cristã, onde participo das atividades da casa e me dedico ao estudo da Doutrina Espírita.","Este site nasceu da união dessas duas caminhadas: a da tecnologia e a da fé raciocinada. Sou o idealizador do projeto, desenvolvido com o apoio de inteligência artificial. O conteúdo é do palestrante; a curadoria e a organização são minhas, para que suas mensagens de esperança, consolo e transformação interior alcancem mais pessoas, a qualquer hora e em qualquer lugar.","Se a internet nos conectou ao mundo, que ela também nos ajude a nos conectar com o que há de melhor em nós."];
+  const textoIdealizador = biografiaIdealizador.map((t,i) => '<p'+(i===biografiaIdealizador.length-1?' class="sobre-frase-final"':'')+'>'+comLinks(t)+'</p>').join("");
   principal.innerHTML =
-    "<h1 class=\"titulo-pagina\">Sobre</h1>" +
-    '<p class="subtitulo-pagina">Conheça o propósito deste trabalho de divulgação.</p>' +
-    '<div class="pagina-texto">' +
-    '<img class="sobre-foto" src="img/alexandre.jpg" alt="' + escapar(DADOS.site.autor) + '">' +
-    paragrafos +
-    "</div>";
+    '<h1 class="titulo-pagina">Sobre</h1>' +
+    '<p class="subtitulo-pagina">Conheça as pessoas e o propósito deste trabalho de divulgação.</p>' +
+    '<div class="sobre-grade">' +
+    '<article class="pagina-texto sobre-perfil" id="alexandre"><header class="sobre-cabecalho"><h2>Alexandre</h2><span>Palestrante e Escritor</span></header>' +
+    '<img class="sobre-foto" src="img/alexandre.jpg" alt="'+escapar(DADOS.site.autor)+'">' + paragrafos + '</article>' +
+    '<article class="pagina-texto sobre-perfil" id="andre-lico"><header class="sobre-cabecalho"><h2>André Lico</h2><span>Idealizador do Projeto</span></header>' +
+    '<img class="sobre-foto" src="img/andre-lico.jpg" alt="André Lico">' + textoIdealizador + '</article></div>';
 }
 
 /* ---------------- PÁGINA: CONTATO ---------------- */
