@@ -9,7 +9,7 @@
 <script defer src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script defer src="/admin/report-view.js?v=printlayout-v3-20261123"></script>
 <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
-  <script defer src="/admin/palestrante.js?v=mobile-menu-fechado-20261124"></script><link rel="stylesheet" href="/admin/report-print.css?v=printlayout-v3-20261123"><link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
+  <script defer src="/admin/palestrante.js?v=agenda-atividades-20261129"></script><link rel="stylesheet" href="/admin/report-print.css?v=printlayout-v3-20261123"><link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 </head><body>
@@ -90,16 +90,16 @@
 </div></header>
 <main class="dash-content" id="dashMainContent">
 <section class="kpi-strip speaker-kpis" aria-label="Indicadores do palestrante">
-<article class="kpi kpi-blue"><div class="kpi-icon"><svg><use href="#i-presentation"/></svg></div><div class="kpi-info"><h2>Palestras</h2><strong id="kPalestras">—</strong><small>Apresentadas no período</small></div></article>
-<article class="kpi kpi-purple"><div class="kpi-icon"><svg><use href="#i-clock"/></svg></div><div class="kpi-info"><h2>Tempo total</h2><strong id="kTempo">—</strong><small>Horas de palestras</small></div></article>
-<article class="kpi kpi-sky"><div class="kpi-icon"><svg><use href="#i-clock"/></svg></div><div class="kpi-info"><h2>Duração média</h2><strong id="kMedia">—</strong><small>Por palestra</small></div></article>
+<article class="kpi kpi-blue"><div class="kpi-icon"><svg><use href="#i-presentation"/></svg></div><div class="kpi-info"><h2>Atividades realizadas</h2><strong id="kPalestras">—</strong><small id="kActivityDetail">Palestras, programas e lives</small></div></article>
+<article class="kpi kpi-purple"><div class="kpi-icon"><svg><use href="#i-clock"/></svg></div><div class="kpi-info"><h2>Tempo total</h2><strong id="kTempo">—</strong><small id="kDurationDetail">Duração registrada no Acervo</small></div></article>
+<article class="kpi kpi-sky"><div class="kpi-icon"><svg><use href="#i-clock"/></svg></div><div class="kpi-info"><h2>Duração média</h2><strong id="kMedia">—</strong><small>Por registro com duração</small></div></article>
 <article class="kpi kpi-green"><div class="kpi-icon"><svg><use href="#i-map-pin"/></svg></div><div class="kpi-info"><h2>Centros Espíritas</h2><strong id="kCentros">—</strong><small>Instituições identificadas na Agenda</small></div></article>
-<article class="kpi kpi-orange"><div class="kpi-icon"><svg><use href="#i-layers"/></svg></div><div class="kpi-info"><h2>Temas</h2><strong id="kTemas">—</strong><small>Assuntos abordados</small></div></article>
+<article class="kpi kpi-orange"><div class="kpi-icon"><svg><use href="#i-layers"/></svg></div><div class="kpi-info"><h2>Temas</h2><strong id="kTemas">—</strong><small>Temas registrados no Acervo</small></div></article>
 <article class="kpi kpi-yellow"><div class="kpi-icon"><svg><use href="#i-calendar"/></svg></div><div class="kpi-info"><h2>Mês mais ativo</h2><strong id="kPeakMonth">—</strong><small id="kPeakCount">No período</small></div></article></section>
 <div id="aviso" class="status-banner" role="status" hidden><span id="avisoTexto"></span><button type="button" id="fecharAviso" aria-label="Fechar aviso">×</button></div>
 <section class="speaker-row two-col">
-<article class="widget"><h2><svg><use href="#i-chart"/></svg>Evolução das palestras</h2><p class="widget-subtitle">Total acumulado de palestras no período</p><div id="chartMensal" class="speaker-chart"></div></article>
-<article class="widget"><h2><svg><use href="#i-clock"/></svg>Tempo de palestras</h2><p class="widget-subtitle">Horas apresentadas ao longo do período</p><div id="chartHoras" class="speaker-chart"></div></article></section>
+<article class="widget"><h2><svg><use href="#i-chart"/></svg>Evolução das atividades</h2><p class="widget-subtitle">Agenda nos meses cobertos; Acervo no histórico restante</p><div id="chartMensal" class="speaker-chart"></div></article>
+<article class="widget"><h2><svg><use href="#i-clock"/></svg>Tempo de palestras</h2><p class="widget-subtitle">Duração registrada no Acervo (total parcial)</p><div id="chartHoras" class="speaker-chart"></div></article></section>
 <section class="speaker-row one-col"><article class="widget compare-widget">
 <div class="compare-heading"><div><h2><svg><use href="#i-chart"/></svg>Comparação de períodos</h2><p class="widget-subtitle">Desempenho no período selecionado em relação ao período anterior equivalente</p></div><div class="compare-period"><svg><use href="#i-calendar"/></svg><span id="cmpPeriod">—</span></div></div>
 <div class="compare-kpis">
@@ -164,7 +164,7 @@
  </div>
  <div class="speaker-calendar-scroll"><div class="speaker-calendar" id="calendar"></div></div>
 </article></section>
-<section class="speaker-row one-col"><article class="widget"><h2><svg><use href="#i-presentation"/></svg>Histórico de palestras</h2><p class="widget-subtitle">Palestras no período · datas estimadas sinalizadas</p><div class="speaker-table-wrap"><table class="speaker-table"><thead><tr><th>Data</th><th>Apresentação</th><th>Centro Espírita / You Tube</th><th>Tema</th><th>Duração</th></tr></thead><tbody id="historico"></tbody></table></div></article></section>
+<section class="speaker-row one-col"><article class="widget"><h2><svg><use href="#i-presentation"/></svg>Histórico de atividades</h2><p class="widget-subtitle">Agenda passada (realização presumida); Acervo nos meses sem Agenda. Vínculos não confirmados ficam sem duração.</p><div class="speaker-table-wrap"><table class="speaker-table"><thead><tr><th>Data</th><th>Apresentação</th><th>Centro Espírita / You Tube</th><th>Tema</th><th>Duração</th></tr></thead><tbody id="historico"></tbody></table></div></article></section>
 <footer class="dash-footer">Indicadores do acervo de apresentações · Agenda é a fonte oficial dos eventos; datas sem vínculo confirmado podem ser estimadas <span id="refreshFeedback" class="sr-only" role="status" aria-live="polite"></span><button type="button" id="atualizar"><svg id="refreshIcon"><use href="#i-refresh"/></svg><span id="refreshLabel">Atualizar</span></button></footer>
 </main></div></div><footer class="rodape" style="padding:20px;border-top:1px solid #d7dfe4;margin-top:0;font-size:12px;text-align:center;color:#697987">© 2026 Paz Que Ilumina — Divulgação da Doutrina Espírita</footer>
 </body></html>

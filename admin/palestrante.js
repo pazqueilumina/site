@@ -17,7 +17,7 @@ const topicNames={'doutrina':'Doutrina e História','temas':'Reflexões','ultimo
 function tituloFraseApresentacao(titulo) {
   return formatarTituloSite(titulo);
 }
-let records=[],agendaEvents=[],places=new Map(),placeDetails=new Map(),error=null,range={kind:'month'},applied={month:new Date().getMonth(),year:new Date().getFullYear(),start:'',end:''};
+let records=[],materials=[],agendaEvents=[],places=new Map(),placeDetails=new Map(),error=null,range={kind:'month'},applied={month:new Date().getMonth(),year:new Date().getFullYear(),start:'',end:''};
 const today=()=>{const d=new Date();d.setHours(23,59,59,999);return d;};
 const midnight=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 function boundaries(){
@@ -29,6 +29,21 @@ function boundaries(){
  const days=Number(k)||30,start=midnight(now);start.setDate(start.getDate()-(days-1));return [start,now];
 }
 const filtered=()=>{const [a,b]=boundaries();return records.filter(p=>p.when&&p.when>=a&&p.when<=b);};
+function consolidarAtividades(presentations,agenda,now){
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const past=e=>e.data<now.date||(e.data===now.date&&e.horario<=now.time);
+ const months=new Set(agenda.map(e=>e.data.slice(0,7))),used=new Set(),linked=new Map();
+ for(const e of agenda){const exact=presentations.filter(p=>e.id&&p.eventoId===e.id);if(exact.length===1){linked.set(e,exact[0]);used.add(exact[0]);}}
+ const candidates=(e,p)=>!p.eventoId&&norm(e.titulo)===norm(p.titulo)&&e.data===p.data&&!!e.localId&&e.localId===p.centroId;
+ for(const e of agenda){if(linked.has(e))continue;const matches=presentations.filter(p=>!used.has(p)&&candidates(e,p));if(matches.length===1&&agenda.filter(x=>candidates(x,matches[0])).length===1){linked.set(e,matches[0]);used.add(matches[0]);}}
+ const tipo=t=>/^programa\b/.test(norm(t))?'programa':/^live\b/.test(norm(t))?'live':'palestra';
+ const records=agenda.filter(past).map(e=>{const p=linked.get(e);return {...(p||{}),titulo:e.titulo,data:e.data,when:date(e.data),horario:e.horario,centroId:e.localId||p?.centroId||'',localAgenda:e.local,eventoId:e.id||'',seconds:p?duration(p.duracao):null,approx:false,agendaOnly:!p,agendaLinked:!!p,tipo:tipo(e.titulo),source:'agenda'};});
+ for(const p of presentations){if(used.has(p)||!date(p.data)||p.data>now.date||months.has(p.data.slice(0,7)))continue;records.push({...p,when:date(p.data),seconds:duration(p.duracao),approx:!!p.dataAproximada,tipo:tipo(p.titulo),source:'acervo'});}
+ const reverse=new Map([...linked].map(([e,p])=>[p,e]));
+ const materials=presentations.flatMap(p=>{const e=reverse.get(p);if(e&&!past(e))return [];const d=e?e.data:p.data;if(!date(d)||d>now.date)return [];return [{...p,data:d,when:date(d),seconds:duration(p.duracao),approx:e?false:!!p.dataAproximada,localAgenda:e?.local,centroId:e?.localId||p.centroId||''}];});
+ return {records,materials};
+}
+const filteredMaterials=()=>{const [a,b]=boundaries();return materials.filter(p=>p.when&&p.when>=a&&p.when<=b);};
 const seconds=items=>items.reduce((n,p)=>n+(p.seconds||0),0);
 const knownSeconds=items=>items.filter(p=>p.seconds!==null);
 const total=items=>knownSeconds(items).length?hm(seconds(items)):'—';
@@ -295,7 +310,7 @@ function drawCumulativeChart(host,bins,unit,from,to){
   }
  });
  host.append(svg);
- host.append(el('p','Período: '+shortDate(from)+' a '+shortDate(to)+' · Agenda prevalece quando há vínculo confirmado; algumas datas do acervo são aproximadas.','widget-subtitle'));
+ host.append(el('p','Período: '+shortDate(from)+' a '+shortDate(to)+' · Agenda nos meses cobertos; Acervo no histórico restante.','widget-subtitle'));
 }
 
 function chart(id,items,field){
@@ -387,8 +402,8 @@ function comparison(){
  const current=records.filter(p=>p.when&&p.when>=first&&p.when<=last);
  const previous=records.filter(p=>p.when&&p.when>=prevFirst&&p.when<=prevLast);
  const n=current.length,p=previous.length,diff=n-p,pct=p?100*diff/p:null;
- const secs=seconds(current),prevSecs=seconds(previous),secDiff=secs-prevSecs;
- const timeComparable=p>0&&knownSeconds(previous).length>0&&(n===0||knownSeconds(current).length>0);
+ const currentMedia=materials.filter(p=>p.when>=first&&p.when<=last),previousMedia=materials.filter(p=>p.when>=prevFirst&&p.when<=prevLast);const secs=seconds(currentMedia),prevSecs=seconds(previousMedia),secDiff=secs-prevSecs;
+ const timeComparable=knownSeconds(previousMedia).length>0&&knownSeconds(currentMedia).length>0;
  const compactDate=d=>shortDate(d);
  const monthDate=d=>fmtMonthYear(d);
  const periodLabel=(a,b)=>kind==='year'?String(a.getFullYear()):kind==='month'?monthDate(a):compactDate(a)+' a '+compactDate(b);
@@ -403,7 +418,7 @@ function comparison(){
  $('cmpDeltaCount').className='compare-delta-count '+(!p?'neutral':diff<0?'negative':diff>0?'positive':'neutral');
  set('cmpCountNow',nf(n));set('cmpCountPrev',nf(p));
  set('cmpTimeDelta',timeComparable?signed(secDiff)+hm(Math.abs(secDiff)):'—');
- set('cmpTimeNow',durationLabel(current));set('cmpTimePrev',durationLabel(previous));
+ set('cmpTimeNow',durationLabel(currentMedia));set('cmpTimePrev',durationLabel(previousMedia));
  $('cmpPercent').className='compare-change '+(pct===null?'neutral':diff<0?'negative':diff>0?'positive':'neutral');
  $('cmpTimeDelta').className='compare-change '+(!timeComparable?'neutral':secDiff<0?'negative':secDiff>0?'positive':'neutral');
  const bars=(prefix,oldValue,newValue,formatter)=>{
@@ -422,7 +437,7 @@ function comparison(){
   row.append(el('span',label,'compare-summary-label'),document.createTextNode(' '+period+' — '),el('strong',value,'compare-summary-value'));
   return row;
  };
- summaryHost.append(summaryLine('Período atual:',currentLabel,nf(n)+' palestra'+(n===1?'':'s')+' · '+durationLabel(current)));
+ summaryHost.append(summaryLine('Período atual:',currentLabel,nf(n)+' palestra'+(n===1?'':'s')+' · '+durationLabel(currentMedia)));
  summaryHost.append(summaryLine('Período anterior:',previousLabel,nf(p)+' palestra'+(p===1?'':'s')));
  const variation=el('p',null,'compare-summary-line');
  variation.append(el('span','Variação:','compare-summary-label'),document.createTextNode(' '));
@@ -445,7 +460,7 @@ function comparison(){
  if(first>now)caveats.push('O período selecionado ainda não começou.');
  if(!p)caveats.push('Não há palestras no período anterior; a variação percentual não é calculável.');
  if(p&&!timeComparable)caveats.push('Durações insuficientes para comparar o tempo total.');
- const missingDuration=[...current,...previous].filter(x=>x.seconds===null).length;
+ const missingDuration=[...current,...previous].filter(x=>x.seconds===null).length;caveats.push('Contagens pela Agenda nos meses cobertos; histórico do Acervo nos demais. Durações do Acervo podem não corresponder a eventos vinculados.');
  if(missingDuration)caveats.push(nf(missingDuration)+' palestra'+(missingDuration===1?' não tem':'s não têm')+' duração informada; o tempo exibido pode ser parcial.');
  const approx=[...current,...previous].filter(x=>x.approx).length;
  if(approx)caveats.push(nf(approx)+' palestra'+(approx===1?' tem':'s têm')+' data estimada; os resultados podem mudar após confirmação.');
@@ -846,18 +861,18 @@ function annual(){
  const host=clear('anual'),years=[...new Set(records.filter(p=>p.when).map(p=>p.when.getFullYear()))].sort((a,b)=>b-a);
  if(!years.length){empty(host,'Ainda não há palestras com data informada.');return;}
  for(const y of years){
-  const group=records.filter(p=>p.when?.getFullYear()===y),prior=records.filter(p=>p.when?.getFullYear()===y-1),card=el('article',null,'speaker-year-card');
+  const group=records.filter(p=>p.when?.getFullYear()===y),prior=records.filter(p=>p.when?.getFullYear()===y-1),groupMedia=materials.filter(p=>p.when?.getFullYear()===y),priorMedia=materials.filter(p=>p.when?.getFullYear()===y-1),card=el('article',null,'speaker-year-card');
   const heading=el('div',null,'speaker-year-heading'),tag=el('span','ANO '+y,'speaker-year-tag'),count=el('strong',nf(group.length)+' palestra'+(group.length===1?'':'s'),'speaker-year-total');
   heading.append(tag,count);card.append(heading);
   const metrics=el('div',null,'speaker-year-metrics');
-  for(const [value,label] of [[total(group),'Horas de palestras'],[nf(unique(group.filter(hasCentre),'centroId')),'Centros Espíritas'],[nf(group.filter(p=>p.approx).length),'Datas estimadas']]){
+  for(const [value,label] of [[total(groupMedia),'Horas registradas no Acervo'],[nf(unique(group.filter(hasCentre),'centroId')),'Centros Espíritas'],[nf(group.filter(p=>p.approx).length),'Datas estimadas']]){
    const item=el('div',null,'speaker-year-metric');item.append(el('strong',value),el('span',label));metrics.append(item);
   }
   card.append(metrics);
   const compare=el('div',null,'speaker-year-comparison');
   if(!prior.length){compare.textContent='Sem dados de '+(y-1)+' para comparar o crescimento anual.';}
   else{
-   const diff=group.length-prior.length,pct=diff/prior.length*100,timeDiff=seconds(group)-seconds(prior);
+   const diff=group.length-prior.length,pct=diff/prior.length*100,timeDiff=seconds(groupMedia)-seconds(priorMedia);
    const prefix=n=>n>0?'+':n<0?'−':'';
    compare.append(el('strong',prefix(pct)+Math.abs(pct).toFixed(1).replace('.',',')+'% de palestras em relação a '+(y-1)));
    compare.append(el('span','Variação: '+prefix(diff)+nf(Math.abs(diff))+' palestra'+(Math.abs(diff)===1?'':'s')+' · '+prefix(timeDiff)+hm(Math.abs(timeDiff))+' de duração.'));
@@ -867,11 +882,12 @@ function annual(){
  }
 }
 function highlights(items){
+ const media=filteredMaterials();
  const host=clear('destaques'),note=$('highlightsNote');note.textContent='';
  if(!items.length){empty(host,'Ainda não há palestras neste período.');return;}
- const topics=countBy(items,p=>topicNames[p.serie]||p.serie||'Sem tema informado');
+ const topics=countBy(media.filter(p=>p.serie),p=>topicNames[p.serie]||p.serie);
  const knownCentres=items.filter(hasCentre),centres=countBy(knownCentres,p=>centreName(p));
- const longest=knownSeconds(items).sort((a,b)=>b.seconds-a.seconds)[0];
+ const longest=knownSeconds(media).sort((a,b)=>b.seconds-a.seconds)[0];
  const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];
  const peakDate=peak?new Date(peak[0]+'-01T12:00:00'):null;
  const peakLabel=peakDate?fmtMonthYear(peakDate):'Sem data informada';
@@ -897,7 +913,7 @@ function highlights(items){
  const approximate=items.filter(p=>p.approx).length;
  if(approximate)notes.push('O mês de maior atividade considera datas estimadas.');
  const monthGroups=new Map();
- for(const p of items.filter(x=>x.when)){const key=p.data.slice(0,7);monthGroups.set(key,(monthGroups.get(key)||0)+(p.seconds||0));}
+ for(const p of media.filter(x=>x.when)){const key=p.data.slice(0,7);monthGroups.set(key,(monthGroups.get(key)||0)+(p.seconds||0));}
  const best=[...monthGroups.entries()].sort((a,b)=>b[1]-a[1])[0];
  if(best&&best[1]>0){
   const date=new Date(best[0]+'-01T12:00:00');
@@ -942,7 +958,7 @@ function calendar(){
 function history(items){
  const host=clear('historico');if(!items.length){const tr=el('tr'),td=el('td','Nenhuma palestra encontrada neste período.');td.colSpan=5;tr.append(td);host.append(tr);return;}
  for(const p of [...items].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,120)){
-  const tr=el('tr'),td=el('td');td.append(document.createTextNode(fmtDate(p.data)));if(p.agendaOnly)td.append(el('div','Sem apresentação vinculada','approx'));tr.append(td);
+  const tr=el('tr'),td=el('td');td.append(document.createTextNode(fmtDate(p.data)));if(p.agendaOnly)td.append(el('div','Sem apresentação vinculada','approx'));if(p.tipo!=='palestra')td.append(el('div',p.tipo==='live'?'Live':'Programa','approx'));tr.append(td);
   const title=el('td'),displayTitle=tituloFraseApresentacao(p.titulo);if(p.youtubeId){const a=el('a',displayTitle);a.href='https://www.youtube.com/watch?v='+encodeURIComponent(p.youtubeId);a.target='_blank';a.rel='noopener noreferrer';title.append(a);}else title.textContent=displayTitle;
   tr.append(title,el('td',centreName(p)),el('td',topicNames[p.serie]||p.serie||'Sem etiqueta'),el('td',p.seconds===null?'Não informada':hm(p.seconds)));host.append(tr);
  }
@@ -950,9 +966,9 @@ function history(items){
 }
 function render(){
  if(error)return;
- const items=filtered();set('kPalestras',nf(items.length));set('kTempo',total(items));set('kMedia',knownSeconds(items).length?hm(seconds(items)/knownSeconds(items).length):'—');set('kTemas',nf(unique(items,'serie')));const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' palestra'+(peak[1]===1?'':'s')+' neste mês':'Sem palestras no período');
- chart('chartMensal',items,'count');chart('chartHoras',items,'hours');comparison();
- centreRanking();donut(items);
+ const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(media,'serie')));const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' neste mês':'Sem palestras no período');
+ chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
+ centreRanking();donut(media);
  renderJourneys();annual();highlights(items);calendar();history(items);
  set('siteStatus','Dados atualizados');
 }
@@ -964,16 +980,8 @@ async function load(){
   places=new Map(l.locais.map(x=>[x.id,x.nome]));
   placeDetails=new Map(l.locais.map(x=>[x.id,x]));
   agendaEvents=a.agenda.filter(x=>date(x.data)&&x.horario&&x.titulo&&x.local).sort((x,y)=>x.data.localeCompare(y.data)||x.horario.localeCompare(y.horario));
-  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim();
-  const presentations=p.dados.palestras.filter(p=>p.ativo!==false);
-  const used=new Set();
-  records=presentations.map(p=>{
-   // Apenas um título inequívoco e uma data próxima autorizam vincular o arquivo à Agenda.
-   const candidates=agendaEvents.filter(e=>!used.has(e)&&norm(e.titulo)===norm(p.titulo)&&date(p.data)&&Math.abs((date(e.data)-date(p.data))/86400000)<=7&&(!e.localId||!p.centroId||e.localId===p.centroId));
-   const match=candidates.length===1?candidates[0]:null;
-   if(match)used.add(match);
-   return {...p,data:match?match.data:p.data,when:date(match?match.data:p.data),horario:match?match.horario:p.horario,centroId:match?.localId||p.centroId||'',localAgenda:match?match.local:null,seconds:duration(p.duracao),approx:match?false:!!p.dataAproximada,agendaLinked:!!match};
-  });
+  const merged=consolidarAtividades(p.dados.palestras.filter(p=>p.ativo!==false),agendaEvents,journeyBrazilNow());
+  records=merged.records;materials=merged.materials;
   // Preservar os tiles já carregados; coordenadas antigas são revalidadas pelo cadastro.
   journeyMapGeneration++;journeyMapRenderVersion++;
   journeyRoutingError='';journeyRouteFailures.clear();journeyMapPoints.clear();journeyMapIssues.clear();journeyMapSignature='';journeyMapTilesUnavailable=false;
