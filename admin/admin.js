@@ -67,7 +67,7 @@ function renderizar() {
   const filtrados = estado.agenda.filter(e => {
     if (filtro === 'futuros' && e.data < hoje) return false;
     if (filtro === 'passados' && e.data >= hoje) return false;
-    if(filtro==='semAcervo'&&(!estado.acervo||e.data>=hoje||estado.acervo.some(p=>p.ativo!==false&&p.eventoId&&p.eventoId===e.id)))return false;
+    if(filtro==='semAcervo'&&(!estado.acervo||e.data>=hojeBrasilia()||estado.acervo.some(p=>p.ativo!==false&&p.eventoId&&p.eventoId===e.id)))return false;
     return correspondeBuscaAgenda(e, busca, localDoEvento(e));
   });
   // Inverter apenas a apresentação, sem alterar os registros ou o estado de publicação.

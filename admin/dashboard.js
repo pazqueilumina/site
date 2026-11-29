@@ -352,14 +352,14 @@ function situacaoAcervo(rows){return rows?[rows.length,rows.filter(p=>p.youtubeI
 function renderPending(palestras,agenda,emails,locais,acervo){
  const host=clear('pendencias'),rows=[];
  if(palestras){
-  const missingAudio=palestras.filter(p=>!p.audio).length,missingVideo=palestras.filter(p=>!p.youtubeId).length;
-  const [, , , , pendentes, , naoInformados]=situacaoAcervo(acervo);
-  if(naoInformados)rows.push([naoInformados+' '+(naoInformados===1?'palestra com material não informado':'palestras com material não informado'),'warn','/admin/palestras.html?filtro=materialNaoInformado']);
-  if(pendentes)rows.push([pendentes+' '+(pendentes===1?'palestra com PDF pendente':'palestras com PDF pendente'),'warn','/admin/palestras.html?filtro=pdfPendente']);
-  if(missingAudio)rows.push([missingAudio+' '+(missingAudio===1?'apresentação sem MP3':'apresentações sem MP3'),'warn','/admin/palestras.html?filtro=semAudio&ativas=1']);
-  if(missingVideo)rows.push([missingVideo+' '+(missingVideo===1?'apresentação sem vídeo':'apresentações sem vídeo'),'warn','/admin/palestras.html?filtro=semVideo&ativas=1']);
+  const elegiveis=palestras.filter(p=>materialPodeSerPendente(p,agenda));const missingAudio=elegiveis.filter(p=>!p.audio).length,missingVideo=elegiveis.filter(p=>!p.youtubeId).length;
+  const [, , , , pendentes, , naoInformados]=situacaoAcervo(elegiveis);
+  if(naoInformados)rows.push([naoInformados+' '+(naoInformados===1?'palestra com material não informado':'palestras com material não informado'),'warn','/admin/palestras.html?filtro=materialNaoInformado&pendencia=1']);
+  if(pendentes)rows.push([pendentes+' '+(pendentes===1?'palestra com PDF pendente':'palestras com PDF pendente'),'warn','/admin/palestras.html?filtro=pdfPendente&pendencia=1']);
+  if(missingAudio)rows.push([missingAudio+' '+(missingAudio===1?'apresentação sem MP3':'apresentações sem MP3'),'warn','/admin/palestras.html?filtro=semAudio&ativas=1&pendencia=1']);
+  if(missingVideo)rows.push([missingVideo+' '+(missingVideo===1?'apresentação sem vídeo':'apresentações sem vídeo'),'warn','/admin/palestras.html?filtro=semVideo&ativas=1&pendencia=1']);
  }else rows.push(['Acervo indisponível no momento','warn','/admin/palestras.html']);
- if(palestras&&agenda){const checks=[['semAgenda','palestras sem vínculo na Agenda','warn'],['dataAproximada','palestras com data aproximada','warn'],['vinculoProblema','palestras com vínculo inválido ou divergência de data','danger']];for(const [key,label,tone] of checks){const n=palestras.filter(p=>key==='dataAproximada'?p.dataAproximada===true:key==='vinculoProblema'?['vinculoInvalido','divergenciaData'].includes(situacaoVinculoAgenda(p,agenda)):situacaoVinculoAgenda(p,agenda)===key).length;if(n)rows.push([n+' '+label,tone,'/admin/palestras.html?filtro='+key+'&ativas=1']);}const missing=eventosSemAcervo(agenda,palestras,todayISO()).length;if(missing)rows.push([missing+' eventos passados sem apresentação vinculada','warn','/admin/agenda.html?filtro=semAcervo']);}
+ if(palestras&&agenda){const checks=[['semAgenda','palestras sem vínculo na Agenda','warn'],['dataAproximada','palestras com data aproximada','warn'],['vinculoProblema','palestras com vínculo inválido ou divergência de data','danger']];for(const [key,label,tone] of checks){const n=palestras.filter(p=>key==='dataAproximada'?p.dataAproximada===true:key==='vinculoProblema'?['vinculoInvalido','divergenciaData'].includes(situacaoVinculoAgenda(p,agenda)):situacaoVinculoAgenda(p,agenda)===key).length;if(n)rows.push([n+' '+label,tone,'/admin/palestras.html?filtro='+key+'&ativas=1']);}const missing=eventosSemAcervo(agenda,palestras,hojeBrasilia()).length;if(missing)rows.push([missing+' eventos passados sem apresentação vinculada','warn','/admin/agenda.html?filtro=semAcervo']);}
  if(locais){
   const semCoordenadas=locais.filter(l=>!l.latitude||!l.longitude).length;
   if(semCoordenadas)rows.push([semCoordenadas+' '+(semCoordenadas===1?'local sem coordenadas cadastradas':'locais sem coordenadas cadastradas'),'warn','/admin/locais.html?filtro=semCoordenadas']);
