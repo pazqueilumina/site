@@ -1445,3 +1445,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 - Horários do painel formatados centralmente em Brasília: 0h50min, 9h, 8h15min, 19h30min e 20h; datas preservadas. Aplica-se também ao histórico e indicadores que utilizam `when`.
 - Metadados dos modelos em fonte 10px, cinza discreto, sem negrito. Botão “Ver modelo” sem “/ teste”, preservando o envio de teste dentro da prévia. Ações em duas colunas alinhadas, com altura de cartões uniforme na mesma linha. Descrição da agenda semanal passa a “inscritos ativos”, sem modificar o filtro interno `weekly_opt_in`, consentimento ou destinatários.
 - Cache-busting JS/CSS; sete testes do formatador e sintaxe aprovados. Conferência visual em produção pendente. Nenhuma alteração no Worker, D1, API, cotas ou agendamentos. Ponto de retorno `fcd5304a701e2758a54665ae43d62454784f82a7`.
+
+
+## 29/11/2026 — Resend: credencial exclusiva de consulta e diagnóstico
+
+- Logs de produção mostraram HTTP 401 `restricted_api_key` em GET /usage usando a chave Sending access. Worker anterior fazia fallback para RESEND_API_KEY se RESEND_USAGE_API_KEY ausente. Novo arquivo integral `worker-pazqueilumina-resend-cotas.txt` (2.490 linhas) elimina fallback, rejeita chave igual à de envio e grava diagnóstico sem credenciais; mantém última cota válida e proteções locais. API e painel exibem motivo e horário da última falha. Seis testes simulados (sucesso, ausência, igualdade, 401, resposta inválida, falha de rede) e sintaxe aprovados. Deploy manual do Worker e verificação real pendentes. Não altera modelos, envios, cotas ou agendamentos. Ponto de retorno site `3af4241bd586f9d2f873eb282978b465a3632ac6`.
