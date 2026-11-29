@@ -1495,3 +1495,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 
 - Acervo: sete indicadores clicáveis preservados; rótulos com altura mínima uniforme e números alinhados pela base, inclusive quando os títulos quebram linha.
 - Vídeos/Shorts: cinco cartões por linha em desktop, responsividade 4/3/2 preservada, cartões compactos, círculos de 76–106px (44% da largura), títulos serifados centralizados de 13px/peso 500 (12,5px no celular), rodapé centralizado apenas Assistir com divisor discreto. Etiqueta Short mantida nas buscas fora da página de Vídeos. Títulos e miniaturas originais preservados; sem alteração de dados, navegação, rastreamento ou Worker. Títulos não convertidos automaticamente para evitar alterar grafias existentes. Sintaxe JS validada; conferência visual em produção pendente. Rollback `6164f01c22a8187435c090f9799dabeef7066614`.
+
+
+## 29/11/2026 — Shorts sem borda nas miniaturas (autorizado)
+
+- Retirados exclusivamente o aro branco e o contorno externo azul-claro das miniaturas circulares na página Vídeos. Sombras, diâmetro, recorte, tipografia e grade mantidos. Sem alterações no Worker ou nos dados. Ponto de retorno `26da06fa40f8869b0fe019ea6982d8c6ccf2dfca`.
