@@ -1121,10 +1121,11 @@
       "statusPdf": "sem-arquivo",
       "ativo": true,
       "eventoId": "",
-      "centroId": "",
+      "centroId": "youtube",
       "publicacoes": {
         "audio": "2026-11-23T22:18:10.750Z"
-      }
+      },
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0005",
