@@ -8,7 +8,7 @@
   <title>Administração da Agenda | Estudos e Reflexões Espíritas</title>
   <link rel="stylesheet" href="/admin/admin.css?v=locais-centralizados20261121">
   <script defer src="/js/titulos.js?v=normalizar-20261126"></script>
-  <script defer src="/admin/admin.js?v=titulos-20261126"></script>
+  <script defer src="/admin/admin.js?v=agenda-20261129"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -45,6 +45,7 @@
           <select id="filtro" aria-label="Filtrar eventos"><option value="todos">Todos</option><option value="futuros">Próximos</option><option value="passados">Realizados</option></select>
           <button id="ordenarAgenda" class="botao-ordenacao" type="button" aria-pressed="false" aria-label="Mais antigos primeiro. Clique para mostrar os mais recentes primeiro." title="Mais antigos primeiro. Clique para mostrar os mais recentes primeiro.">↑↓</button>
         </div>
+        <p id="avisoDuplicados" class="ajuda" style="color:#a53a31" role="status" hidden></p>
         <div id="listaEventos" class="lista-eventos"><p class="vazio">Carregando…</p></div>
       </section>
       <div class="coluna-editor">
@@ -56,8 +57,7 @@
             <label>Horário *<input id="horario" type="time" required></label>
           </div>
           <label>Título da palestra ou atividade *<input id="titulo" type="text" maxlength="180" placeholder="Ex.: A Bênção da Dor" required></label>
-          <label>Centro ou local cadastrado *<input id="local" list="opcoesLocais" autocomplete="off" type="text" maxlength="180" placeholder="Selecione um local cadastrado" required></label>
-          <datalist id="opcoesLocais"></datalist>
+          <label>Centro ou local cadastrado *<select id="local" required><option value="">Selecione um centro ou local</option></select></label>
           <input id="idLocal" type="hidden">
           <p id="avisoLocal" class="ajuda aviso-local">Selecione um Centro ou Local já cadastrado.</p>
           <p class="ajuda"><a href="/admin/locais.html">Cadastrar ou corrigir um Centro / Local</a></p>
@@ -88,7 +88,7 @@
         <div><h2 id="tituloImportacao">Importar eventos por CSV</h2><p id="arquivoCsvNome">Revise os registros antes de acrescentá-los à agenda.</p></div>
       </div>
       <div class="importacao-conteudo">
-        <p class="importacao-instrucao">Os eventos já cadastrados serão preservados. Registros inválidos serão rejeitados, e os válidos poderão ser importados. Duplicados serão ignorados. Os Centros e Locais devem estar cadastrados. Endereços e mapas vêm do Cadastro de Locais; colunas antigas de endereço e bairro serão ignoradas. Aceita datas DD/MM/AAAA ou AAAA-MM-DD e horários HH:MM. Nenhuma alteração será publicada sem clicar em <strong>Publicar alterações</strong>.</p>
+        <p class="importacao-instrucao">Os eventos já cadastrados serão preservados. Registros inválidos serão rejeitados, e os válidos poderão ser importados. Duplicados serão ignorados. Os Centros e Locais devem estar cadastrados, exceto a opção fixa YouTube. Duplicidade é verificada pela data, horário e local, independentemente do título. Endereços e mapas vêm do Cadastro de Locais; colunas antigas de endereço e bairro serão ignoradas. Aceita datas DD/MM/AAAA ou AAAA-MM-DD e horários HH:MM. Nenhuma alteração será publicada sem clicar em <strong>Publicar alterações</strong>.</p>
         <div id="resumoCsv" class="importacao-resumo" role="status" aria-live="polite"></div>
         <p id="avisoCsv" class="importacao-aviso" role="alert" hidden></p>
         <div class="importacao-tabela-rolagem">

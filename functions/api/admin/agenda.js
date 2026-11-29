@@ -1,6 +1,6 @@
 import { branchDaRequisicao } from '../../../server_lib/branch.js';
-import { obterDados, gravarDados } from '../../../server_lib/github.js';
-import { lerAgenda, substituirAgenda, validarAgenda } from '../../../server_lib/agenda.js';
+import { obterDados, gravarDados, obterLocais } from '../../../server_lib/github.js';
+import { lerAgenda, substituirAgenda, validarAgenda, validarConflitosAgenda } from '../../../server_lib/agenda.js';
 function resposta(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
@@ -32,6 +32,10 @@ export async function onRequestPut({ request, env }) {
   try {
     const file = await obterDados(env.GITHUB_TOKEN, branchDaRequisicao(request,env));
     if (file.sha !== payload.sha) return resposta({ erro: 'O arquivo foi alterado desde que você abriu o painel. Recarregue antes de publicar.' }, 409);
+    const locaisFile=await obterLocais(env.GITHUB_TOKEN,branchDaRequisicao(request,env));
+    const locais=JSON.parse(locaisFile.content).locais;
+    if(!Array.isArray(locais))throw new Error('Cadastro de locais inválido.');
+    try{validarConflitosAgenda(events,lerAgenda(file.content),locais);}catch(e){return resposta({erro:e.message},400);}
     const updated = substituirAgenda(file.content, events);
     const result = await gravarDados(env.GITHUB_TOKEN, updated, file.sha, branchDaRequisicao(request,env));
     return resposta({ ok: true, sha: result.content.sha, total: events.length, aviso: 'Alterações enviadas ao GitHub. O Cloudflare Pages publicará a nova versão após o deploy.' });

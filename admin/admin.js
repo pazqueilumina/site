@@ -3,6 +3,20 @@ const API = '/api/admin/agenda';
 const $ = id => document.getElementById(id);
 const campos = ['data', 'horario', 'titulo', 'local', 'link'];
 const estado = { agenda: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, sequencia: 0, ordemDesc: false, importacao: null, locais: [], relatorioCsv: null };
+function normalizarLocalIdentidade(valor) {
+  return String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
+}
+function localAgendaIdentificado(evento, locais) {
+  const nome=normalizarLocalIdentidade(evento.local);
+  if (/^you\s*tube(?:\s*\(on-?line\))?$/.test(nome)) return {id:'',nome:'YouTube',virtual:true};
+  const semPlataforma=nome.replace(/\s*\(you\s*tube\)$/, '');
+  return locais.find(l=>l.id===evento.localId) || locais.find(l=>normalizarLocalIdentidade(l.nome)===nome || normalizarLocalIdentidade(l.nome)===semPlataforma);
+}
+function chaveCompromisso(evento, locais) {
+  const l=localAgendaIdentificado(evento,locais);
+  return JSON.stringify([evento.data,evento.horario,l?.virtual?'plataforma:youtube':l?'id:'+l.id:evento.localId?'id:'+evento.localId:'nome:'+normalizarLocalIdentidade(evento.local)]);
+}
+
 const MESES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 function chave() { return 'e' + (++estado.sequencia); }
 function novoEventoId() { return 'evt-' + crypto.randomUUID(); }
@@ -31,6 +45,8 @@ function renderizar() {
   // Inverter apenas a apresentação, sem alterar os registros ou o estado de publicação.
   if (estado.ordemDesc) filtrados.reverse();
   const lista = $('listaEventos'); lista.replaceChildren();
+  const contagens=new Map();for(const e of estado.agenda){const k=chaveCompromisso(e,estado.locais);contagens.set(k,(contagens.get(k)||0)+1);}
+  const duplicados=[...contagens.values()].filter(n=>n>1).reduce((a,n)=>a+n,0);$('avisoDuplicados').hidden=!duplicados;$('avisoDuplicados').textContent=duplicados?`${duplicados} eventos em conflito de data, horário e local. Revise os registros sinalizados; nenhum foi excluído.`:'';
   if (!filtrados.length) { const p=document.createElement('p');p.className='vazio';p.textContent='Nenhum evento encontrado.';lista.append(p); }
   for (const e of filtrados) {
     const b=document.createElement('button');b.type='button';b.className='evento' + (e._key === estado.selecionado ? ' ativo' : '');
@@ -42,6 +58,7 @@ function renderizar() {
     const titulo=document.createElement('strong');titulo.textContent=e.titulo;
     const info=document.createElement('span');info.textContent=`${e.horario.replace(':00','h').replace(':','h')} · ${String(e.local||'').replace(/you\s*tube/gi,'You Tube')}`;
     corpo.append(titulo,info);
+    if(contagens.get(chaveCompromisso(e,estado.locais))>1){const aviso=document.createElement('span');aviso.textContent='⚠ Evento duplicado';aviso.style.color='#a53a31';corpo.append(aviso);}
     const seta=document.createElement('span');seta.className='evento-seta';seta.textContent='›';
     b.append(data,corpo,seta);b.addEventListener('click',()=>selecionar(e._key));lista.append(b);
   }
@@ -49,7 +66,7 @@ function renderizar() {
 }
 function formularioEmBranco() {
   estado.selecionado=null; estado.formularioAlterado=false;
-  $('formEvento').reset();$('local').setCustomValidity('');$('idLocal').value='';$('data').value=hojeISO();atualizarAvisoLocal();
+  $('local').querySelectorAll('option[data-legacy]').forEach(o=>o.remove());$('formEvento').reset();$('local').setCustomValidity('');$('idLocal').value='';$('data').value=hojeISO();atualizarAvisoLocal();
   $('tituloEditor').textContent='Novo evento';$('salvar').textContent='Adicionar à lista';$('excluir').hidden=true;
   renderizar();
 }
@@ -57,12 +74,12 @@ function confirmarDescarte() { return !estado.formularioAlterado || confirm('Há
 function selecionar(key) {
   if (!confirmarDescarte()) return;
   const e=estado.agenda.find(x=>x._key===key);if(!e)return;
-  estado.selecionado=key;estado.formularioAlterado=false;
+  estado.selecionado=key;estado.formularioAlterado=false;$('local').querySelectorAll('option[data-legacy]').forEach(o=>o.remove());
   for(const campo of campos) $(campo).value=e[campo] || '';
   const cadastro=localDoEvento(e);
   if(cadastro) $('local').value=cadastro.nome;
   $('local').setCustomValidity('');
-  $('idLocal').value=cadastro?.id || '';
+  $('idLocal').value=cadastro?.id || ''; if(!cadastro&&e.local){const opt=document.createElement('option');opt.value=e.local;opt.textContent=e.local+' (registro anterior)';opt.dataset.legacy='1';$('local').append(opt);$('local').value=e.local;}
   atualizarAvisoLocal();
   $('tituloEditor').textContent='Editar compromisso';$('salvar').textContent='Salvar na lista';$('excluir').hidden=false;
   renderizar();
@@ -78,7 +95,12 @@ function lerFormulario() {
   }
   $('local').setCustomValidity('');
   obj.local=cadastro.nome;
-  obj.localId=cadastro.id;
+  if(cadastro.id)obj.localId=cadastro.id;
+  const anterior=estado.agenda.find(e=>e._key===estado.selecionado);
+  if(anterior&&chaveCompromisso({...anterior,data:obj.data,horario:obj.horario},estado.locais)===chaveCompromisso(obj,estado.locais)){
+    for(const campo of ['endereco','bairro','mapa','enderecoProprio'])if(anterior[campo])obj[campo]=anterior[campo];
+    if(anterior.local && /\(you\s*tube\)/i.test(anterior.local) && !cadastro.virtual)obj.local=anterior.local;
+  }
   if (!/^https:\/\/[^\s/]+/i.test(obj.link || 'https://exemplo.org')) {
     $('link').setCustomValidity('Use um endereço começando por https://');$('link').reportValidity();return null;
   }
@@ -88,6 +110,8 @@ function lerFormulario() {
 }
 function salvarNaLista({ silencioso = false } = {}) {
   const obj=lerFormulario();if(!obj)return false;
+  const conflito=estado.agenda.find(e=>e._key!==estado.selecionado&&chaveCompromisso(e,estado.locais)===chaveCompromisso(obj,estado.locais));
+  if(conflito){mensagem('Evento duplicado: já existe “'+conflito.titulo+'” neste local, na mesma data e horário.','erro');return false;}
   obj.titulo=normalizarTituloCadastro(obj.titulo);$('titulo').value=obj.titulo;
   if(estado.selecionado){
     const i=estado.agenda.findIndex(e=>e._key===estado.selecionado);if(i<0)return false;
@@ -232,10 +256,10 @@ function validarEventoCsv(item) {
   if (e.link && !/^https:\/\/[^\s/]+(?:\/[^\s]*)?$/i.test(e.link)) return { erro: 'O link deve começar por https:// e ser válido.' };
   const local=encontrarLocal(e.local);
   if(!local) return { erro: 'Centro/Local não cadastrado. Cadastre-o na aba Locais antes de importar.' };
-  return { evento: { data:e.data, horario:e.horario, titulo:normalizarTituloCadastro(e.titulo), local:local.nome, localId:local.id, ...(e.link?{link:e.link}:{}) } };
+  return { evento: { data:e.data, horario:e.horario, titulo:normalizarTituloCadastro(e.titulo), local:local.nome, ...(local.id?{localId:local.id}:{}), ...(e.link?{link:e.link}:{}) } };
 }
 function identidadeEventoCsv(e) {
-  return [e.data, e.horario, normalizarCsv(e.titulo), normalizarCsv(e.local)].join('|');
+  return chaveCompromisso(e,estado.locais);
 }
 function avaliarImportacaoCsv() {
   const chaves = new Set(estado.agenda.map(identidadeEventoCsv));
@@ -244,7 +268,7 @@ function avaliarImportacaoCsv() {
     const validado = validarEventoCsv(item);
     if (validado.erro) { resultado.push({ ...item, status: 'Inválido', detalhe: validado.erro }); invalidos++; continue; }
     const e = validado.evento, identidade = identidadeEventoCsv(e);
-    if (chaves.has(identidade)) { resultado.push({ ...item, evento: e, status: 'Duplicado', detalhe: 'Já existe na agenda ou neste arquivo.' }); duplicados++; }
+    if (chaves.has(identidade)) { resultado.push({ ...item, evento: e, status: 'Duplicado', detalhe: 'Já existe evento na mesma data, horário e local na agenda ou neste arquivo.' }); duplicados++; }
     else { chaves.add(identidade); resultado.push({ ...item, evento: e, status: 'Novo', detalhe: '' }); novos++; }
   }
   const total = estado.agenda.length + novos;
@@ -328,29 +352,31 @@ function confirmarImportacaoCsv() {
 }
 /* Cadastro de Locais é a única origem de endereços e mapas da agenda. */
 function encontrarLocal(nome) {
-  return estado.locais.find(l => normalizarCsv(l.nome) === normalizarCsv(nome));
+  return localAgendaIdentificado({local:nome},estado.locais);
 }
 function localDoEvento(evento) {
-  return estado.locais.find(l => l.id === evento.localId) || encontrarLocal(evento.local);
+  return localAgendaIdentificado(evento,estado.locais);
 }
 async function carregarLocais() {
   const r=await fetch('/api/admin/locais',{cache:'no-store',credentials:'same-origin'});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!Array.isArray(d.locais))throw new Error(d.erro||'Cadastro de Centros e Locais indisponível. Recarregue a página.');
   estado.locais=d.locais;
-  const lista=$('opcoesLocais');lista.replaceChildren();
-  for(const local of estado.locais) {
-    const opt=document.createElement('option');opt.value=local.nome;lista.append(opt);
+  const lista=$('local');lista.replaceChildren();
+  const inicial=document.createElement('option');inicial.value='';inicial.textContent='Selecione um centro ou local';lista.append(inicial);
+  for(const local of estado.locais.filter(l=>!/^you\s*tube$/i.test(l.nome))) {
+    const opt=document.createElement('option');opt.value=local.nome;opt.textContent=local.nome;lista.append(opt);
   }
+  const youtube=document.createElement('option');youtube.value='YouTube';youtube.textContent='YouTube';lista.append(youtube);
 }
 function atualizarAvisoLocal() {
   const l=encontrarLocal($('local').value);
-  $('avisoLocal').textContent=l
+  $('avisoLocal').textContent=l?.virtual?'Evento on-line, sem centro cadastrado. Informe o link da transmissão, se disponível.':l
     ? 'Endereço e mapa vinculados ao cadastro. Para corrigir, use a aba Locais.'
     : 'Selecione um Centro ou Local cadastrado. Locais não cadastrados não podem ser salvos na agenda.';
   const bloco=$('blocoEnderecoLocal');
-  bloco.hidden=!l;
-  if(!l)return;
+  bloco.hidden=!l||!!l.virtual;
+  if(!l||l.virtual)return;
   $('enderecoLocalResumo').textContent=[l.endereco,l.bairro,[l.cidade,l.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ');
   const link=$('mapaLocalResumo');
   link.hidden=!/^https:\/\/[^\s]+$/i.test(l.maps||'');
@@ -360,6 +386,11 @@ function aplicarLocalDigitado() {
   const l=encontrarLocal($('local').value);
   $('idLocal').value=l?.id||'';
   if(l)$('local').value=l.nome;
+  // Não transferir automaticamente um link de transmissão de outro centro.
+  const anterior=estado.agenda.find(e=>e._key===estado.selecionado);
+  if(anterior&&l&&chaveCompromisso({...anterior,data:'',horario:''},estado.locais)!==chaveCompromisso({local:l.nome,localId:l.id,data:'',horario:''},estado.locais)&&$('link').value===anterior.link){
+    mensagem('Centro alterado. Confira se o link específico do evento continua correto.','alerta');
+  }
   $('local').setCustomValidity('');
   estado.formularioAlterado=true;
   atualizarAvisoLocal();
