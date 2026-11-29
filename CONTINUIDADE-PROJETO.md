@@ -1325,3 +1325,15 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 - Monitor com consumo Resend oficial via GET /usage (chave de acesso completo no Worker) e estimativa local explicitamente incompleta quando indisponível, histórico legado D1, alertas 70/90/100%, limites locais 100/dia e 3.000/mês, reserva 15/dia e 300/mês, simulador 0–1000, projeções de agendas e métricas Cloudflare Analytics opcionais (CF_ACCOUNT_ID e CF_ANALYTICS_TOKEN com leitura de conta). Cotas gratuitas de Cloudflare são diárias; totais mensais informativos.
 - Worker independente deve ser atualizado manualmente com o arquivo `worker-pazqueilumina-comunicacao.mjs` entregue na conversa, preservando todos os bindings e variáveis existentes. Código inicializa tabelas `pqi_comm_*` não destrutivas e herda estados reais das variáveis atuais na primeira execução. Não colocar segredos no repositório. Não presumir publicação do Worker pelo deploy Pages. API Resend de uso requer acesso completo; opcionalmente vincular `RESEND_USAGE_API_KEY` separada. Confirmar heartbeat, consumo, modelos, fila de teste e status antes de alterar qualquer tipo de envio. Histórico local anterior não cobre confirmações e cancelamentos.
 - Estado da publicação: commit Pages preparado para deploy automático; verificar separadamente status do provedor. Worker e operação autenticada não validados em produção nesta etapa.
+
+
+## Pendência futura — gestão de capacidade e filas de e-mail (28/11/2026)
+
+**ADIADA EXPRESSAMENTE PELO RESPONSÁVEL — não implementar agora.** Manter o plano gratuito do Resend e as proteções atuais. Reavaliar antes de atingir aproximadamente 75 inscritos ativos, ou antes se a projeção de consumo ou a plataforma de cursos indicar risco de esgotamento da cota diária. Referência atual: 100 destinatários/dia e 3.000/mês; reserva operacional existente de 15/dia e 300/mês para transacionais.
+
+- Fila persistente de disparos com distribuição entre dias, respeitando cotas diárias e mensais, sem duplicidade e sem envio de agendas já vencidas.
+- Prioridade para confirmações de inscrição e cancelamento e demais mensagens transacionais, acima de agendas em massa.
+- Reprogramação automática de envios bloqueados por cota, quando ainda úteis; não descartar silenciosamente. Registrar situação, motivo e próxima tentativa.
+- Alertas preventivos de capacidade com base em inscritos, próximos disparos, coincidência de agendas e reserva transacional; distinguir consumo real de estimativas.
+- Limites e reservas configuráveis no painel, com validação e autorização, para eventual mudança de plano ou fornecedor; avaliar consumo compartilhado com cursos antes de integrar.
+- Não contratar plano pago, modificar Worker, lógica de envios, banco ou telas por causa desta pendência sem nova autorização explícita. Esta atualização é exclusivamente documental.
