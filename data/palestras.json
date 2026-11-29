@@ -6,7 +6,7 @@
       "youtubeId": "LkVBXqm3hxU",
       "titulo": "O Cristo Consolador",
       "data": "2026-11-16",
-      "dataAproximada": true,
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:52:12",
       "audio": "/audio/O%20CRISTO%20CONSOLADOR%20-%20O%20Evangelho%20Segundo%20o%20Espiritismo%20Cap%20VI.mp3",
@@ -16,7 +16,9 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "centroId": "youtube",
-      "ativo": true
+      "ativo": true,
+      "eventoId": "",
+      "materialApresentacao": "nao-informado"
     },
     {
       "pid": "PAL-0078",
