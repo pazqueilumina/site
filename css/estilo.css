@@ -1725,7 +1725,7 @@ body[data-page="sobre"] .sobre-cabecalho{margin:0 0 22px;padding-bottom:15px;bor
 body[data-page="sobre"] .sobre-cabecalho h2{font:600 26px/1.2 var(--fonte-serif,Georgia,serif);color:var(--navy);margin:0 0 5px}
 body[data-page="sobre"] .sobre-cabecalho span{font-size:13px;color:#927747;font-weight:500}
 body[data-page="sobre"] .sobre-perfil .sobre-foto{float:right;width:32%;max-width:210px;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 35%;margin:4px 0 16px 22px;border-radius:12px}
-body[data-page="sobre"] .sobre-perfil p{overflow-wrap:break-word;text-align:left}
+body[data-page="sobre"] .sobre-perfil p{overflow-wrap:break-word;text-align:justify}
 body[data-page="sobre"] .sobre-perfil .sobre-frase-final{clear:both;font-family:var(--fonte-serif,Georgia,serif);font-size:18px;font-style:italic;font-weight:500;line-height:1.65;color:#17354e;text-align:center;margin:24px 0 0;padding:20px 6px 0;border-top:1px solid #e3d9ca}
 @media(max-width:1150px){body[data-page="sobre"] .sobre-perfil{padding:24px}body[data-page="sobre"] .sobre-grade{gap:18px}}
 @media(max-width:950px){body[data-page="sobre"] .sobre-grade{grid-template-columns:1fr;max-width:780px}}

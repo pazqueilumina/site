@@ -1505,3 +1505,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 29/11/2026 — Página Sobre com duas biografias (autorizado)
 
 - Alexandre (Palestrante e Escritor) à esquerda: texto original de DADOS.sobre e links preservados integralmente; retrato original mantido. André Lico (Idealizador do Projeto) à direita: texto final aprovado, sem editor; retrato aprovado enviado pelo usuário em img/andre-lico.jpg e verificado no GitHub. Último parágrafo destacado em Playfair Display itálico azul-marinho. Cartões equivalentes em desktop e empilhados em telas menores; fotos com proporção 4:5. Nenhuma alteração em outros conteúdos ou Worker. Sintaxe JS verificada, produção pendente. Rollback `49f0cc85e854ab378d87233690529ae8dc824538`.
+
+
+## 29/11/2026 — Refinamentos na página Sobre (autorizado)
+
+- Nome Alexandre Alves completo; link do Consolador reutilizado da biografia original também na biografia de André Lico; parágrafos justificados nos dois cartões, preservando frase final centralizada em itálico. Fotos, textos restantes e layout preservados. Worker inalterado. Ponto de retorno `bdb2c7320767f52af0b37ff1f3c9bbb198a51f86`.
