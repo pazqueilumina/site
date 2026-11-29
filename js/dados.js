@@ -475,8 +475,7 @@ const DADOS = {
       "data": "2026-12-25",
       "horario": "20:00",
       "titulo": "Live de Natal",
-      "local": "Consolador - Comunidade Espírita Cristã",
-      "endereco": "Instagram (online)"
+      "local": "YouTube"
     },
     {
       "id": "evt-0025",
