@@ -45,7 +45,13 @@ async function refreshPreviews(){
 $('refresh').addEventListener('click',refreshPreviews);$('historyFilter').addEventListener('change',renderHistory);for(const id of ['simNumber','simMonthly','simWeekly','simSundays'])$(id).addEventListener('input',simulate);simulate();refresh();refreshCf();
 const batchRoot=$('batchKinds');
 for(const [kind,title] of types){const label=el('label');const input=document.createElement('input');input.type='checkbox';input.value=kind;input.checked=true;label.append(input,document.createTextNode(title));batchRoot.append(label);}
-$('selectAll').addEventListener('click',()=>batchRoot.querySelectorAll('input').forEach(x=>x.checked=true));
+function updateBatchCount(){const n=batchRoot.querySelectorAll('input:checked').length;$('batchCount').textContent=n+' de '+types.length+' modelos selecionados';$('sendBatch').textContent='Enviar selecionados ('+n+')';$('sendBatch').disabled=n===0||busy;}
+function selectBatch(value){batchRoot.querySelectorAll('input').forEach(x=>x.checked=value);updateBatchCount();}
+$('selectAll').addEventListener('click',()=>selectBatch(true));
+$('clearAll').addEventListener('click',()=>selectBatch(false));
+batchRoot.addEventListener('change',updateBatchCount);
+$('closeBatchX').addEventListener('click',()=>$('batchDialog').close());
+updateBatchCount();
 $('closeBatch').addEventListener('click',()=>$('batchDialog').close());
-$('batchTests').addEventListener('click',()=>{if(!data?.worker.ready||busy)return;$('batchEmail').value=$('testEmail').value;$('batchDialog').showModal();});
-$('batchForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!data?.worker.ready)return;const kinds=[...batchRoot.querySelectorAll('input:checked')].map(x=>x.value),email=$('batchEmail').value.trim();if(!kinds.length){notice('Selecione pelo menos um modelo.',true);$('batchDialog').close();return;}if(!confirm('Enviar '+kinds.length+' modelo(s) de teste para '+email+'?'))return;busy=true;const b=e.currentTarget.querySelector('button[type=submit]');b.disabled=true;try{const r=await post({action:'testBatch',kinds,email,confirm:true});$('batchDialog').close();notice(r.message);}catch(err){$('batchDialog').close();notice(err.message,true);}finally{busy=false;b.disabled=false;await refresh();}});
+$('batchTests').addEventListener('click',()=>{if(!data?.worker.ready||busy)return;$('batchEmail').value=$('testEmail').value;updateBatchCount();$('batchDialog').showModal();});
+$('batchForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!data?.worker.ready)return;const kinds=[...batchRoot.querySelectorAll('input:checked')].map(x=>x.value),email=$('batchEmail').value.trim();if(!kinds.length){notice('Selecione pelo menos um modelo.',true);$('batchDialog').close();return;}if(!confirm('Enviar '+kinds.length+' modelo(s) de teste para '+email+'?'))return;busy=true;const b=e.currentTarget.querySelector('button[type=submit]');b.disabled=true;try{const r=await post({action:'testBatch',kinds,email,confirm:true});$('batchDialog').close();notice(r.message);}catch(err){$('batchDialog').close();notice(err.message,true);}finally{busy=false;updateBatchCount();await refresh();}});

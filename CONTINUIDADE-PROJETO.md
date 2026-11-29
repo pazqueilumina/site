@@ -1433,3 +1433,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 29/11/2026 — Testes administrativos em lote (autorizado)
 
 - Comunicação permite seleção dos seis modelos e envio em lote para um endereço confirmado, preservando testes individuais. Limite existente de seis testes por hora e máximo de seis pendentes, aplicado atomicamente em uma instrução SQL. Histórico individual preservado; sem alterações nos disparos reais. Worker `worker-pazqueilumina-testes-lote.txt` processa até seis itens sequencialmente por cron, mantendo reivindicação condicional, reserva transacional e proteção de cotas por envio; bloqueios de cota registrados como bloqueados. Deploy manual do Worker necessário. Ponto de retorno `2a4333abaa6e54f4c9a650d69d6c4c6c86e31293`. Sintaxe JS verificada; validação em produção pendente.
+
+
+## 29/11/2026 — Refinamento visual dos testes em lote (autorizado)
+
+- Modal Comunicação segue identidade administrativa: largura máxima 640px, cantos arredondados, fundo escurecido, título Georgia, botões existentes e campo de e-mail estilizado; opções em duas colunas no desktop e uma no celular. Selecionar/desmarcar todos, contador dinâmico, botão principal desativado sem seleção e fechamento por X ou Cancelar. Cache-busting CSS/JS. Nenhuma alteração na API, fila, Worker, cotas ou agendamentos. Sintaxe JS e vínculos dos controles verificados; inspeção visual em produção pendente. Ponto de retorno `076845894a5f326576450bcf8d365ac96ee7b725`.
