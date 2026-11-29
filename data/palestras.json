@@ -1131,8 +1131,8 @@
       "pid": "PAL-0005",
       "youtubeId": "9OjNbJN3XjQ",
       "titulo": "A história do Zé",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-05-04",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:05:48",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0005.mp3",
@@ -1142,11 +1142,12 @@
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "ativo": true,
-      "horario": "",
       "centroId": "youtube",
       "publicacoes": {
         "audio": "2026-11-23T21:04:47.246Z"
-      }
+      },
+      "eventoId": "",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0006",
