@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const state={dados:{versao:1,palestras:[]},sha:null,baseDados:null,selecionado:null,aba:'nova',dirty:false,formDirty:false,ordemDesc:false,publicados:new Set(),r2Ativo:false,r2Erro:'Verificando integração com o R2…',r2Uploading:false,pdfUploading:false,tituloEditado:false,autoSaving:false,statusSaving:false,agenda:[],agendaDisponivel:false};
 let monitorPublicacao=0,ultimoCommit='';
 
-let sessaoBloqueada=false;
+let sessaoBloqueada=false, importacaoPendente=false;
 async function verificarSessaoAdmin(){
  try{
   const r=await fetch('/api/admin/session-check',{credentials:'same-origin',cache:'no-store',redirect:'manual'});
@@ -131,7 +131,7 @@ function atualizarUploadPdf(){
  const status=$('statusPdfGithub');
  if(status.className!=='upload-r2-status')return;
  $('avisoPdfGithub').hidden=!selecionado;
- status.textContent=selecionado?'PDF selecionado. Clique em “Salvar na lista” para enviar e publicar automaticamente.':'';
+ status.textContent=selecionado?'PDF selecionado. Clique em “Salvar” para enviar e publicar automaticamente.':'';
 }
 function atualizarUploadR2(){
  const existe=state.aba==='editar'&&!!state.selecionado;
@@ -145,7 +145,7 @@ function atualizarUploadR2(){
  }
  if(status.className!=='upload-r2-status')return;
  $('avisoAudioR2').hidden=!selecionado;
- status.textContent=selecionado?'MP3 selecionado. Clique em “Salvar na lista” para enviar e publicar automaticamente.':'';
+ status.textContent=selecionado?'MP3 selecionado. Clique em “Salvar” para enviar e publicar automaticamente.':'';
 }
 async function consultarR2(){
  try{
@@ -191,7 +191,7 @@ async function enviarMp3R2(){
   completando=true;status.textContent='Finalizando o arquivo no R2…';
   const fim=await enviarJsonR2({acao:'concluir',pid,uploadId,tamanho:arquivo.size,partes});
   if(!fim.url)throw new Error('O R2 não devolveu o endereço do arquivo.');
-  // O arquivo já está no R2, mas o cadastro ainda depende de Salvar na lista + Publicar alterações.
+  // O arquivo já está no R2, mas o cadastro ainda depende de Salvar + Publicar alterações.
   $('audio').value=fim.url;state.formDirty=true;
   $('arquivoMp3R2').value='';
   status.textContent=`MP3 ${pid}.mp3 enviado ao R2. Vinculando ao cadastro…`;
@@ -398,7 +398,7 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
  delete p.horario;
   if(!p.titulo){msg('Título obrigatório.','erro');return false;}
  const i=state.dados.palestras.findIndex(x=>x.pid===pid);if(i>=0)state.dados.palestras[i]=p;else state.dados.palestras.push(p);
- state.selecionado=pid;state.dirty=true;state.formDirty=false;state.aba='editar';if(preservarArquivos)$('pid').value=pid;else preencher(p);atualizarAbas();render();if(!state.autoSaving)msg('Alteração preparada. Clique em “Publicar alterações” para enviá-la ao GitHub.','alerta');return true;
+ state.selecionado=pid;state.dirty=true;state.formDirty=false;state.aba='editar';if(preservarArquivos)$('pid').value=pid;else preencher(p);atualizarAbas();render();if(!state.autoSaving)msg('Alteração preparada.','alerta');return true;
 }
 function statusVinculo(p){return situacaoVinculoAgenda(p,state.agendaDisponivel?state.agenda:null,state.dados.palestras);}
 function palestrasVisiveis(){
@@ -429,8 +429,8 @@ function mesclarMudancas(local,base,remoto){
  return mesclado;
 }
 function pdfPendente(p){return !p.pdf&&p.materialApresentacao==='possui';}
-function render(){atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled=state.autoSaving||state.statusSaving;const rows=state.dados.palestras; $('totalP').textContent=rows.length;$('videosP').textContent=rows.filter(p=>p.youtubeId).length;$('audiosP').textContent=rows.filter(p=>p.audio).length;$('pdfsP').textContent=rows.filter(p=>p.pdf).length;$('pdfsPendentesP').textContent=rows.filter(pdfPendente).length;$('pdfsNaoUtilizaP').textContent=rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length;$('pdfsNaoInformadoP').textContent=rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length;
- $('publicarP').disabled=!state.sha||!state.dirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving;
+function render(){atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled=state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading;$('salvarP').textContent=importacaoPendente?'Salvar revisão':'Salvar';const rows=state.dados.palestras; $('totalP').textContent=rows.length;$('videosP').textContent=rows.filter(p=>p.youtubeId).length;$('audiosP').textContent=rows.filter(p=>p.audio).length;$('pdfsP').textContent=rows.filter(p=>p.pdf).length;$('pdfsPendentesP').textContent=rows.filter(pdfPendente).length;$('pdfsNaoUtilizaP').textContent=rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length;$('pdfsNaoInformadoP').textContent=rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length;
+ $('confirmarImportacaoP').disabled=!state.sha||!importacaoPendente||!state.dirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving;$('avisoImportacaoP').hidden=!importacaoPendente;
  // ORDEM é a posição cronológica no acervo completo, independentemente de busca, filtro e inversão.
  const ordemCronologica=[...rows].sort((a,b)=>(dataEfetivaPalestra(a)||'9999').localeCompare(dataEfetivaPalestra(b)||'9999')||a.pid.localeCompare(b.pid));
  const numerosOrdem=new Map(ordemCronologica.map((p,i)=>[p.pid,i+1]));
@@ -460,7 +460,7 @@ async function publicar(semConfirmacao=false,interno=false){
  if(state.formDirty&&!salvar(false,interno))return false;
  if(!state.dirty)return true;
  if(!semConfirmacao&&!confirm('Enviar as alterações do cadastro ao GitHub?'))return false;
- $('publicarP').disabled=true;msg('Enviando cadastro ao GitHub…');
+ msg('Enviando cadastro ao GitHub…');
  try{
   let dados=state.dados,sha=state.sha;
   for(let tentativa=0;tentativa<2;tentativa++){
@@ -506,7 +506,23 @@ async function salvarEEnviar(){
  if(state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading)return;
  const mp3=$('arquivoMp3R2').files[0],pdf=$('arquivoPdfGithub').files[0];
  if(pdf&&$('materialApresentacao').value==='nao-utiliza'){msg('Altere a classificação antes de enviar um PDF.','erro');return;}
- if(!mp3&&!pdf){salvar();return;}
+ if(importacaoPendente){
+  if(mp3||pdf){msg('Conclua primeiro a importação em lote na aba Importar em lote. Os arquivos selecionados não serão enviados agora.','alerta');return;}
+  if(salvar(true,true))msg('Revisão salva na lista. Conclua a importação na aba Importar em lote.','alerta');
+  return;
+ }
+ if(!mp3&&!pdf){
+  if(!state.sha){msg('Aguarde o carregamento do cadastro antes de salvar.','erro');return;}
+  if(state.dirty&&!confirm('Há alterações ainda não publicadas. Salvar também as alterações pendentes?'))return;
+  state.autoSaving=true;render();
+  try{
+   await exigirSessaoAdmin();
+   if(!salvar(true,true))return;
+   if(await publicar(true,true))acompanharPublicacao(ultimoCommit);
+  }catch(e){msg('Salvamento não concluído: '+e.message,'erro');}
+  finally{state.autoSaving=false;render();}
+  return;
+ }
  const novoNaoPublicado=state.aba==='nova'||(state.aba==='editar'&&state.selecionado&&!state.publicados.has(state.selecionado));
  if(!state.sha){msg('Aguarde o carregamento do cadastro antes de salvar.','erro');return;}
  if(mp3&&!state.r2Ativo){msg('Envio de MP3 indisponível: '+state.r2Erro,'erro');return;}
@@ -538,7 +554,7 @@ async function salvarEEnviar(){
    state.dirty=true;
   }
   msg('Vinculando arquivos ao cadastro e publicando no GitHub…');
-  if(!await publicar(true,true))throw new Error('Os arquivos enviados permanecem armazenados. Não os reenvie; use “Publicar alterações” para concluir os vínculos.');
+  if(!await publicar(true,true))throw new Error('Os arquivos enviados permanecem armazenados. Não os reenvie; clique em “Salvar” novamente para concluir os vínculos.');
   const registroFinal=state.dados.palestras.find(p=>p.pid===state.selecionado);
   if(!completo){
    msg('Publicação parcial: os arquivos enviados foram vinculados, mas houve falha em outro envio. Confira os avisos e tente novamente apenas o arquivo pendente.'+(registroFinal?.ativo===false?' A palestra permanece inativa.':''),'alerta');
@@ -577,8 +593,8 @@ function importar(items){if(!confirmarDescarte())return;const working=structured
  }
  if(problems.length){alert('Importação não aplicada. Corrija os problemas:\n'+problems.slice(0,25).join('\n'));return;}
  if(!changes.length){msg('Nenhuma linha válida encontrada.','alerta');return;}
- if(!confirm(`Prévia da importação (${changes.length} linhas):\n\n${changes.slice(0,18).join('\n')}${changes.length>18?'\n…':''}\n\nAplicar à lista? A publicação no GitHub será separada.`))return;
- state.dados.palestras=working;state.dirty=true;state.formDirty=false;state.selecionado=null;state.aba='importar';$('formP').reset();$('centroId').value='';$('pid').value=novoId();$('eventoId').value='';atualizarVinculoAgenda();atualizarAbas();render();msg(`${changes.length} linhas preparadas. Confira e publique quando estiver pronto.`, 'alerta');
+ if(!confirm(`Prévia da importação (${changes.length} linhas):\n\n${changes.slice(0,18).join('\n')}${changes.length>18?'\n…':''}\n\nAplicar à lista para revisão? A publicação ocorrerá ao confirmar a importação.`))return;
+ state.dados.palestras=working;importacaoPendente=true;state.dirty=true;state.formDirty=false;state.selecionado=null;state.aba='importar';$('formP').reset();$('centroId').value='';$('pid').value=novoId();$('eventoId').value='';atualizarVinculoAgenda();atualizarAbas();render();msg(`${changes.length} linhas preparadas. Confira os registros e clique em Confirmar importação quando estiver pronto.`, 'alerta');
 }
 function valoresExportacao(p){return [p.pid,p.titulo,p.data,p.youtubeId?'https://www.youtube.com/watch?v='+p.youtubeId:'',p.materialApresentacao||'nao-informado',p.serie,p.pdf];}
 function baixarCSV(rows,nome){
@@ -617,7 +633,16 @@ $('formP').addEventListener('submit',e=>{e.preventDefault();salvarEEnviar();});$
  $('fecharStatusPdfGithub').addEventListener('click',()=>{$('avisoPdfGithub').hidden=true;});
  $('arquivoMp3R2').addEventListener('change',()=>{$('statusAudioR2').className='upload-r2-status';atualizarUploadR2();});
  $('materialApresentacao').addEventListener('change',()=>{if($('materialApresentacao').value==='nao-utiliza'&&$('arquivoPdfGithub').files.length){if(!confirm('Descartar a seleção do PDF ainda não enviado?')){$('materialApresentacao').value='nao-informado';atualizarUploadPdf();return;}limparSelecaoPdf();}atualizarUploadPdf();});
- $('arquivoPdfGithub').addEventListener('change',()=>{$('statusPdfGithub').className='upload-r2-status';atualizarUploadPdf();});$('cancelarP').addEventListener('click',descartarFormulario);$('abaEditar').addEventListener('click',()=>trocarAba('editar'));$('abaNova').addEventListener('click',()=>trocarAba('nova'));$('abaImportar').addEventListener('click',()=>trocarAba('importar'));$('publicarP').addEventListener('click',()=>publicar());$('buscaP').addEventListener('input',render);$('filtroP').addEventListener('change',()=>{somenteAtivas=false;somentePendencias=false;$('avisoFiltroPendencia').hidden=true;render();});
+ $('arquivoPdfGithub').addEventListener('change',()=>{$('statusPdfGithub').className='upload-r2-status';atualizarUploadPdf();});$('cancelarP').addEventListener('click',descartarFormulario);$('abaEditar').addEventListener('click',()=>trocarAba('editar'));$('abaNova').addEventListener('click',()=>trocarAba('nova'));$('abaImportar').addEventListener('click',()=>trocarAba('importar'));$('confirmarImportacaoP').addEventListener('click',async()=>{
+ if(!importacaoPendente||!state.dirty||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading)return;
+ if(!confirm('Confirmar a importação e publicar os registros revisados no site?'))return;
+ state.autoSaving=true;render();
+ try{
+  await exigirSessaoAdmin();
+  if(await publicar(true,true)){importacaoPendente=false;acompanharPublicacao(ultimoCommit);}
+ }catch(e){msg('Importação não concluída: '+e.message,'erro');}
+ finally{state.autoSaving=false;render();}
+});$('buscaP').addEventListener('input',render);$('filtroP').addEventListener('change',()=>{somenteAtivas=false;somentePendencias=false;$('avisoFiltroPendencia').hidden=true;render();});
 $('ordenarP').addEventListener('click',()=>{
  state.ordemDesc=!state.ordemDesc;
  const botao=$('ordenarP');

@@ -1522,3 +1522,8 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 - Live de Natal (evt-0024): link explícito já consta no cadastro atual; renderização pública usa link explícito prioritário e fallback já conhecido para Instagram do Consolador, tanto em Home quanto Agenda. Sem inventar perfil para outros eventos. Cache-busting de app.js e dados.js nas duas páginas; hipótese de versão antiga em cache/produção não confirmada. Dados da Agenda intactos. Renovação de sessão preparada anteriormente integrada sobre o HEAD mais recente, sem sobrescrever cadastros. Validação real em navegador pendente. Ponto de retorno `23e517a66f07d1cf4758639bacc54cd4fdd4f4c9`.
 
 - Publicação autorizada em 30/11/2026. Novo ponto de retorno imediatamente anterior ao deploy: `156ffbb4f207ae2317fd96403f51ea51e3ebdbd8`; atualização concorrente do cadastro de palestras preservada. Confirmação Cloudflare a consultar após avanço da main.
+
+
+## 30/11/2026 — Salvar e publicar em uma etapa no Acervo (deploy autorizado)
+
+- Removido botão global Publicar alterações; Salvar publica cadastro individual com ou sem anexos, preservando validações, sessão e monitor de deploy. Em falhas, alterações ficam na lista/formulário para nova tentativa em Salvar; anexos já confirmados não são reenviados. CSV/URLs continuam com prévia e revisão explícita; botão Confirmar importação na aba de importação, revisões ficam locais até confirmação; uploads aguardam conclusão do lote. Sem alterações no acervo de dados, APIs, Worker, site público ou cursos. Ponto de retorno `29ff2953ffee9f4111cfdeda5999dd62865613cf`. Validação real de navegador/Cloudflare pendente.

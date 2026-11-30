@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/admin/palestras.css?v=indicadores-alinhados-20261129">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=modalidade-20261129"></script>
-  <script defer src="/admin/palestras.js?v=sessao-20261129"></script>
+  <script defer src="/admin/palestras.js?v=salvar-direto-20261130"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -25,7 +25,6 @@
   <main class="container">
     <div class="intro">
       <div><p class="sobretitulo">ACERVO DE PALESTRAS</p><h1>Gerenciar palestras</h1><p>Cadastre palestras, associe vídeos e MP3, envie PDFs ao GitHub e importe dados; IDs internos.</p></div>
-      <button id="publicarP" class="botao principal" type="button" disabled>Publicar alterações</button>
     </div>
     <div id="mensagemP" class="mensagem" hidden role="status" aria-live="polite"><span id="mensagemTexto">Carregando cadastro…</span><button id="fecharMensagemP" type="button" class="fechar-mensagem" aria-label="Fechar mensagem" title="Fechar mensagem">×</button></div>
     <div id="avisoSessaoAdmin" class="mensagem alerta" hidden role="alert">
@@ -100,11 +99,11 @@
               <label for="arquivoPdfGithub"><span id="rotuloArquivoPdf">Arquivo PDF (até 20 MiB)</span>
                 <input id="arquivoPdfGithub" type="file" accept=".pdf,application/pdf">
               </label>
-              <div id="avisoPdfGithub" class="upload-aviso" role="status" aria-live="polite"><p id="statusPdfGithub" class="upload-r2-status">Selecione um PDF e clique em Salvar na lista.</p><button id="fecharStatusPdfGithub" type="button" class="fechar-mensagem" aria-label="Fechar aviso de PDF" title="Fechar aviso">×</button></div>
+              <div id="avisoPdfGithub" class="upload-aviso" role="status" aria-live="polite"><p id="statusPdfGithub" class="upload-r2-status">Selecione um PDF e clique em Salvar.</p><button id="fecharStatusPdfGithub" type="button" class="fechar-mensagem" aria-label="Fechar aviso de PDF" title="Fechar aviso">×</button></div>
             </div>
             <div class="duas-colunas"><label>Material de apresentação<select id="materialApresentacao"><option value="nao-informado">Não informado</option><option value="possui">Possui apresentação</option><option value="nao-utiliza">Não utiliza apresentação</option></select></label><label>Série<select id="serie"><option value="temas">Reflexões</option><option value="doutrina">Doutrina e História</option><option value="evangelho">Histórias do Evangelho</option><option value="ministerio">O Ministério de Jesus</option><option value="parabolas">Parábolas</option><option value="ultimos-dias">Os Últimos Dias de Jesus</option></select></label></div>
-            <div class="acoes"><button id="salvarP" type="submit" class="botao principal">Salvar na lista</button><button id="cancelarP" type="button" class="botao discreto">Descartar alterações</button></div>
-            <p class="ajuda">Sem arquivo: salve e publique; com MP3/PDF: envio e publicação automáticos.</p>
+            <div class="acoes"><button id="salvarP" type="submit" class="botao principal">Salvar</button><button id="cancelarP" type="button" class="botao discreto">Descartar alterações</button></div>
+            <p class="ajuda">Ao salvar, o cadastro e os arquivos selecionados são publicados automaticamente.</p>
           </form>
         </div>
         <div id="painelImportar" class="importacao" role="tabpanel" aria-labelledby="abaImportar" hidden>
@@ -115,6 +114,8 @@
           <label for="urlsP" class="rotulo-importacao" id="rotuloUrlsP" hidden>URLs do You Tube</label><textarea id="urlsP" rows="5" placeholder="Cole uma URL do You Tube por linha" hidden></textarea>
           <button id="aplicarUrlsP" class="botao principal" type="button" hidden>Preparar URLs</button>
           <p class="ajuda">A importação prepara os registros para revisão. Não envia arquivos de áudio ou apresentações e não publica automaticamente.</p>
+          <div id="avisoImportacaoP" class="mensagem alerta" hidden>Há registros preparados para revisão. Confira-os no Acervo antes de confirmar a importação.</div>
+          <div class="acoes"><button id="confirmarImportacaoP" type="button" class="botao principal" disabled>Confirmar importação</button></div>
         </div>
       </section>
     </div>
