@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/admin/palestras.css?v=indicadores-alinhados-20261129">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=modalidade-20261129"></script>
-  <script defer src="/admin/palestras.js?v=pdf-drive-20261130"></script>
+  <script defer src="/admin/palestras.js?v=evento-retro-modal-20261130"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -68,7 +68,7 @@
             <label>Situação na Agenda<select id="situacaoAgenda"><option value="pendente">Sem vínculo identificado</option><option value="vinculada">Vinculada à Agenda</option><option value="online">Produção exclusiva on-line</option></select></label><label id="campoEventoAgenda">Evento da Agenda
               <select id="eventoId"><option value="">Sem vínculo com a Agenda</option></select>
             </label>
-            <p id="ajudaVinculoAgenda" class="ajuda ajuda-vinculo">Selecione um evento existente ou regularize o vínculo histórico. <button type="button" id="criarEventoHistorico" class="botao discreto">Criar evento retroativo na Agenda ↗</button></p><label>Título *<input id="titulo" maxlength="300" required></label>
+            <p id="ajudaVinculoAgenda" class="ajuda ajuda-vinculo">Selecione um evento existente ou regularize o vínculo histórico. <button type="button" id="criarEventoHistorico" class="botao discreto">Criar evento retroativo na Agenda</button></p><label>Título *<input id="titulo" maxlength="300" required></label>
             <div id="sugestoesAgenda" class="sugestoes-agenda" hidden><strong>Possíveis correspondências na Agenda</strong><p class="ajuda">Confira título, data e local antes de selecionar. Nenhum vínculo é gravado automaticamente.</p><div id="listaSugestoesAgenda"></div></div><div id="resumoEvento" class="resumo-evento" hidden>
               <strong>Informações do evento na Agenda</strong>
               <p id="dadosEvento"></p>
@@ -121,5 +121,20 @@
     </div>
   </main>
   <footer class="rodape">© 2026 Paz Que Ilumina — Divulgação da Doutrina Espírita</footer>
+<dialog id="modalEventoRetro" aria-labelledby="retroCabecalho" class="retro-modal">
+ <div class="retro-cabecalho"><h2 id="retroCabecalho">▣ Criar Evento Retroativo</h2><button type="button" id="retroFechar" class="retro-fechar" aria-label="Fechar">×</button></div>
+ <form id="formEventoRetro">
+ <label>Título da palestra *<input id="retroTitulo" required maxlength="180"></label>
+ <div class="duas-colunas"><label>Data da apresentação *<input type="date" id="retroData" required></label><label>Horário *<input type="time" id="retroHora" required></label></div>
+ <p class="ajuda" id="retroAproximada" hidden>Data anteriormente aproximada. Confirme a data exata antes de criar o evento.</p>
+ <label>Centro Espírita ou plataforma *<select id="retroCentro" required></select></label>
+ <p class="retro-info">ⓘ O evento será cadastrado na Agenda e selecionado automaticamente na palestra. Salve a palestra para confirmar o vínculo.</p>
+ <div id="retroErro" role="alert" class="mensagem erro" hidden></div>
+ <div class="retro-acoes"><button type="button" id="retroCancelar" class="botao discreto">Cancelar</button><button type="submit" id="retroCriar" class="botao principal">Criar e Vincular Evento</button></div>
+ </form></dialog>
+ <style>
+ .retro-modal{box-sizing:border-box;width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid #d7dfe4;border-radius:15px;background:#fff;color:#17354e;box-shadow:0 18px 60px #0004}
+ .retro-modal::backdrop{background:#142c4266}.retro-cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e1e6eb;padding-bottom:14px;margin-bottom:18px}.retro-cabecalho h2{font:600 23px Georgia,serif;margin:0}.retro-fechar{font-size:26px;border:0;background:none;color:#64748b;padding:0 5px}.retro-modal label{display:block;font-size:12px;font-weight:700;margin-bottom:15px;min-width:0}.retro-modal input,.retro-modal select{display:block;width:100%;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 10px;margin-top:7px;background:#fff;color:#17354e;font-size:14px;min-width:0}.retro-info{font-size:12px;color:#64748b;line-height:1.6}.retro-acoes{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #e1e6eb;padding-top:16px;margin-top:16px;flex-wrap:wrap}.retro-modal .mensagem{margin-top:12px}.retro-modal .ajuda{margin:0 0 14px}@media(max-width:500px){.retro-modal{padding:18px}.retro-cabecalho h2{font-size:20px}.retro-acoes .botao{flex:1}}
+ </style>
 </body>
 </html>

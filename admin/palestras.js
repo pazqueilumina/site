@@ -628,7 +628,51 @@ function exportarFiltrado(){baixarCSV(palestrasVisiveis(),'palestras-'+$('filtro
 $('fecharMensagemP').addEventListener('click',()=>{ $('mensagemP').hidden=true; });
 $('situacaoAgenda').addEventListener('change',()=>{if($('situacaoAgenda').value!=='vinculada')$('eventoId').value='';atualizarVinculoAgenda();});
 $('eventoId').addEventListener('change',()=>{$('situacaoAgenda').value=$('eventoId').value?'vinculada':'pendente';atualizarVinculoAgenda();const e=eventoDaAgenda($('eventoId').value);if(e&&!state.selecionado){$('titulo').value=formatarTituloSite(e.titulo);state.tituloEditado=true;}});
-$('criarEventoHistorico').addEventListener('click',()=>{const p=state.dados.palestras.find(x=>x.pid===state.selecionado);if(state.formDirty||state.dirty){msg('Salve as alterações antes de abrir a Agenda.','alerta');return;}const q=new URLSearchParams({novo:'1',titulo:p?.titulo||$('titulo').value});if(p?.data&&!p.dataAproximada)q.set('data',p.data);if(p?.centroId)q.set('centro',p.centroId);window.open('/admin/agenda.html?'+q,'_blank','noopener');});
+let eventoRetroId='',eventoRetroOcupado=false;
+function abrirEventoRetro(){
+ const d=$('modalEventoRetro');if(d.open)return;
+ if(state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading){msg('Aguarde a conclusão da operação atual.','alerta');return;}
+ const p=eventoDaAgenda($('eventoId').value);
+ $('retroTitulo').value=$('titulo').value;
+ $('retroData').value=p?.data||$('data').value;
+ $('retroHora').value='';
+ const c=$('retroCentro');c.replaceChildren(...Array.from($('centroId').options,o=>o.cloneNode(true)));
+ if(!Array.from(c.options).some(o=>o.value==='instagram'))c.add(new Option('Instagram','instagram'));
+ c.value=p?.localId||$('centroId').value;
+ $('retroAproximada').hidden=$('aproximada').value!=='sim'||!!p;
+ $('retroErro').hidden=true;eventoRetroId='evt-'+crypto.randomUUID();d.showModal();
+}
+function erroRetro(s){$('retroErro').textContent=s;$('retroErro').hidden=false;}
+async function criarEventoRetro(e){
+ e.preventDefault();if(eventoRetroOcupado)return;
+ const form=$('formEventoRetro');if(!form.reportValidity())return;
+ const c=$('retroCentro'),id=c.value,titulo=$('retroTitulo').value.trim(),data=$('retroData').value,horario=$('retroHora').value;
+ if(!titulo){erroRetro('Informe o título.');return;}
+ const hoje=new Date();const hojeLocal=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+String(hoje.getDate()).padStart(2,'0');
+ if(data>hojeLocal){erroRetro('Informe uma data de hoje ou anterior.');return;}
+ const virtual=['youtube','instagram'].includes(id);
+ const evento={id:eventoRetroId,titulo:normalizarTituloCadastro(titulo),data,horario,local:virtual?(id==='youtube'?'YouTube':'Instagram'):c.selectedOptions[0].textContent,...(virtual?{}:{localId:id})};
+ eventoRetroOcupado=true;$('retroCriar').disabled=true;$('retroCancelar').disabled=true;$('retroFechar').disabled=true;$('retroErro').hidden=true;$('retroCriar').textContent='Criando evento…';
+ try{
+  await exigirSessaoAdmin();
+  const r=await fetchAdminP('/api/admin/agenda',{credentials:'same-origin',cache:'no-store'});const o=await r.json().catch(()=>({}));
+  if(!r.ok||!o.sha||!Array.isArray(o.agenda))throw Error(o.erro||'Agenda indisponível.');
+  const anterior=o.agenda.find(x=>x.id===evento.id);
+  if(anterior&&['titulo','data','horario','local'].some(k=>anterior[k]!==evento[k]))throw Error('O evento já foi criado com outros dados. Feche a janela e selecione o evento existente.');
+  if(!anterior){
+   const w=await fetchAdminP('/api/admin/agenda',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:o.sha,agenda:[...o.agenda,evento]})});
+   const z=await w.json().catch(()=>({}));if(!w.ok||!z.ok)throw Error(z.erro||'Não foi possível confirmar a criação. Tente novamente para conferir o registro.');
+  }
+  state.agenda=anterior?o.agenda:[...o.agenda,evento];state.agendaDisponivel=true;preencherOpcoesAgenda();
+  $('eventoId').value=evento.id;$('situacaoAgenda').value='vinculada';atualizarVinculoAgenda();state.formDirty=true;
+  $('modalEventoRetro').close();msg('Evento publicado na Agenda e selecionado na palestra. Clique em Salvar para gravar o vínculo e as demais alterações.','sucesso');
+ }catch(err){erroRetro(err.message+' Os dados da palestra foram mantidos.');}
+ finally{eventoRetroOcupado=false;$('retroCriar').disabled=false;$('retroCancelar').disabled=false;$('retroFechar').disabled=false;$('retroCriar').textContent='Criar e Vincular Evento';}
+}
+$('criarEventoHistorico').addEventListener('click',abrirEventoRetro);
+$('formEventoRetro').addEventListener('submit',criarEventoRetro);
+for(const id of ['retroCancelar','retroFechar'])$(id).addEventListener('click',()=>{if(!eventoRetroOcupado)$('modalEventoRetro').close();});
+$('modalEventoRetro').addEventListener('cancel',e=>{if(eventoRetroOcupado)e.preventDefault();});
 $('formP').addEventListener('submit',e=>{e.preventDefault();salvarEEnviar();});$('formP').addEventListener('input',e=>{if(e.target.id==='titulo')state.tituloEditado=true;if(!['arquivoMp3R2','arquivoPdfGithub'].includes(e.target.id))state.formDirty=true;});$('formP').addEventListener('change',e=>{if(!['arquivoMp3R2','arquivoPdfGithub'].includes(e.target.id))state.formDirty=true;});
  $('fecharStatusAudioR2').addEventListener('click',()=>{$('avisoAudioR2').hidden=true;});
  $('fecharStatusPdfGithub').addEventListener('click',()=>{$('avisoPdfGithub').hidden=true;});

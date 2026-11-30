@@ -1549,3 +1549,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Canonicalização do acesso administrativo (deploy autorizado)
 
 - Confirmado pelo responsável: /admin sem barra devolvia JSON de acesso restrito, enquanto /admin/ apresentava autenticação normalmente. Middleware administrativo redireciona exclusivamente GET/HEAD de /admin para /admin/ com HTTP 307, preservando parâmetros e sem cache. Destino e demais rotas continuam sujeitos à validação original de JWT; nenhuma alteração no Access global, APIs, Worker ou cursos. Sintaxe e cinco cenários simulados aprovados; validação em produção pendente. Ponto de retorno `90d388fcacc71d5a1c1ddf18588ea1a52944e38e`.
+
+
+## 30/11/2026 — Modal para evento retroativo no Acervo (implementação autorizada)
+
+- Elimina dependência circular entre salvar palestra e criar evento. Dialog nativo responsivo sobre o formulário, com título/data/centro atuais, horário obrigatório, aviso de data aproximada, cancelar e criar. Usa GET recente e PUT da API existente da Agenda, com SHA e validações de servidor (inclusive duplicidade); ID estável durante tentativas na janela. Sem limpar formulário ou arquivos. Após sucesso, seleciona evento e fecha modal; Salvar confirma vínculo no Acervo. Não há transação atômica entre Agenda e Acervo, evento já publicado permanece se usuário descartar palestra. Nenhuma alteração no Access ou cursos. Sintaxe JS validada; teste real de navegador pendente. Ponto de retorno `1a99a252f6dc813181a47c0785f87a326984f8fb`.
