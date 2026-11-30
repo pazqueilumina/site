@@ -213,6 +213,14 @@ const DADOS = {
       "localId": "grupo-espirita-fonte-viva"
     },
     {
+      "id": "evt-6a638706-615a-4b12-844a-f644f953ea7a",
+      "data": "2026-08-22",
+      "horario": "17:00",
+      "titulo": "A Transformação de Zaqueu",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-128bf89c-61e7-42cd-b6ee-7a7cd52259f7",
       "data": "2026-09-02",
       "horario": "19:30",
