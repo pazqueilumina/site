@@ -1645,8 +1645,8 @@
       "pid": "PAL-0013",
       "youtubeId": "FlC8A8V1Pnw",
       "titulo": "Nas terras de Chico - Parte 1 - Pedro Leopoldo",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-04-11",
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:58:28",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0013.mp3",
@@ -1658,7 +1658,13 @@
       "publicacoes": {
         "audio": "2026-11-23T22:20:53.784Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "evt-5f55ef7e-f23d-4fab-83c7-b2cc7e1d9bd8",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0014",
