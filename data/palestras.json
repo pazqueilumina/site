@@ -529,8 +529,8 @@
       "pid": "PAL-0045",
       "youtubeId": "Use3-Vb1avU",
       "titulo": "O suicídio à luz da Doutrina Espírita: reflexões e esperança no Setembro Amarelo",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-09-01",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:01:07",
       "audio": "https://archive.org/details/o-suicidio-a-luz-da-doutrina-espirita-reflexoes-e-esperanca-no-setembro-amarelo",
@@ -541,7 +541,13 @@
       "statusPdf": "existente",
       "publicacoes": {
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "evt-0d4eff5b-81ad-47ba-b45e-f596ea026463",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0046",
