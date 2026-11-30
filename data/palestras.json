@@ -641,8 +641,8 @@
       "pid": "PAL-0053",
       "youtubeId": "BE-cIL_nwbQ",
       "titulo": "Você é feliz?",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-12",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:16:45",
       "audio": "https://archive.org/details/voce-e-feliz",
@@ -650,7 +650,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0054",
