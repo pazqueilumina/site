@@ -1,5 +1,10 @@
 import { verificarAcesso } from '../../server_lib/access.js';
 export async function onRequest(context) {
+  // Canonicaliza exclusivamente a navegação para /admin antes da autenticação.
+  const url = new URL(context.request.url);
+  if (url.pathname === '/admin' && ['GET', 'HEAD'].includes(context.request.method)) {
+    return new Response(null, { status: 307, headers: { 'Location': '/admin/' + url.search, 'Cache-Control': 'no-store' } });
+  }
   const auth = await verificarAcesso(context.request, context.env);
   if (!auth.ok) return auth.response;
   const response = await context.next();

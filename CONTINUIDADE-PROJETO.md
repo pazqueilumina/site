@@ -1544,3 +1544,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 - PDF vinculado: somente links do Google Drive no formato /file/d/.../view recebem o ID da palestra como referência visual (PAL-0031.pdf no único registro com esse formato encontrado). Outros arquivos mantêm o nome real derivado do endereço, como PAL-0019.pdf. URL, link Visualizar e dados intactos. Sintaxe JS e cinco cenários simulados de nome aprovados. Internacionalização continua apenas planejada. Ponto de retorno `32a46e7725712dc8c3e1efe39a1d67eb6e823bc6`; confirmação Cloudflare pendente.
 
 - Ponto de retorno atualizado antes da publicação: `953c3606de0857bf034556a7a8ab2451558e9712`. Alterações concorrentes do cadastro preservadas.
+
+
+## 30/11/2026 — Canonicalização do acesso administrativo (deploy autorizado)
+
+- Confirmado pelo responsável: /admin sem barra devolvia JSON de acesso restrito, enquanto /admin/ apresentava autenticação normalmente. Middleware administrativo redireciona exclusivamente GET/HEAD de /admin para /admin/ com HTTP 307, preservando parâmetros e sem cache. Destino e demais rotas continuam sujeitos à validação original de JWT; nenhuma alteração no Access global, APIs, Worker ou cursos. Sintaxe e cinco cenários simulados aprovados; validação em produção pendente. Ponto de retorno `90d388fcacc71d5a1c1ddf18588ea1a52944e38e`.
