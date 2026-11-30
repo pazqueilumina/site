@@ -295,8 +295,8 @@
       "pid": "PAL-0058",
       "youtubeId": "fAu11O-o0BA",
       "titulo": "O mais longo dos últimos dias de Jesus - A parábola dos talentos e o plano para prender Jesus",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-10-01",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:25",
       "audio": "https://archive.org/details/o-mais-longo-dos-u-ltimos-dias-de-jesus-a-para-bola-dos-talentos-e-o-plano-para-prender-jesus",
@@ -304,7 +304,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0059",
