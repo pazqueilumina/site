@@ -240,8 +240,8 @@
       "pid": "PAL-0067",
       "youtubeId": "sejFaiKaOlo",
       "titulo": "O quarto dos últimos dias de Jesus - O lava-pés e a última ceia",
-      "data": "2026-10-10",
-      "dataAproximada": true,
+      "data": "2026-10-08",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:57:52",
       "audio": "https://archive.org/details/o-quarto-dos-u-ltimos-dias-de-jesus-o-lava-pe-s-e-a-u-ltima-ceia",
@@ -249,7 +249,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0056",
