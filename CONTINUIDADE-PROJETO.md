@@ -1559,3 +1559,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Salvar diretamente nas demais abas (implementação solicitada)
 
 - Agenda, Locais e Shorts: botão global Publicar alterações removido. Salvar individual, exclusões confirmadas, ativação e ordem dos Shorts passam a gravar diretamente nas APIs existentes. CSV da Agenda exige prévia e confirmação; coordenadas verificadas em Locais exigem confirmação explícita. Ação Tentar novamente aparece na situação quando há alterações pendentes; dados mantidos em falha, bloqueio de edição durante envio e validação de SHA continuam. Demais abas não possuíam botão global; Acervo permanece como está. Sem alteração de dados, segurança, APIs ou cursos. Sintaxe JS e presença/ausência de elementos verificadas; testes de navegador e Cloudflare pendentes. Ponto de retorno `d089e90b6bcd256a32b5a62ce88d0ddbd22dc464`.
+
+
+## 30/11/2026 — Aparência do botão de evento retroativo (deploy autorizado)
+
+- Botão Criar evento retroativo na Agenda no Acervo passa de discreto para principal (azul-escuro com texto branco), com ícone de calendário e adição. Preserva posição, dimensões do padrão de botão, ID, evento de clique, modal e validações. Alteração exclusivamente visual; nenhum cadastro alterado. Ponto de retorno `ce89612985f30ad2c70b8b43e139a9833c01afe9`. Conferência visual em produção pendente.
