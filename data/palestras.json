@@ -610,8 +610,8 @@
       "pid": "PAL-0034",
       "youtubeId": "igDTJfGqSsI",
       "titulo": "O terceiro ano do ministério de Jesus - Mês de fevereiro do ano 33 d.C.",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-07-31",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:01:28",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0034.mp3",
@@ -619,10 +619,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:48:35.018Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0035",
