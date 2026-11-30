@@ -373,8 +373,8 @@
       "pid": "PAL-0063",
       "youtubeId": "W0pNwqssi4Q",
       "titulo": "O terceiro dos últimos dias de Jesus (parte 2) - O sermão dos oito ais - O óbolo da viúva",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-10-18",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:03:56",
       "audio": "https://archive.org/details/o-terceiro-dos-u-ltimos-dias-de-jesus-parte-2-o-serma-o-dos-oito-ais-o-o-bolo-da-viuva",
@@ -382,7 +382,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0064",
