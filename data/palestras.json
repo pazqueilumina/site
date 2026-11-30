@@ -1208,8 +1208,8 @@
       "pid": "PAL-0007",
       "youtubeId": "Dlpdfxi1InE",
       "titulo": "As primeiras curas e pregações de Jesus",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-05-02",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:48",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0007.mp3",
@@ -1217,10 +1217,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:06:27.065Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0008",
