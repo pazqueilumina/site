@@ -944,8 +944,8 @@
       "pid": "PAL-0017",
       "youtubeId": "TctVpaY7txc",
       "titulo": "Que queres que eu te faça? Procedimentos para se alcançar a cura real",
-      "data": "2026-06-07",
-      "dataAproximada": true,
+      "data": "2026-06-04",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:49:46",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0017.mp3",
@@ -953,10 +953,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:59:39.443Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0018",
