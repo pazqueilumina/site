@@ -841,8 +841,8 @@
       "pid": "PAL-0028",
       "youtubeId": "WV7469nnKuY",
       "titulo": "O segundo ano do ministério de Jesus - Meses de julho e agosto do ano 32 d.C.",
-      "data": "2026-07-07",
-      "dataAproximada": true,
+      "data": "2026-06-26",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:01:06",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0028.mp3",
@@ -850,10 +850,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:56:07.054Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0029",
