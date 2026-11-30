@@ -159,8 +159,8 @@
       "pid": "PAL-0072",
       "youtubeId": "7qv2bb9ZHo0",
       "titulo": "A força invisível da fé: como superar o medo, a dor e o desânimo",
-      "data": "2026-10-24",
-      "dataAproximada": true,
+      "data": "2026-10-21",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:37:03",
       "audio": "https://archive.org/details/a-forc-a-invisi-vel-da-fe-como-superar-o-medo-a-dor-e-o-desanimo",
@@ -168,7 +168,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0068",
