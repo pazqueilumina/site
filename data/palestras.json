@@ -1112,8 +1112,8 @@
       "pid": "PAL-0003",
       "youtubeId": "Hn75G4EYaSw",
       "titulo": "A parábola da enxada",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-05-06",
+      "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:04:00",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0003.mp3",
@@ -1121,10 +1121,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:04:32.930Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0004",
