@@ -884,8 +884,8 @@
       "pid": "PAL-0030",
       "youtubeId": "03UIWDPlG_U",
       "titulo": "O segundo ano do ministério de Jesus - Meses de abril, maio e junho do ano 32 d.C.",
-      "data": "2026-07-07",
-      "dataAproximada": true,
+      "data": "2026-07-19",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:56:39",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0030.mp3",
@@ -893,10 +893,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:56:58.115Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0031",
