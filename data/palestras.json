@@ -964,8 +964,8 @@
       "pid": "PAL-0042",
       "youtubeId": "6kYIvawPNjE",
       "titulo": "Espíritos que encarnaram no século XVI, na França, e reencarnaram no Brasil",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-07-07",
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:47:40",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0042.mp3",
@@ -973,7 +973,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "evt-aea21238-f520-4d91-8bbe-b80188394fb6",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0025",
