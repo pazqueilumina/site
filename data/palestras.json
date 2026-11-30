@@ -626,8 +626,8 @@
       "pid": "PAL-0052",
       "youtubeId": "hWcHXmQe45c",
       "titulo": "A ressurreição de Lázaro - Jesus está te chamando: vem pra fora",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-14",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:45:19",
       "audio": "https://archive.org/details/a-ressurreica-o-de-la-zaro-jesus-esta-te-chamando-vem-pra-fora",
@@ -635,7 +635,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0053",
