@@ -205,6 +205,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-0632c20f-1ec1-4ed5-acd8-c0020e3e33f9",
+      "data": "2026-05-27",
+      "horario": "17:00",
+      "titulo": "Bem-aventurados os Mansos porque Eles Herdarão a Terra",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-273602bb-b245-4eae-8ae7-a16eec81c5f9",
       "data": "2026-05-27",
       "horario": "19:30",
