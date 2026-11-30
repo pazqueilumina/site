@@ -475,7 +475,8 @@ const DADOS = {
       "data": "2026-12-25",
       "horario": "20:00",
       "titulo": "Live de Natal",
-      "local": "Instagram"
+      "local": "Instagram",
+      "link": "https://www.instagram.com/consolador.cec?bqrl=MTIzNXEzaDFkbGdvaA=="
     },
     {
       "id": "evt-0025",
