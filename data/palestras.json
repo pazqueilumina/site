@@ -623,8 +623,8 @@
       "pid": "PAL-0051",
       "youtubeId": "PHKEkWEG5dI",
       "titulo": "O terceiro ano do ministério de Jesus - O início de março de 33 d.C. - A ressurreição de Lázaro",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-14",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:55:39",
       "audio": "https://archive.org/details/o-terceiro-ano-do-ministerio-de-jesus-o-inicio-de-marco-de-33-d.-c.-a-ressurreicao-de-lazaro",
@@ -632,7 +632,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0052",
