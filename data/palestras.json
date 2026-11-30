@@ -340,8 +340,8 @@
       "pid": "PAL-0061",
       "youtubeId": "x35kJlvyRnw",
       "titulo": "As tentações de Jesus: fato ou alegoria? Uma interpretação espírita do episódio no deserto",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-09-24",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:50:16",
       "audio": "https://archive.org/details/as-tentaco-es-de-jesus-fato-ou-alegoria-uma-interpretacao-espirita-do-episodio-no-deserto",
@@ -349,7 +349,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0062",
