@@ -1157,14 +1157,14 @@
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "ativo": true,
-      "centroId": "",
+      "centroId": "youtube",
       "publicacoes": {
         "audio": "2026-11-23T21:04:47.246Z"
       },
       "eventoId": "",
       "materialApresentacao": "nao-utiliza",
       "situacaoAgenda": "online",
-      "plataformaOnline": ""
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0006",
