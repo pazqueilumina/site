@@ -1397,8 +1397,8 @@
       "pid": "PAL-0015",
       "youtubeId": "mWCO2BmFKfc",
       "titulo": "Bem-aventurados os que têm um puro coração",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-05-08",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:29:56",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0015.mp3",
@@ -1406,10 +1406,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:11:33.406Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0001",
