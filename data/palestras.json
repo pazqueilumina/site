@@ -1280,8 +1280,8 @@
       "pid": "PAL-0010",
       "youtubeId": "zE__enMjSow",
       "titulo": "Prescrições para uma boa sintonia no lar",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-04-21",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:04:30",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0010.mp3",
@@ -1293,7 +1293,13 @@
       "publicacoes": {
         "audio": "2026-11-23T21:08:52.738Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0011",
