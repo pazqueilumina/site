@@ -66,8 +66,8 @@
       "pid": "PAL-0076",
       "youtubeId": "f6S0ckF1-Mo",
       "titulo": "A prisão de Jesus: será que Judas foi apenas um traidor?",
-      "data": "2026-11-07",
-      "dataAproximada": true,
+      "data": "2026-11-06",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:02:36",
       "audio": "https://archive.org/details/a-prisa-o-de-jesus-sera-que-judas-foi-apenas-um-traidor",
@@ -75,7 +75,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0075",
