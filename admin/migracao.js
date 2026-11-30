@@ -9,7 +9,7 @@ const CACHE='pazqueilumina-migracao-tamanhos-v1';
 let cache={};try{cache=JSON.parse(localStorage.getItem(CACHE)||'{}')||{};}catch{}
 const cacheKey=r=>r.tipo+'|'+r.esperado;
 function remember(r,size){if(!Number.isSafeInteger(size)||size<=0)return;r.size=size;cache[cacheKey(r)]={size,at:Date.now()};try{localStorage.setItem(CACHE,JSON.stringify(cache));}catch{}}
-async function carregarTamanhos(){if(loadingSizes)return;loadingSizes=true;try{for(const r of rows){if(r.done||r.size)continue;if(running)break;try{const o=await send(r,'tamanho');remember(r,o.size);}catch(e){r.sizeError=e.message;}if(!running)render();}}finally{loadingSizes=false;}}
+async function carregarTamanhos(){for(const r of rows){if(!r.size)r.sizeError='Consulta automática temporariamente suspensa para diagnóstico do deploy. O tamanho será exibido ao simular ou migrar.';}render();}
 const dest=t=>t==='audio'?'MP3 → R2':'PDF → GitHub';
 function msg(s){$('migMensagem').textContent=s;}
 function cell(tr,v){const td=document.createElement('td');td.textContent=v;tr.append(td);return td;}

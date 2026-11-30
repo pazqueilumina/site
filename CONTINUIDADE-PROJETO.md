@@ -1581,3 +1581,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Ajustes de interface da migração (deploy autorizado)
 
 - Centralização de seleção e ordem nas filas e de ordem no histórico; alinhamento da ajuda de falhas; Exportar CSV à direita do título do histórico aberto, com adaptação móvel. Coluna Tamanho após Palestra nas filas, consulta automática sequencial de metadados reais do Internet Archive (ação tamanho somente leitura), cache local de 24h por origem/tipo; falhas exibem Indisponível. Barra superior completa na própria migração e link após Comunicação nas seis páginas de gestão; menus laterais de Estatísticas e Palestrante também sincronizados. Dashboard lateral já atualizado. Mantidos histórico, arquivos, vínculos e mecanismo de transferência. Base de retorno `b7ac17b35a7c9aaf2543e3c62a180c8caaa38e2c`. Testes de sintaxe e referências de IDs; validação visual/produção pendente.
+
+
+## 30/11/2026 — Diagnóstico de falha na publicação das Functions
+
+- Etapa 1 autorizada: preservar ajustes visuais e menus; restaurar exclusivamente a Function migracao.js do commit c8d3635 (deploy confirmado bem-sucedido). Consulta automática de tamanho temporariamente suspensa; tamanho permanece disponível na simulação/migração e no cache. Nenhum cadastro ou histórico alterado. Etapa 2 somente após confirmação de sucesso no Cloudflare. Base de retorno `127bc29a271f838aab904813bae1179ca8011587`.

@@ -68,14 +68,13 @@ export async function onRequestPost({request,env}){
   if(!(request.headers.get('Content-Type')||'').startsWith('application/json')||Number(request.headers.get('Content-Length')||0)>4096)throw Error('Requisição inválida.');
   const body=await request.text();if(body.length>4096)throw Error('Requisição inválida.');
   const {pid,tipo,esperado,acao,indice}=JSON.parse(body);
-  if(!/^PAL-\d{4,}$/.test(pid||'')||pid.length>32||!['audio','pdf'].includes(tipo)||!['tamanho','iniciar','parte','concluir'].includes(acao))throw Error('Seleção inválida.');
+  if(!/^PAL-\d{4,}$/.test(pid||'')||pid.length>32||!['audio','pdf'].includes(tipo)||!['iniciar','parte','concluir'].includes(acao))throw Error('Seleção inválida.');
   const atual=await lerArquivo(env.GITHUB_TOKEN,branch),row=atual.dados.palestras.find(x=>x.pid===pid);
   if(!row)throw Error('Palestra não localizada.');
   const history=Array.isArray(row.migracoes)?row.migracoes:[],previous=history.find(x=>x.tipo===tipo&&x.origem===esperado&&x.destino===row[tipo]);
   if(previous)return json({ok:true,concluido:true,registro:previous});
   if(row[tipo]!==esperado)throw Error('Vínculo mudou; atualize a lista.');
   const ident=origem(esperado);if(!ident)throw Error('Origem não suportada.');
-  if(acao==='tamanho'){const f=await metadata(ident,tipo);return json({ok:true,size:f.size});}
   const bucket=env.PALESTRAS_AUDIOS;
   // Metadados são obtidos no início e mantidos no R2; não confiamos em tamanho ou hash enviados pelo navegador.
   const manifestKey='_migration/'+pid+'/'+tipo+'/manifest.json';
