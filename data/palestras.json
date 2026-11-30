@@ -123,8 +123,8 @@
       "pid": "PAL-0073",
       "youtubeId": "aBEagdlUK-I",
       "titulo": "O quinto dos últimos dias de Jesus - A agonia de Jesus no jardim do Getsêmani",
-      "data": "2026-10-28",
-      "dataAproximada": true,
+      "data": "2026-10-27",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:59:06",
       "audio": "https://archive.org/details/o-quinto-dos-u-ltimos-dias-de-jesus-a-agonia-de-jesus-no-jardim-do-getsemani",
@@ -132,7 +132,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0071",
