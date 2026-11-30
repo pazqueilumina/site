@@ -1564,3 +1564,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Aparência do botão de evento retroativo (deploy autorizado)
 
 - Botão Criar evento retroativo na Agenda no Acervo passa de discreto para principal (azul-escuro com texto branco), com ícone de calendário e adição. Preserva posição, dimensões do padrão de botão, ID, evento de clique, modal e validações. Alteração exclusivamente visual; nenhum cadastro alterado. Ponto de retorno `ce89612985f30ad2c70b8b43e139a9833c01afe9`. Conferência visual em produção pendente.
+
+
+## 30/11/2026 — Migração de arquivos externos (deploy autorizado)
+
+- Nova ferramenta permanente em Acervo > Migrar arquivos, seleção individual/lote, simulação, resultados por arquivo e retry. Origem inicial Internet Archive: exclusivamente um original MP3/PDF por item, metadados de tamanho e SHA-1 obrigatórios. Transferência servidor a servidor, R2 multipart 16 MiB até 300 MiB; PDF até 20 MiB no GitHub com SHA Git confirmado. Nomes incluem ID PAL e hash de origem para evitar colisões com envios manuais. Não substitui destinos divergentes, mantém originais, relê cadastro e usa SHA para impedir perda concorrente; preserva datas de publicação. PDFs dependem do deploy Pages. Middleware de autenticação existente, origem restrita, sem URLs arbitrárias. Google Drive não implementado nesta etapa. Teste real de um MP3 e um PDF ainda pendente; nenhuma migração executada. Ponto de retorno `cdde4c4d0a7e97208df2d265014bbfb9c8870799`.
