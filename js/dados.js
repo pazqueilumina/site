@@ -205,6 +205,14 @@ const DADOS = {
       "localId": "associacao-espirita-uniao-fraterna"
     },
     {
+      "id": "evt-aea21238-f520-4d91-8bbe-b80188394fb6",
+      "data": "2026-07-07",
+      "horario": "17:00",
+      "titulo": "Espíritos que Encarnaram no Século XVI, na França, e Reencarnaram no Brasil",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-6c22bdef-f362-4778-bb9a-65cd5b4ee9b0",
       "data": "2026-07-10",
       "horario": "19:30",
