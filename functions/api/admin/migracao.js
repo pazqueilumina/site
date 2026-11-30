@@ -45,7 +45,7 @@ async function finishAudio(bucket,prefix,pid,f,ident){
  const digest=new crypto.DigestStream('SHA-1'),writer=digest.getWriter(),parts=[];
  try{
   for(let i=0;i<Math.ceil(f.size/PART);i++){const b=await readPart(bucket,prefix,i,partSize(f,i));await writer.write(b);parts.push(await up.uploadPart(i+1,b));}
-  await writer.close();if(hex(await digest.digest)!==f.sha)throw Error('SHA-1 divergente; origem preservada.');
+  await writer.close();if(hex(await digest.digest)!==f.sha){await bucket.delete(Array.from({length:Math.ceil(f.size/PART)},(_,i)=>partKey(prefix,i)));throw Error('SHA-1 divergente; partes temporárias descartadas para nova tentativa. Origem preservada.');}
   if(!await verifiedAudio(bucket,key,f,ident))await up.complete(parts);else await up.abort();
  }catch(e){await writer.abort().catch(()=>{});await up.abort().catch(()=>{});throw e;}
  if(!await verifiedAudio(bucket,key,f,ident))throw Error('R2 não confirmou arquivo.');
@@ -53,7 +53,7 @@ async function finishAudio(bucket,prefix,pid,f,ident){
 async function finishPdf(env,bucket,branch,prefix,pid,f){
  const data=new Uint8Array(f.size);
  for(let i=0;i<Math.ceil(f.size/PART);i++)data.set(await readPart(bucket,prefix,i,partSize(f,i)),i*PART);
- if(hex(await crypto.subtle.digest('SHA-1',data))!==f.sha||String.fromCharCode(...data.subarray(0,5))!=='%PDF-')throw Error('PDF: SHA-1 ou assinatura inválida.');
+ if(hex(await crypto.subtle.digest('SHA-1',data))!==f.sha||String.fromCharCode(...data.subarray(0,5))!=='%PDF-'){await bucket.delete(Array.from({length:Math.ceil(f.size/PART)},(_,i)=>partKey(prefix,i)));throw Error('PDF: SHA-1 ou assinatura inválida. Partes temporárias descartadas.');}
  const path=destination(pid,'pdf',f).slice(1),sha=await blobSha(data);
  if(!await verifiedPdf(env,branch,path,sha,f.size)){
   const w=await fetch(REPO+path,{method:'PUT',headers:ghHeaders(env.GITHUB_TOKEN),body:JSON.stringify({message:'Migrar PDF '+pid,content:b64(data),branch})});
@@ -115,8 +115,7 @@ export async function onRequestPost({request,env}){
   target.migracoes=[...(Array.isArray(target.migracoes)?target.migracoes:[]),registro];
   validarCadastro(structuredClone(latest.dados));await gravarArquivo(env.GITHUB_TOKEN,latest.dados,latest.sha,branch);
   // Cleanup only after durable catalog update; never delete source or final destination.
-  for(let i=0;i<total;i++)await bucket.delete(partKey(prefix,i)).catch(()=>{});
-  await bucket.delete(manifestKey).catch(()=>{});
+  await bucket.delete([...Array.from({length:total},(_,i)=>partKey(prefix,i)),manifestKey]).catch(()=>{});
   return json({ok:true,concluido:true,registro});
  }catch(e){return json({erro:e.message},409);}
 }
