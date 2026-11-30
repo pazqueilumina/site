@@ -529,8 +529,8 @@
       "pid": "PAL-0046",
       "youtubeId": "Sf3flHM9JFU",
       "titulo": "O primeiro dos últimos dias de Jesus - A entrada triunfal em Jerusalém",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-28",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:57:54",
       "audio": "https://archive.org/details/o-primeiro-dos-ultimos-dias-de-jesus-a-entrada-triunfal-em-jerusalem",
@@ -538,7 +538,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0047",
