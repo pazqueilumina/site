@@ -45,8 +45,8 @@
       "pid": "PAL-0077",
       "youtubeId": "Dsv3EV-JIfU",
       "titulo": "Prisioneiros dos próprios pensamentos - Como a fixação mental aprisiona o espírito",
-      "data": "2026-11-10",
-      "dataAproximada": true,
+      "data": "2026-11-09",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:48:16",
       "audio": "https://archive.org/details/prisioneiros-dos-pro-prios-pensamentos-como-a-fixacao-mental-aprisiona-o-espirito",
@@ -55,7 +55,12 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "existente",
-      "centroId": "consolador-comunidade-espirita-crista"
+      "centroId": "consolador-comunidade-espirita-crista",
+      "ativo": true,
+      "eventoId": "evt-0009",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0076",
