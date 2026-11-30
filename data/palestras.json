@@ -87,8 +87,8 @@
       "pid": "PAL-0075",
       "youtubeId": "Xpw_979dH5g",
       "titulo": "Do outro lado da vida - O que a Doutrina Espírita nos ensina sobre a morte?",
-      "data": "2026-11-05",
-      "dataAproximada": true,
+      "data": "2026-11-04",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:54:50",
       "audio": "https://archive.org/details/do-outro-lado-da-vida-o-que-a-doutrina-espirita-nos-ensina-sobre-a-morte",
@@ -96,7 +96,13 @@
       "pdf": "https://archive.org/details/o-fenomeno-da-morte",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "existente"
+      "statusPdf": "existente",
+      "ativo": true,
+      "eventoId": "evt-0008",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0074",
