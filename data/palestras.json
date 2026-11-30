@@ -430,8 +430,8 @@
       "pid": "PAL-0064",
       "youtubeId": "VmwrWV0_clI",
       "titulo": "Céu, inferno e purgatório: o destino do espírito depois da morte",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-09-15",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:01:00",
       "audio": "https://archive.org/details/ceu-inferno-e-purgatorio-o-destino-do-espirito-depois-da-morte",
@@ -439,7 +439,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "evt-07cc6c8c-9f59-4473-bc94-507db2e68057",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0065",
