@@ -493,8 +493,8 @@
       "pid": "PAL-0043",
       "youtubeId": "shVIB1i8ZG8",
       "titulo": "O que nos espera depois da morte?",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-09-01",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:15:35",
       "audio": "https://archive.org/details/o-que-nos-espera-depois-da-morte",
@@ -502,7 +502,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "evt-0d4eff5b-81ad-47ba-b45e-f596ea026463",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0044",
