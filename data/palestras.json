@@ -1395,15 +1395,17 @@
       "youtubeId": "ZgrIII7edtM",
       "serie": "temas",
       "centroId": "grupo-espirita-saint-germain",
-      "audio": "",
-      "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-informado",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0081.mp3",
+      "audioPlataforma": "Cloudflare R2",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0081-A-BENCAO-DA-DOR.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
-      "statusPdf": "sem-arquivo",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
       "publicacoes": {
-        "video": "2026-11-29T17:26:27.312Z"
+        "video": "2026-11-29T17:26:27.312Z",
+        "audio": "2026-11-30T02:56:51.210Z",
+        "pdf": "2026-11-30T02:56:51.210Z"
       }
     }
   ]
