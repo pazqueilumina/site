@@ -1510,3 +1510,15 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 29/11/2026 — Refinamentos na página Sobre (autorizado)
 
 - Nome Alexandre Alves completo; link do Consolador reutilizado da biografia original também na biografia de André Lico; parágrafos justificados nos dois cartões, preservando frase final centralizada em itálico. Fotos, textos restantes e layout preservados. Worker inalterado. Ponto de retorno `bdb2c7320767f52af0b37ff1f3c9bbb198a51f86`.
+
+
+## 29/11/2026 — Renovação de sessão no Acervo (implementação autorizada; publicação pendente)
+
+- Erro simultâneo Failed to fetch em MP3/R2 e PDF/GitHub identificado pelo usuário como sessão expirada do Cloudflare Access. Aviso dedicado no Acervo, renovação em nova aba protegida e verificação explícita por API protegida pelo middleware existente. Preserva formulário e seleções na aba original; verifica sessão antes do envio e diferencia falha de comunicação de redirecionamento/autorização. Sem reenvio automático, sem alterações no Access global, Worker, cadastros ou cursos. Conferência no navegador e deploy pendentes. Base de retorno `604fd6655fe132c0589a41b47b495045403bd6ca`.
+
+
+## 30/11/2026 — Links de Instagram na Agenda (implementação autorizada; publicação pendente)
+
+- Live de Natal (evt-0024): link explícito já consta no cadastro atual; renderização pública usa link explícito prioritário e fallback já conhecido para Instagram do Consolador, tanto em Home quanto Agenda. Sem inventar perfil para outros eventos. Cache-busting de app.js e dados.js nas duas páginas; hipótese de versão antiga em cache/produção não confirmada. Dados da Agenda intactos. Renovação de sessão preparada anteriormente integrada sobre o HEAD mais recente, sem sobrescrever cadastros. Validação real em navegador pendente. Ponto de retorno `23e517a66f07d1cf4758639bacc54cd4fdd4f4c9`.
+
+- Publicação autorizada em 30/11/2026. Novo ponto de retorno imediatamente anterior ao deploy: `156ffbb4f207ae2317fd96403f51ea51e3ebdbd8`; atualização concorrente do cadastro de palestras preservada. Confirmação Cloudflare a consultar após avanço da main.

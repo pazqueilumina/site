@@ -2,6 +2,59 @@
 const $ = id => document.getElementById(id);
 const state={dados:{versao:1,palestras:[]},sha:null,baseDados:null,selecionado:null,aba:'nova',dirty:false,formDirty:false,ordemDesc:false,publicados:new Set(),r2Ativo:false,r2Erro:'Verificando integração com o R2…',r2Uploading:false,pdfUploading:false,tituloEditado:false,autoSaving:false,statusSaving:false,agenda:[],agendaDisponivel:false};
 let monitorPublicacao=0,ultimoCommit='';
+
+let sessaoBloqueada=false;
+async function verificarSessaoAdmin(){
+ try{
+  const r=await fetch('/api/admin/session-check',{credentials:'same-origin',cache:'no-store',redirect:'manual'});
+  if(r.type==='opaqueredirect'||r.status===401||r.status===403)return 'login';
+  if(!r.ok)return 'indisponivel';
+  const o=await r.json().catch(()=>null);
+  return o?.sessaoAtiva===true?'ativa':'indisponivel';
+ }catch{return 'indisponivel';}
+}
+function avisarSessaoAdmin(resultado){
+ sessaoBloqueada=resultado==='login';
+ $('avisoSessaoAdmin').hidden=false;
+ $('textoSessaoAdmin').textContent=sessaoBloqueada
+  ?'Sua sessão expirou ou não está autorizada. Renove a autenticação em outra aba. Mantenha esta página aberta para preservar os dados e arquivos selecionados.'
+  :'Não foi possível confirmar sua sessão. Verifique a conexão ou renove a autenticação em outra aba. Mantenha esta página aberta.';
+}
+async function exigirSessaoAdmin(){
+ const resultado=await verificarSessaoAdmin();
+ if(resultado==='ativa'){sessaoBloqueada=false;$('avisoSessaoAdmin').hidden=true;return;}
+ avisarSessaoAdmin(resultado);
+ throw new Error(resultado==='login'?'Sessão expirada ou não autorizada. Use “Renovar sessão”.':'Não foi possível verificar a sessão. Confira a conexão e tente novamente.');
+}
+async function fetchAdminP(url,options={}){
+ let r;
+ try{r=await fetch(url,{...options,redirect:'manual'});}
+ catch(e){
+  const resultado=await verificarSessaoAdmin();
+  if(resultado!=='ativa')avisarSessaoAdmin(resultado);
+  throw new Error(resultado==='login'?'Sessão expirada ou não autorizada. Use “Renovar sessão”.':'Falha de comunicação. Confira se a operação foi concluída antes de reenviar.');
+ }
+ if(r.type==='opaqueredirect'||r.status===401){
+  avisarSessaoAdmin('login');
+  throw new Error('Sessão expirada ou não autorizada. Use “Renovar sessão”.');
+ }
+ if(r.status===403){
+  const resultado=await verificarSessaoAdmin();
+  if(resultado==='login'){avisarSessaoAdmin(resultado);throw new Error('Sessão expirada ou não autorizada. Use “Renovar sessão”.');}
+ }
+ return r;
+}
+async function confirmarRenovacaoAdmin(){
+ const botao=$('confirmarSessaoAdmin');botao.disabled=true;
+ try{
+  await exigirSessaoAdmin();
+  await consultarR2();
+  msg('Sessão validada. Seus dados e arquivos selecionados foram mantidos. Confira o estado dos envios anteriores e tente novamente apenas o que estiver pendente.','sucesso');
+ }catch(e){msg(e.message,'alerta');}
+ finally{botao.disabled=false;}
+}
+$('confirmarSessaoAdmin').addEventListener('click',confirmarRenovacaoAdmin);
+
 async function acompanharPublicacao(commit){
  const monitor=++monitorPublicacao;
  if(!commit){msg('Cadastro enviado ao GitHub; status do deploy indisponível nesta versão.','alerta');return;}
@@ -9,11 +62,11 @@ async function acompanharPublicacao(commit){
  for(let i=0;i<60;i++){
   if(monitor!==monitorPublicacao)return;
   try{
-   const r=await fetch('/api/admin/palestras?deploy='+encodeURIComponent(commit),{credentials:'same-origin',cache:'no-store'});const o=await r.json();
+   const r=await fetchAdminP('/api/admin/palestras?deploy='+encodeURIComponent(commit),{credentials:'same-origin',cache:'no-store'});const o=await r.json();
    if(monitor!==monitorPublicacao)return;
    if(r.ok&&o.status==='success'){
     if(!state.dirty&&!state.formDirty&&!state.autoSaving&&!state.statusSaving&&!state.r2Uploading&&!state.pdfUploading){
-     const leitura=await fetch('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const atual=await leitura.json();
+     const leitura=await fetchAdminP('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const atual=await leitura.json();
      if(monitor!==monitorPublicacao)return;
      if(leitura.ok&&atual.sha&&Array.isArray(atual.dados?.palestras)&&!state.dirty&&!state.formDirty&&!state.autoSaving&&!state.statusSaving&&!state.r2Uploading&&!state.pdfUploading&&!$('arquivoMp3R2').files.length&&!$('arquivoPdfGithub').files.length){state.dados=atual.dados;state.sha=atual.sha;state.baseDados=structuredClone(atual.dados);state.publicados=new Set(atual.dados.palestras.map(p=>p.pid));const p=state.dados.palestras.find(p=>p.pid===state.selecionado);if(p&&state.aba==='editar')preencher(p);render();}
     }
@@ -96,7 +149,7 @@ function atualizarUploadR2(){
 }
 async function consultarR2(){
  try{
-  const r=await fetch('/api/admin/audio-r2',{credentials:'same-origin',cache:'no-store'});
+  const r=await fetchAdminP('/api/admin/audio-r2',{credentials:'same-origin',cache:'no-store'});
   const o=await r.json();if(!r.ok)throw new Error(o.erro||`HTTP ${r.status}`);
   state.r2Ativo=!!o.ativo;
   state.r2Erro=o.ativo?'':(o.aviso||'Vincule o bucket R2 ao ambiente de prévia do Cloudflare Pages.');
@@ -105,7 +158,7 @@ async function consultarR2(){
  atualizarUploadR2();
 }
 async function enviarJsonR2(payload){
- const r=await fetch('/api/admin/audio-r2',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const r=await fetchAdminP('/api/admin/audio-r2',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.erro||`HTTP ${r.status}`);return o;
 }
 async function enviarMp3R2(){
@@ -129,7 +182,7 @@ async function enviarMp3R2(){
    const fimByte=Math.min(inicioByte+tamanhoParte,arquivo.size);
    status.textContent=`Enviando parte ${numero} de ${Math.ceil(arquivo.size/tamanhoParte)}…`;
    const parametros=new URLSearchParams({pid,uploadId,parte:String(numero)});
-   const r=await fetch('/api/admin/audio-r2?'+parametros.toString(),{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/octet-stream'},body:arquivo.slice(inicioByte,fimByte)});
+   const r=await fetchAdminP('/api/admin/audio-r2?'+parametros.toString(),{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/octet-stream'},body:arquivo.slice(inicioByte,fimByte)});
    const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.erro||`HTTP ${r.status}`);
    if(o.numero!==numero||!o.etag)throw new Error('Resposta inesperada ao enviar uma parte.');
    partes.push({partNumber:numero,etag:o.etag});
@@ -165,7 +218,7 @@ async function enviarPdfGithub(){
  render();
  try{
   const params=new URLSearchParams({pid,nome:arquivo.name});
-  const r=await fetch('/api/admin/pdf-github?'+params.toString(),{
+  const r=await fetchAdminP('/api/admin/pdf-github?'+params.toString(),{
    method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/pdf'},body:arquivo
   });
   const o=await r.json().catch(()=>({}));
@@ -262,7 +315,7 @@ function atualizarVinculoAgenda(){
 }
 async function carregarAgenda(){
  try{
-  const r=await fetch('/api/admin/agenda',{credentials:'same-origin',cache:'no-store'});
+  const r=await fetchAdminP('/api/admin/agenda',{credentials:'same-origin',cache:'no-store'});
   const o=await r.json().catch(()=>({}));
   if(!r.ok||!Array.isArray(o.agenda))throw new Error(o.erro||'Não foi possível consultar a Agenda.');
   state.agenda=o.agenda;state.agendaDisponivel=true;preencherOpcoesAgenda();return true;
@@ -396,7 +449,7 @@ function render(){atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled
   status.addEventListener('click',()=>alternarStatus(p.pid));row.append(b,status);list.append(row);
  });
 }
-async function carregar(){$('mensagemP').hidden=true;try{const r=await fetch('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const o=await r.json();if(!r.ok)throw new Error(o.erro||`HTTP ${r.status}`);
+async function carregar(){$('mensagemP').hidden=true;try{const r=await fetchAdminP('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const o=await r.json();if(!r.ok)throw new Error(o.erro||`HTTP ${r.status}`);
  if(!o.sha||!Array.isArray(o.dados?.palestras))throw new Error('Resposta incompleta.');state.dados=o.dados;state.sha=o.sha;state.baseDados=structuredClone(o.dados);state.publicados=new Set(o.dados.palestras.map(p=>p.pid));state.dirty=false;const agendaOk=await carregarAgenda();limpar(true);const eventoInicial=new URLSearchParams(location.search).get('evento');if(agendaOk&&eventoInicial&&eventoDaAgenda(eventoInicial)){const existing=state.dados.palestras.find(p=>p.eventoId===eventoInicial);if(existing)selecionar(existing.pid);else{$('eventoId').value=eventoInicial;$('eventoId').dispatchEvent(new Event('change'));}}if(agendaOk)$('mensagemP').hidden=true;
  }catch(e){msg('Não foi possível carregar: '+e.message,'erro');}}
 async function publicar(semConfirmacao=false,interno=false){
@@ -411,10 +464,10 @@ async function publicar(semConfirmacao=false,interno=false){
  try{
   let dados=state.dados,sha=state.sha;
   for(let tentativa=0;tentativa<2;tentativa++){
-   const r=await fetch('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha,dados})});
+   const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha,dados})});
    const o=await r.json().catch(()=>({}));
    if(r.status===409&&interno&&state.autoSaving&&tentativa===0){
-    const leitura=await fetch('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});
+    const leitura=await fetchAdminP('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});
     const atual=await leitura.json().catch(()=>({}));
     if(!leitura.ok||!atual.sha||!Array.isArray(atual.dados?.palestras))throw new Error('Não foi possível recarregar o cadastro para resolver o conflito.');
     dados=mesclarMudancas(dados,state.baseDados,atual.dados);
@@ -442,7 +495,7 @@ async function alternarStatus(pid){
  registro.ativo=!desativar;
  state.statusSaving=true;render();msg((desativar?'Desativando':'Reativando')+' palestra no GitHub…');
  try{
-  const r=await fetch('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:state.sha,dados:novo})});
+  const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:state.sha,dados:novo})});
   const o=await r.json().catch(()=>({}));if(!r.ok||!o.sha)throw new Error(o.erro||`HTTP ${r.status}`);
   state.dados=novo;state.sha=o.sha;state.baseDados=structuredClone(novo);
   acompanharPublicacao(o.commit);
@@ -462,6 +515,7 @@ async function salvarEEnviar(){
  if(state.dirty&&!confirm('Há outras alterações preparadas no Acervo. Para enviar os arquivos, será necessário publicá-las junto com esta palestra. Continuar?'))return;
  state.autoSaving=true;render();
  try{
+  await exigirSessaoAdmin();
   if(!salvar(true,true))return;
   if(novoNaoPublicado){
    const registro=state.dados.palestras.find(p=>p.pid===state.selecionado);
@@ -472,7 +526,7 @@ async function salvarEEnviar(){
   }
   let mp3Ok=!mp3,pdfOk=!pdf;
   if(mp3){msg('Enviando MP3 ao R2…');mp3Ok=await enviarMp3R2();}
-  if(pdf){msg('Enviando PDF ao GitHub…');pdfOk=await enviarPdfGithub();}
+  if(pdf&&!sessaoBloqueada){msg('Enviando PDF ao GitHub…');pdfOk=await enviarPdfGithub();}
   const algumEnviado=(mp3&&mp3Ok)||(pdf&&pdfOk),completo=mp3Ok&&pdfOk;
   if(!algumEnviado){
    msg(novoNaoPublicado?'Nenhum arquivo foi enviado. A palestra nova permanece inativa; corrija o erro e tente novamente.':'Nenhum arquivo foi enviado. O cadastro não foi publicado; corrija o erro e tente novamente.','erro');
@@ -580,4 +634,4 @@ $('aplicarUrlsP').addEventListener('click',()=>{const urls=$('urlsP').value.spli
  // URLs novas precisam de título; gerar rascunho a partir do identificador, para revisão manual obrigatória.
  for(const it of items){const id=idYoutube(it.youtube);it.titulo=id?'Palestra a revisar — '+id:'';}
  importar(items);});
-window.addEventListener('beforeunload',e=>{if(state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().then(carregar);consultarR2();
+window.addEventListener('beforeunload',e=>{if(state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().then(carregar);consultarR2();

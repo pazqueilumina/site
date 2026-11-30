@@ -490,7 +490,7 @@ function linkLocalAgenda(evento) {
   if (eventoOnlineAgenda(evento)) {
     if (urlEvento) return urlEvento;
     // Instagram do Consolador tem perfil público conhecido no cadastro do site.
-    if (/instagram/i.test(evento.endereco || '') && /consolador/i.test(evento.local || '')) {
+    if (plataformaEventoAgenda(evento) === 'instagram' && /consolador/i.test(evento.local || '')) {
       return /^https:\/\/[^\s]+$/i.test(DADOS.site.instagram || '') ? DADOS.site.instagram : null;
     }
     // Não inventar canal do YouTube para transmissões sem link cadastrado.
@@ -545,7 +545,7 @@ function itemAgenda(evento, compacto) {
   const plataforma = plataformaEventoAgenda(evento);
   const linkDireto = linkDiretoAgenda(evento);
   const enderecoExibido = enderecoExibidoAgenda(evento);
-  const linkPlataforma = linkDireto;
+  const linkPlataforma = linkDireto || (online && plataforma ? linkLocalAgenda(evento) : null);
 
   if (compacto) {
     const tipo = online ? plataforma : '';
