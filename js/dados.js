@@ -248,7 +248,7 @@ const DADOS = {
       "id": "evt-0d4eff5b-81ad-47ba-b45e-f596ea026463",
       "data": "2026-09-01",
       "horario": "17:00",
-      "titulo": "O Suicídio à Luz da Doutrina Espírita: Reflexões e Esperança no Setembro Amarelo",
+      "titulo": "O que nos Espera Depois da Morte?",
       "local": "Consolador - Comunidade Espírita Cristã",
       "localId": "consolador-comunidade-espirita-crista"
     },
