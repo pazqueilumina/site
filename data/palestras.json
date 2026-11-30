@@ -1256,8 +1256,8 @@
       "pid": "PAL-0009",
       "youtubeId": "YjKGJhkIcP0",
       "titulo": "O início do ministério de Jesus (janeiro a maio do ano 31)",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-04-24",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:23",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0009.mp3",
@@ -1265,10 +1265,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:07:54.166Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0010",
