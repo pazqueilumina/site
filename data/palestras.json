@@ -968,7 +968,7 @@
       "pid": "PAL-0018",
       "youtubeId": "m_TGvAQYHGM",
       "titulo": "O primeiro ano do ministério de Jesus - Outubro, novembro e dezembro do ano de 31 d.C.",
-      "data": "2026-06-07",
+      "data": "2026-05-29",
       "dataAproximada": true,
       "serie": "ministerio",
       "duracao": "00:53:50",
@@ -977,10 +977,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:00:16.577Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0019",
