@@ -717,8 +717,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:16:45",
-      "audio": "https://archive.org/details/voce-e-feliz",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0053-archive-09a6c1eb294f7d76f8225438b642c457dc4fe7b4.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -728,7 +728,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/voce-e-feliz",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0053-archive-09a6c1eb294f7d76f8225438b642c457dc4fe7b4.mp3",
+          "size": 23356508,
+          "sha1": "09a6c1eb294f7d76f8225438b642c457dc4fe7b4",
+          "data": "2026-11-30T23:34:04.573Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0054",
