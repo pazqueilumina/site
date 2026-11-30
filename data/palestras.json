@@ -725,8 +725,8 @@
       "pid": "PAL-0039",
       "youtubeId": "NHeeYOnHHxE",
       "titulo": "O final do segundo ano do mistério de Jesus - Meses de novembro e dezembro do ano de 32 d.C.",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-07-17",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:37",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0039.mp3",
@@ -734,10 +734,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:51:46.546Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0040",
