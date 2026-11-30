@@ -920,8 +920,8 @@
       "pid": "PAL-0016",
       "youtubeId": "5OpTAvoGYiE",
       "titulo": "O início do segundo ano do ministério de Jesus - Mês de janeiro do ano 32",
-      "data": "2026-06-07",
-      "dataAproximada": true,
+      "data": "2026-06-05",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:52",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0016.mp3",
@@ -929,10 +929,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:58:59.479Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0017",
