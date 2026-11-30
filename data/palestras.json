@@ -1353,8 +1353,8 @@
       "pid": "PAL-0001",
       "youtubeId": "4z3sxeha_HM",
       "titulo": "As curas de Jesus",
-      "data": "2026-04-07",
-      "dataAproximada": true,
+      "data": "2026-03-29",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:55:52",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0001.mp3",
@@ -1362,10 +1362,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:27:00.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0080",
