@@ -180,8 +180,8 @@
       "pid": "PAL-0068",
       "youtubeId": "3LpwcYUjAvE",
       "titulo": "O quarto dos últimos dias de Jesus: as negações de Pedro - A vinda do Consolador prometido",
-      "data": "2026-10-17",
-      "dataAproximada": true,
+      "data": "2026-10-16",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:01",
       "audio": "https://archive.org/details/o-quarto-dos-u-ltimos-dias-de-jesus-as-negaco-es-de-pedro-a-vinda-do-consolador-prometido",
@@ -189,7 +189,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0069",
