@@ -221,6 +221,14 @@ const DADOS = {
       "localId": "grupo-espirita-fonte-viva"
     },
     {
+      "id": "evt-de8237c3-1529-42de-9e60-0adc603ed2e6",
+      "data": "2026-07-11",
+      "horario": "17:00",
+      "titulo": "O Vaso Escolhido - A Conversão de Saulo de Tarso",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-6a638706-615a-4b12-844a-f644f953ea7a",
       "data": "2026-08-22",
       "horario": "17:00",
