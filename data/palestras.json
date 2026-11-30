@@ -496,8 +496,8 @@
       "pid": "PAL-0044",
       "youtubeId": "x5ZuqrN0wC8",
       "titulo": "O segundo dos últimos dias do ministério de Jesus - A expulsão dos vendilhões do templo",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-09-04",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:59:30",
       "audio": "https://archive.org/details/o-segundo-dos-ultimos-dias-do-ministerio-de-jesus-a-expulsao-dos-vendilhoes-do-templo",
@@ -505,7 +505,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0045",
