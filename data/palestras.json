@@ -1246,7 +1246,7 @@
       "youtubeId": "u3Y89hyzD_g",
       "titulo": "Bem-aventurados os mansos porque eles herdarão a Terra",
       "data": "2026-05-27",
-      "dataAproximada": true,
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:33:52",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0019.mp3",
@@ -1260,10 +1260,10 @@
         "pdf": "2026-11-24T02:42:38.000Z"
       },
       "ativo": true,
-      "eventoId": "",
-      "situacaoAgenda": "pendente",
+      "eventoId": "evt-0632c20f-1ec1-4ed5-acd8-c0020e3e33f9",
+      "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
-      "centroId": "",
+      "centroId": "consolador-comunidade-espirita-crista",
       "materialApresentacao": "possui"
     },
     {
