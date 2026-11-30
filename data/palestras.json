@@ -310,8 +310,8 @@
       "pid": "PAL-0059",
       "youtubeId": "DALv81xCFTI",
       "titulo": "Lâmpadas acesas na transição planetária: a parábola das dez virgens e o chamado à vigilância",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-09-27",
+      "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:17:20",
       "audio": "https://archive.org/details/lampadas-acesas-na-transicao-planetaria-a-parabola-das-dez-virgens-e-o-chamado-a-vigilancia",
@@ -319,7 +319,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0060",
