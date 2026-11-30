@@ -1527,3 +1527,12 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 ## 30/11/2026 — Salvar e publicar em uma etapa no Acervo (deploy autorizado)
 
 - Removido botão global Publicar alterações; Salvar publica cadastro individual com ou sem anexos, preservando validações, sessão e monitor de deploy. Em falhas, alterações ficam na lista/formulário para nova tentativa em Salvar; anexos já confirmados não são reenviados. CSV/URLs continuam com prévia e revisão explícita; botão Confirmar importação na aba de importação, revisões ficam locais até confirmação; uploads aguardam conclusão do lote. Sem alterações no acervo de dados, APIs, Worker, site público ou cursos. Ponto de retorno `29ff2953ffee9f4111cfdeda5999dd62865613cf`. Validação real de navegador/Cloudflare pendente.
+
+
+## 30/11/2026 — Melhorias futuras solicitadas (NÃO implementar sem autorização)
+
+- **Cabeçalho administrativo:** posicionar o indicador de usuários ativos no extremo direito, preservando posição do menu, lista de usuários ao clicar e responsividade em desktop/celular.
+- **Identificação do PDF vinculado no Acervo:** corrigir a exibição de “view” quando o endereço termina em /view (por exemplo, Google Drive). Proposta: mostrar o ID da palestra como referência visual padronizada (ex.: PAL-0081.pdf), sem sugerir que esse seja necessariamente o nome físico do arquivo, sem alterar o endereço original, vínculo ou arquivo, mantendo a ação Visualizar. Conferir os diferentes tipos de links antes de implementar.
+- **Internacionalização das palestras:** estudar inglês como primeiro idioma adicional, com projeto-piloto de uma palestra. Avaliar legendas e dublagem automática do YouTube (elegibilidade e acesso ao canal a confirmar), tradução de slides/PDFs e posteriormente MP3 em inglês. Revisar terminologia espírita e qualidade das traduções; preservar material original. Proposta de arquitetura multilíngue por palestra, com títulos e mídias por idioma, mantendo o ID PAL existente, sem duplicar registros; prever expansão futura para espanhol e francês. Definir experiência no site e no cadastro administrativo, permissões e fluxo de revisão antes de implementar. Não confundir com a plataforma de cursos.
+
+Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias está autorizada para implementação ou deploy neste momento.
