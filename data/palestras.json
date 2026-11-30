@@ -108,8 +108,8 @@
       "pid": "PAL-0074",
       "youtubeId": "ozvzhlxV9BQ",
       "titulo": "A ressurreição de Lázaro nos dias atuais",
-      "data": "2026-10-29",
-      "dataAproximada": true,
+      "data": "2026-10-28",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:52:13",
       "audio": "https://archive.org/details/a-ressurreica-o-de-la-zaro-nos-dias-atuais",
@@ -117,7 +117,13 @@
       "pdf": "/pdf/A%20Ressurrei%C3%A7%C3%A3o%20de%20L%C3%A1zaro%20nos%20Dias%20Atuais.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "existente"
+      "statusPdf": "existente",
+      "ativo": true,
+      "eventoId": "evt-cf3b5f34-ddb3-4f59-a221-757dba55b20c",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "alianca-do-divino-pastor",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0073",
