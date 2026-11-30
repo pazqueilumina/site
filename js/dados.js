@@ -197,6 +197,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-5f55ef7e-f23d-4fab-83c7-b2cc7e1d9bd8",
+      "data": "2026-04-11",
+      "horario": "17:00",
+      "titulo": "Nas Terras de Chico - Parte 1 - Pedro Leopoldo",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-273602bb-b245-4eae-8ae7-a16eec81c5f9",
       "data": "2026-05-27",
       "horario": "19:30",
