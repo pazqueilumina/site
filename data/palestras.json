@@ -325,8 +325,8 @@
       "pid": "PAL-0060",
       "youtubeId": "gMrjxSMDWLk",
       "titulo": "O terceiro dos últimos dias de Jesus (parte 3) - As parábolas do juízo final",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-09-25",
+      "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:58:25",
       "audio": "https://archive.org/details/o-terceiro-dos-u-ltimos-dias-de-jesus-parte-3-as-para-bolas-do-jui-zo-final",
@@ -334,7 +334,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0061",
