@@ -229,6 +229,14 @@ const DADOS = {
       "localId": "associacao-espirita-uniao-fraterna"
     },
     {
+      "id": "evt-07cc6c8c-9f59-4473-bc94-507db2e68057",
+      "data": "2026-09-15",
+      "horario": "17:00",
+      "titulo": "Céu, Inferno e Purgatório: O Destino do Espírito Depois da Morte",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-ec8d8a42-fdae-4ede-a597-73fe0731d643",
       "data": "2026-09-21",
       "horario": "20:00",
