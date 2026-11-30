@@ -280,8 +280,8 @@
       "pid": "PAL-0057",
       "youtubeId": "pDQCpDGBdlk",
       "titulo": "Luz na escuridão - Como o conhecimento da Doutrina Espírita liberta do medo e da incerteza",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-10-03",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:02:17",
       "audio": "https://archive.org/details/luz-na-escurida-o-como-o-conhecimento-da-doutrina-espi-rita-liberta-do-medo-e-da-incerteza",
@@ -289,7 +289,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0058",
