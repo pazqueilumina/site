@@ -475,7 +475,7 @@ const DADOS = {
       "data": "2026-12-25",
       "horario": "20:00",
       "titulo": "Live de Natal",
-      "local": "YouTube"
+      "local": "Instagram"
     },
     {
       "id": "evt-0025",
