@@ -581,8 +581,8 @@
       "pid": "PAL-0049",
       "youtubeId": "o7d3qoE6Vy0",
       "titulo": "O 3° ano do ministério de Jesus - Março de 33 d.C. - A cura dos cegos em Jericó - O encontro com Zaqueu",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-21",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:53:15",
       "audio": "https://archive.org/details/o-3-ano-do-ministerio-de-jesus-marco-de-33-d.-c.-a-cura-dos-cegos-em-jerico-o-encontro-com-zaqueu",
@@ -590,7 +590,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0050",
