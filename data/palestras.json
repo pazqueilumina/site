@@ -767,8 +767,8 @@
       "pid": "PAL-0041",
       "youtubeId": "XsI7bo5RuCQ",
       "titulo": "O segundo ano do ministério de Jesus - Mês de outubro do ano de 32 d.C.",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-07-09",
+      "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:45",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0041.mp3",
@@ -776,10 +776,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:53:02.280Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0042",
