@@ -1330,8 +1330,8 @@
       "pid": "PAL-0012",
       "youtubeId": "bXqtDG0sc_U",
       "titulo": "O nascimento e a infância de Jesus",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-04-17",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:57:44",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0012.mp3",
@@ -1339,10 +1339,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:10:25.616Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0013",
