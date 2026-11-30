@@ -1140,7 +1140,9 @@
       "publicacoes": {
         "audio": "2026-11-23T22:18:10.750Z"
       },
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0005",
