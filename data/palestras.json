@@ -418,7 +418,7 @@
       "pid": "PAL-0066",
       "youtubeId": "lNgatTGk_Uk",
       "titulo": "O terceiro dos últimos dias de Jesus - Parábola das bodas, tributo a César e o maior dos mandamentos",
-      "data": "2026-10-07",
+      "data": "2026-10-11",
       "dataAproximada": true,
       "serie": "ultimos-dias",
       "duracao": "01:00:09",
@@ -427,7 +427,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0043",
