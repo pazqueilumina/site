@@ -1586,3 +1586,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Diagnóstico de falha na publicação das Functions
 
 - Etapa 1 autorizada: preservar ajustes visuais e menus; restaurar exclusivamente a Function migracao.js do commit c8d3635 (deploy confirmado bem-sucedido). Consulta automática de tamanho temporariamente suspensa; tamanho permanece disponível na simulação/migração e no cache. Nenhum cadastro ou histórico alterado. Etapa 2 somente após confirmação de sucesso no Cloudflare. Base de retorno `127bc29a271f838aab904813bae1179ca8011587`.
+
+
+## 30/11/2026 — Segunda etapa do diagnóstico de deploy
+
+- Confirmado sucesso do Cloudflare no commit b3cfcdc. Reativada isoladamente a consulta automática dos tamanhos com ação tamanho somente leitura e cache local; cache-busting do JavaScript atualizado. Sem alterações de cadastro, histórico ou transferência. Base de retorno `b3cfcdcef43c9882c10af685696b47acfed50b3a`. Resultado da nova implantação a verificar.
