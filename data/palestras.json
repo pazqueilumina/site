@@ -656,8 +656,8 @@
       "pid": "PAL-0054",
       "youtubeId": "ylLmmTI_tPk",
       "titulo": "Pegadas na areia",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-12",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:02:16",
       "audio": "https://archive.org/details/pegadas-na-areia",
@@ -665,7 +665,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0055",
