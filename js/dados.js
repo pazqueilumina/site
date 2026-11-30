@@ -221,6 +221,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-0d4eff5b-81ad-47ba-b45e-f596ea026463",
+      "data": "2026-09-01",
+      "horario": "17:00",
+      "titulo": "O Suicídio à Luz da Doutrina Espírita: Reflexões e Esperança no Setembro Amarelo",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-128bf89c-61e7-42cd-b6ee-7a7cd52259f7",
       "data": "2026-09-02",
       "horario": "19:30",
