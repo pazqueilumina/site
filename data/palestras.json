@@ -1054,8 +1054,8 @@
       "pid": "PAL-0022",
       "youtubeId": "qInQXaad5t8",
       "titulo": "O poder da gratidão",
-      "data": "2026-06-07",
-      "dataAproximada": true,
+      "data": "2026-05-19",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:51:40",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0022.mp3",
@@ -1063,10 +1063,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:03:02.751Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0023",
