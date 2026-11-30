@@ -1232,8 +1232,8 @@
       "pid": "PAL-0008",
       "youtubeId": "fmasUI9YVco",
       "titulo": "Maternidade, sublime missão divina",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-04-29",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:56:55",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0008.mp3",
@@ -1241,10 +1241,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:07:11.962Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0009",
