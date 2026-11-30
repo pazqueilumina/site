@@ -403,8 +403,8 @@
       "pid": "PAL-0065",
       "youtubeId": "cleEnB0teVA",
       "titulo": "Por que a família nos desafia tanto?",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-10-12",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:44:11",
       "audio": "https://archive.org/details/por-que-a-familia-nos-desafia-tanto",
@@ -412,7 +412,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0066",
