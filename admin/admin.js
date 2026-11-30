@@ -1,5 +1,8 @@
 'use strict';
 const API = '/api/admin/agenda';
+let publicando=false;
+function bloquearEnvio(ativo){$('formEvento').inert=ativo;$('listaEventos').inert=ativo;for(const id of ["novo","confirmarCsv","importarCsv"])$(id).disabled=ativo;}
+
 const $ = id => document.getElementById(id);
 const campos = ['data', 'horario', 'titulo', 'local', 'link'];
 const estado = { agenda: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, sequencia: 0, ordemDesc: false, importacao: null, locais: [], relatorioCsv: null, acervo:null };
@@ -57,8 +60,8 @@ function atualizarResumo() {
   $('situacao').textContent = estado.alterado ? 'Não publicado' : 'Atualizada';
   $('situacao').style.color = estado.alterado ? '#94691f' : '#256b49';
   $('cartaoSituacaoAgenda').classList.toggle('pendente',estado.alterado);
-  $('publicar').disabled = !estado.sha || !estado.alterado;
-  $('importarCsv').disabled = !estado.sha || !$('arquivoCsv').files?.length;
+  $('tentarAgenda').hidden=!estado.alterado;$('tentarAgenda').disabled=publicando||!estado.sha;$('salvar').disabled=publicando||!estado.sha;
+  $('importarCsv').disabled = publicando || !estado.sha || !$('arquivoCsv').files?.length;
 }
 function ordenar() { estado.agenda.sort((a,b) => a.data.localeCompare(b.data) || a.horario.localeCompare(b.horario) || a.titulo.localeCompare(b.titulo,'pt-BR')); }
 function renderizar() {
@@ -101,7 +104,7 @@ function renderizar() {
 function formularioEmBranco() {
   estado.selecionado=null; estado.formularioAlterado=false;
   $('local').querySelectorAll('option[data-legacy]').forEach(o=>o.remove());$('formEvento').reset();$('local').setCustomValidity('');$('idLocal').value='';$('data').value=hojeISO();atualizarAvisoLocal();
-  $('tituloEditor').textContent='Novo evento';$('salvar').textContent='Adicionar à lista';$('excluir').hidden=true;
+  $('tituloEditor').textContent='Novo evento';$('salvar').textContent='Salvar';$('excluir').hidden=true;
   renderizar();
 }
 function confirmarDescarte() { return !estado.formularioAlterado || confirm('Há campos ainda não salvos na lista. Deseja descartá-los?'); }
@@ -115,7 +118,7 @@ function selecionar(key) {
   $('local').setCustomValidity('');
   $('idLocal').value=cadastro?.id || ''; if(!cadastro&&e.local){const opt=document.createElement('option');opt.value=e.local;opt.textContent=e.local+' (registro anterior)';opt.dataset.legacy='1';$('local').append(opt);$('local').value=e.local;}
   atualizarAvisoLocal();
-  $('tituloEditor').textContent='Editar compromisso';$('salvar').textContent='Salvar na lista';$('excluir').hidden=false;
+  $('tituloEditor').textContent='Editar compromisso';$('salvar').textContent='Salvar';$('excluir').hidden=false;
   renderizar();
 }
 function lerFormulario() {
@@ -154,12 +157,12 @@ function salvarNaLista({ silencioso = false } = {}) {
     const id=chave();estado.agenda.push({...obj,id:novoEventoId(),_key:id});estado.selecionado=id;
   }
   estado.formularioAlterado=false;estado.alterado=true;
-  $('tituloEditor').textContent='Editar compromisso';$('salvar').textContent='Salvar na lista';$('excluir').hidden=false;
-  renderizar();if(!silencioso)mensagem('Evento salvo na lista. Clique em “Publicar alterações” para atualizar o site.','alerta');
+  $('tituloEditor').textContent='Editar compromisso';$('salvar').textContent='Salvar';$('excluir').hidden=false;
+  renderizar();if(!silencioso)mensagem('Salvando evento…');
   return true;
 }
 async function carregar() {
-  $('publicar').disabled=true;$('importarCsv').disabled=true;$('mensagem').hidden=true;
+  $('tentarAgenda').hidden=true;$('salvar').disabled=true;$('importarCsv').disabled=true;$('mensagem').hidden=true;
   try {
     const r=await fetch(API,{cache:'no-store',credentials:'same-origin'});
     const data=await r.json().catch(()=>({erro:'Não foi possível interpretar a resposta do servidor.'}));
@@ -172,9 +175,10 @@ async function carregar() {
   }catch(e){mensagem('Não foi possível abrir a agenda: '+e.message,'erro');$('listaEventos').textContent='Verifique a configuração do Cloudflare Access e do token do GitHub.';}
 }
 async function publicar() {
+  if(publicando||!estado.sha)return;
   if(estado.formularioAlterado && !salvarNaLista({silencioso:true}))return;
   if(!estado.alterado)return;
-  $('publicar').disabled=true;mensagem('Enviando alterações ao GitHub…');
+  publicando=true;bloquearEnvio(true);atualizarResumo();mensagem('Salvando na Agenda…');
   try {
     const agenda=estado.agenda.map(({_key,...e})=>e);
     const r=await fetch(API,{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:estado.sha,agenda})});
@@ -182,7 +186,7 @@ async function publicar() {
     if(!r.ok)throw new Error(data.erro || `Erro HTTP ${r.status}`);
     estado.sha=data.sha;estado.alterado=false;estado.formularioAlterado=false;
     renderizar();if(estado.relatorioCsv)renderizarRelatorioCsv();mensagem(data.aviso || 'Alterações enviadas com sucesso.','sucesso');
-  }catch(e){mensagem('Não foi possível publicar: '+e.message,'erro');atualizarResumo();}
+  }catch(e){mensagem('Não foi possível salvar: '+e.message+' As alterações foram mantidas. Use Tentar novamente.','erro');}finally{publicando=false;bloquearEnvio(false);renderizar();}
 }
 
 
@@ -374,16 +378,17 @@ async function abrirImportacaoCsv(arquivo) {
   }
 }
 function confirmarImportacaoCsv() {
-  if (!estado.importacao || !estado.sha) return;
+  if (publicando || !estado.importacao || !estado.sha) return;
+  if(estado.formularioAlterado){mensagem('Salve ou descarte o formulário antes de confirmar a importação.','alerta');return;}
   const a = avaliarImportacaoCsv();
   if (!a.novos || a.erroGeral) { renderizarPreviaCsv(); return; }
-  if (!confirm(`Acrescentar ${a.novos} evento(s) à agenda? ${a.invalidos} inválido(s) serão rejeitados e ${a.duplicados} duplicado(s) ignorados. Os eventos atuais serão mantidos. Depois será necessário clicar em “Publicar alterações”.`)) return;
+  if (!confirm(`Acrescentar ${a.novos} evento(s) à agenda? ${a.invalidos} inválido(s) serão rejeitados e ${a.duplicados} duplicado(s) ignorados. Os eventos atuais serão mantidos. Os novos eventos serão salvos agora.`)) return;
   for (const r of a.resultado) if (r.status === 'Novo') estado.agenda.push({ ...r.evento, id:novoEventoId(), _key: chave() });
   estado.alterado = true;
   estado.relatorioCsv={ nome: estado.importacao.nome, ...a };
   cancelarImportacaoCsv();
   renderizar();renderizarRelatorioCsv();
-  mensagem(`${a.novos} evento(s) acrescentado(s); ${a.invalidos} rejeitado(s); ${a.duplicados} duplicado(s) ignorado(s). Consulte o relatório abaixo. Clique em “Publicar alterações” para atualizar o site.`, 'alerta');
+  publicar();
 }
 /* Cadastro de Locais é a única origem de endereços e mapas da agenda. */
 function encontrarLocal(nome) {
@@ -461,16 +466,16 @@ $('cancelarCsv').addEventListener('click', cancelarImportacaoCsv);
 $('confirmarCsv').addEventListener('click', confirmarImportacaoCsv);
 
 $('fecharMensagem').addEventListener('click',()=>{ $('mensagem').hidden = true; });
-$('formEvento').addEventListener('submit',e=>{e.preventDefault();salvarNaLista();});
+$('formEvento').addEventListener('submit',e=>{e.preventDefault();if(!publicando&&estado.sha&&salvarNaLista({silencioso:true}))publicar();});
 $('formEvento').addEventListener('input',()=>{estado.formularioAlterado=true;$('link').setCustomValidity('');});
 $('novo').addEventListener('click',()=>{if(confirmarDescarte()){formularioEmBranco();$('titulo').focus();}});
 $('cancelar').addEventListener('click',()=>{if(confirmarDescarte())formularioEmBranco();});
 $('excluir').addEventListener('click',()=>{
   const e=estado.agenda.find(x=>x._key===estado.selecionado);if(!e)return;
-  if(!confirm(`Excluir “${e.titulo}” da agenda? A exclusão só será pública depois de publicar.`))return;
-  estado.agenda=estado.agenda.filter(x=>x._key!==e._key);estado.alterado=true;formularioEmBranco();mensagem('Evento excluído da lista. Publique as alterações para efetivar.','alerta');
+  if(publicando||!estado.sha||!confirm(`Excluir “${e.titulo}” da agenda?`))return;
+  estado.agenda=estado.agenda.filter(x=>x._key!==e._key);estado.alterado=true;formularioEmBranco();publicar();
 });
-$('publicar').addEventListener('click',publicar);
+$('tentarAgenda').addEventListener('click',publicar);
 $('busca').addEventListener('input',renderizar);$('filtro').addEventListener('change',renderizar);
 $('ordenarAgenda').addEventListener('click',()=>{
   estado.ordemDesc=!estado.ordemDesc;

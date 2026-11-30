@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin">
   <title>Cadastro de Locais | Estudos e Reflexões Espíritas</title>
-  <link rel="stylesheet" href="/admin/admin.css?v=menu-20261129b"><script defer src="/admin/locais.js?v=pendencias-20261129"></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=menu-20261129b"><script defer src="/admin/locais.js?v=salvar-direto-20261130"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -15,7 +15,7 @@
     <nav class="navegacao" aria-label="Navegação administrativa"><a href="/admin/dashboard.html">Dashboard</a><a href="/admin/agenda.html">Agenda</a><a href="/admin/inscritos.html">Inscritos</a><a href="/admin/locais.html" aria-current="page">Locais</a><a href="/admin/palestras.html">Palestras</a><a href="/admin/shorts.html">Shorts</a><a href="/admin/comunicacao.html">Comunicação</a><a href="/">Voltar ao site</a></nav>
   </div></header>
   <main class="container">
-    <div class="intro"><div><p class="sobretitulo">PAINEL DE CONTROLE</p><h1>Cadastro de Centros e Locais</h1><p>Cadastre instituições e endereços. Depois de publicar, os eventos presenciais vinculados passam a exibir automaticamente o endereço atualizado. Eventos on-line e endereços específicos de eventos são preservados.</p></div><button type="button" id="publicarLocais" class="botao principal" disabled>Publicar alterações</button></div>
+    <div class="intro"><div><p class="sobretitulo">PAINEL DE CONTROLE</p><h1>Cadastro de Centros e Locais</h1><p>Cadastre instituições e endereços. Depois de publicar, os eventos presenciais vinculados passam a exibir automaticamente o endereço atualizado. Eventos on-line e endereços específicos de eventos são preservados.</p></div></div>
     <div id="mensagemLocais" class="mensagem" hidden role="status" aria-live="polite"><span id="mensagemTexto">Carregando locais…</span><button id="fecharMensagemLocais" type="button" class="fechar-mensagem" aria-label="Fechar mensagem" title="Fechar mensagem">×</button></div>
     <div class="indicadores indicadores-locais" aria-label="Resumo dos locais">
       <div class="indicador"><span>Locais cadastrados</span><strong id="totalLocais">—</strong></div>
@@ -32,7 +32,7 @@
         <small id="statusCoordenadasLocais" aria-live="polite">Aguardando cadastro</small>
         <button type="button" id="guardarCoordenadas" class="botao-verificar" hidden title="Preparar para publicação apenas coordenadas exatas verificadas no OpenStreetMap">Preparar coordenadas verificadas</button>
       </div>
-      <div class="indicador" id="cartaoSituacaoLocais"><span>Situação</span><strong id="situacaoLocais" class="situacao">Carregando</strong></div>
+      <div class="indicador" id="cartaoSituacaoLocais"><span>Situação</span><strong id="situacaoLocais" class="situacao">Carregando</strong><button id="tentarLocais" type="button" class="botao discreto" hidden>Tentar novamente</button></div>
     </div>
     <div class="painel">
       <section class="cartao lista"><div class="cartao-cabecalho"><div><h2>Centros e locais</h2><p>Selecione um local para editar.</p></div><button type="button" id="novoLocal" class="botao secundario">+ Novo local</button></div><div class="filtros"><label class="campo-busca"><span class="sr-only">Buscar locais</span><input id="buscaLocal" type="search" placeholder="Buscar por nome, bairro ou cidade…"></label><select id="filtroLocais" aria-label="Filtrar locais"><option value="todos">Todos</option><option value="semCoordenadas">Sem coordenadas</option><option value="erros">Endereços com erro</option></select></div><div id="listaLocais" class="lista-eventos"><p class="vazio">Carregando…</p></div></section>
@@ -64,8 +64,8 @@
             </div>
           </details>
           <details><summary>Correção manual de distância (opcional)</summary><label>Ida e volta (km)<input id="kmIdaVoltaLocal" type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,4}(,[0-9])?" title="Informe a distância com vírgula, por exemplo 12,4" placeholder="Ex.: 12,4"><small>O Dashboard calcula as rotas automaticamente. Preencha somente se quiser substituir uma distância indisponível.</small></label></details>
-          <div class="acoes"><button id="salvarLocal" type="submit" class="botao principal">Adicionar à lista</button><button id="limparLocal" type="button" class="botao discreto">Limpar</button><button id="excluirLocal" type="button" class="botao perigoso" hidden>Excluir local</button></div>
-          <p class="ajuda">As alterações só serão enviadas ao GitHub ao clicar em <strong>Publicar alterações</strong>. A exclusão de um local não apaga eventos da Agenda.</p>
+          <div class="acoes"><button id="salvarLocal" type="submit" class="botao principal">Salvar</button><button id="limparLocal" type="button" class="botao discreto">Limpar</button><button id="excluirLocal" type="button" class="botao perigoso" hidden>Excluir local</button></div>
+          <p class="ajuda">Salvar envia as alterações ao GitHub. A exclusão de um local não apaga eventos da Agenda.</p>
         </form>
       </section>
     </div>

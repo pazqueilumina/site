@@ -19,7 +19,7 @@ function formatarTitulo(titulo){return normalizarTituloCadastro(String(titulo||'
 function idNovo(){return 'SHO-'+String(estado.dados.proximoId).padStart(4,'0');}
 function normalizarOrdem(){estado.dados.shorts.forEach((s,i)=>s.ordem=i+1);}
 function listaOrdenada(){return [...estado.dados.shorts].sort((a,b)=>a.ordem-b.ordem||a.sid.localeCompare(b.sid));}
-function podeSair(){return !estado.formAlterado||confirm('Há alterações no formulário ainda não salvas. Deseja descartá-las?');}
+function podeSair(){return !estado.publicando&&(!estado.formAlterado||confirm('Há alterações no formulário ainda não salvas. Deseja descartá-las?'));}
 function preencher(s){
  estado.selecionado=s?s.sid:null;
  $('sidShort').textContent=s?s.sid:idNovo();
@@ -56,8 +56,8 @@ function render(){
  $('ativosShorts').textContent=todos.filter(s=>s.ativo!==false).length;
  $('inativosShorts').textContent=todos.filter(s=>s.ativo===false).length;
  $('situacaoShorts').textContent=estado.alterado?'Alterações pendentes':estado.sha?'Atualizado':'Indisponível';
- $('publicarShorts').disabled=!estado.sha||!estado.alterado||estado.publicando;
- $('salvarShort').disabled=estado.publicando;
+ $('tentarShorts').hidden=!estado.alterado;$('tentarShorts').disabled=!estado.sha||estado.publicando;$('formShort').inert=estado.publicando;$('novoShort').disabled=estado.publicando;
+ $('salvarShort').disabled=estado.publicando||!estado.sha;
  $('excluirShort').disabled=estado.publicando;
  const visiveis=todos.filter(s=>(!busca||(s.sid+' '+s.titulo).toLocaleLowerCase('pt-BR').includes(busca))&&(filtro==='todos'||(filtro==='ativos'&&s.ativo!==false)||(filtro==='inativos'&&s.ativo===false)));
  const host=$('listaShorts');host.replaceChildren();
@@ -97,7 +97,7 @@ function alternarAtivo(sid){
  estado.alterado=true;
  const atual=estado.dados.shorts.find(x=>x.sid===estado.selecionado);
  preencher(atual||null);
- aviso('Short '+(s.ativo?'ativado':'desativado')+' na lista. Clique em Publicar alterações para atualizar o site.','alerta');
+ publicar();
 }
 function mover(sid,delta){
  if(!podeSair())return;
@@ -107,10 +107,11 @@ function mover(sid,delta){
  estado.dados.shorts=todos;normalizarOrdem();estado.alterado=true;
  const atual=estado.dados.shorts.find(x=>x.sid===estado.selecionado);
  preencher(atual||null);
- aviso('Ordem alterada. Clique em Publicar alterações para atualizar o site.','alerta');
+ publicar();
 }
 function salvar(evento){
  evento.preventDefault();
+ if(estado.publicando)return;
  if(!estado.sha){aviso('Aguarde o carregamento do cadastro.','erro');return;}
  if(!$('formShort').reportValidity())return;
  const id=youtubeId($('urlShort').value),titulo=formatarTitulo($('tituloShort').value);
@@ -125,19 +126,19 @@ function salvar(evento){
   estado.dados.proximoId++;estado.dados.shorts.unshift(s);
  }
  normalizarOrdem();estado.alterado=true;preencher(s);
- aviso('Short salvo na lista. Clique em Publicar alterações para atualizar o site.','alerta');
+ publicar();
 }
 function excluir(){
+ if(estado.publicando||!estado.sha)return;
  const s=estado.dados.shorts.find(x=>x.sid===estado.selecionado);if(!s)return;
  if(!confirm('Excluir definitivamente o Short “'+s.titulo+'” do cadastro? O vídeo continuará no YouTube.'))return;
  estado.dados.shorts=estado.dados.shorts.filter(x=>x.sid!==s.sid);
  normalizarOrdem();estado.alterado=true;estado.formAlterado=false;preencher(null);
- aviso('Short excluído da lista. Clique em Publicar alterações para confirmar.','alerta');
+ publicar();
 }
 async function publicar(){
  if(estado.formAlterado){aviso('Salve primeiro as alterações do formulário.','alerta');return;}
  if(!estado.alterado||!estado.sha||estado.publicando)return;
- if(!confirm('Publicar as alterações dos Shorts no site?'))return;
  estado.publicando=true;render();aviso('Publicando cadastro no GitHub…');
  try{
   const r=await fetch('/api/admin/shorts',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:estado.sha,dados:estado.dados})});
@@ -145,7 +146,7 @@ async function publicar(){
   if(!r.ok||!resposta.sha)throw new Error(resposta.erro||'HTTP '+r.status);
   estado.sha=resposta.sha;estado.alterado=false;
   aviso('Cadastro publicado no GitHub. Aguarde o deploy automático do Cloudflare Pages.','sucesso');
- }catch(e){aviso('Não foi possível publicar: '+e.message,'erro');}
+ }catch(e){aviso('Não foi possível salvar: '+e.message+' As alterações foram mantidas. Use Tentar novamente.','erro');}
  finally{estado.publicando=false;render();}
 }
 async function carregar(){
@@ -163,7 +164,7 @@ $('novoShort').addEventListener('click',novo);
 $('formShort').addEventListener('submit',salvar);
 $('cancelarShort').addEventListener('click',()=>{if(!podeSair())return;const s=estado.dados.shorts.find(x=>x.sid===estado.selecionado);preencher(s||null);});
 $('excluirShort').addEventListener('click',excluir);
-$('publicarShorts').addEventListener('click',publicar);
+$('tentarShorts').addEventListener('click',publicar);
 $('buscaShort').addEventListener('input',render);
 $('filtroShort').addEventListener('change',render);
 $('urlShort').addEventListener('input',atualizarPreview);

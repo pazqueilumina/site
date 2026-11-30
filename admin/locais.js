@@ -1,6 +1,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const API = '/api/admin/locais';
+let publicando=false;
+function bloquearEnvio(ativo){$('formLocal').inert=ativo;$('listaLocais').inert=ativo;for(const id of ["novoLocal","guardarCoordenadas","verificarLocais"])$(id).disabled=ativo;}
+
 const estado = { locais: [], sha: null, selecionado: null, alterado: false, formularioAlterado: false, verificacao: new Map(), verificando: false, verificadosNaRodada: 0, pendentesNovos: new Set(), filtroErros: false, filtroSemCoordenadas:false, sugestaoCoordenadas: null };
 const CHAVE_VERIFICACAO='pazqueilumina-locais-verificacao-v1';
 const campos = { nome:'nomeLocal', endereco:'enderecoLocal', bairro:'bairroLocal', cidade:'cidadeLocal', uf:'ufLocal', maps:'mapsLocal', latitude:'latitudeLocal', longitude:'longitudeLocal', kmIdaVolta:'kmIdaVoltaLocal' };
@@ -71,7 +74,7 @@ function atualizarResumo() {
   $('totalLocais').textContent=estado.locais.length;
   $('situacaoLocais').textContent=estado.alterado?'Não publicado':'Atualizado';
   $('situacaoLocais').style.color=estado.alterado?'#94691f':'#3a795e';
-  $('publicarLocais').disabled=!estado.sha||!estado.alterado;
+  $('tentarLocais').hidden=!estado.alterado;$('tentarLocais').disabled=publicando||!estado.sha;$('salvarLocal').disabled=publicando||!estado.sha;
   $('cartaoSituacaoLocais').classList.toggle('pendente',estado.alterado);
   atualizarResumoVerificacao();
 }
@@ -150,13 +153,13 @@ function locaisComCoordenadasConfirmadas(){
  });
 }
 function prepararCoordenadasConfirmadas(){
- if(estado.verificando||estado.formularioAlterado){
+ if(publicando||estado.verificando||estado.formularioAlterado){
   mensagem('Conclua a verificação e salve ou descarte as alterações do formulário antes de preparar coordenadas.','alerta');
   return;
  }
  const candidatos=locaisComCoordenadasConfirmadas();
  if(!candidatos.length)return;
- if(!confirm('Preparar as coordenadas ou confirmação de '+candidatos.length+' local(is) verificado(s) no OpenStreetMap? Confira os pontos antes de publicar. Nenhuma alteração será publicada automaticamente.'))return;
+ if(!confirm('Preparar as coordenadas ou confirmação de '+candidatos.length+' local(is) verificado(s) no OpenStreetMap? Confirme para salvar as coordenadas verificadas no cadastro.'))return;
  const fmt=n=>Number(n).toFixed(7).replace(/0+$/,'').replace(/\.$/,'');
  for(const l of candidatos){
   const r=resultadoLocal(l);
@@ -171,7 +174,7 @@ function prepararCoordenadasConfirmadas(){
  estado.alterado=true;
  salvarHistoricoVerificacao();
  renderizar();
- mensagem(candidatos.length+' local(is) com coordenadas ou confirmação preparados. Confira os endereços e clique em “Publicar alterações” para gravar no Cadastro.','alerta');
+ publicar();
 }
 function atualizarResumoVerificacao(){
  const resultados=estado.locais.map(resultadoLocal);
@@ -355,8 +358,8 @@ function renderizar() {
   }
 }
 function confirmarDescarte(){return !estado.formularioAlterado||confirm('Descartar alterações não salvas do formulário?');}
-function limpar(){estado.selecionado=null;estado.sugestaoCoordenadas=null;estado.formularioAlterado=false;$('formLocal').reset();reiniciarCidades();$('tituloEditorLocal').textContent='Novo local';$('salvarLocal').textContent='Adicionar à lista';$('excluirLocal').hidden=true;renderizar();}
-function selecionar(id){if(!confirmarDescarte())return;const l=estado.locais.find(x=>x.id===id);if(!l)return;estado.selecionado=id;estado.sugestaoCoordenadas=null;estado.formularioAlterado=false;for(const [campo,input] of Object.entries(campos))if(campo!=='cidade')$(input).value=campo==='kmIdaVolta'?String(l[campo]||'').replace('.',','):(l[campo]||'');carregarCidadesUF(l.uf||'',l.cidade||'');$('tituloEditorLocal').textContent='Editar local';$('salvarLocal').textContent='Salvar na lista';$('excluirLocal').hidden=false;renderizar();}
+function limpar(){estado.selecionado=null;estado.sugestaoCoordenadas=null;estado.formularioAlterado=false;$('formLocal').reset();reiniciarCidades();$('tituloEditorLocal').textContent='Novo local';$('salvarLocal').textContent='Salvar';$('excluirLocal').hidden=true;renderizar();}
+function selecionar(id){if(!confirmarDescarte())return;const l=estado.locais.find(x=>x.id===id);if(!l)return;estado.selecionado=id;estado.sugestaoCoordenadas=null;estado.formularioAlterado=false;for(const [campo,input] of Object.entries(campos))if(campo!=='cidade')$(input).value=campo==='kmIdaVolta'?String(l[campo]||'').replace('.',','):(l[campo]||'');carregarCidadesUF(l.uf||'',l.cidade||'');$('tituloEditorLocal').textContent='Editar local';$('salvarLocal').textContent='Salvar';$('excluirLocal').hidden=false;renderizar();}
 function normalizarDistanciaLocal(v){
  if(!/^\d{1,4}(?:,\d)?$/.test(v))return null;
  const n=Number(v.replace(',','.'));
@@ -390,7 +393,7 @@ function confirmarCoordenadasManuais(local){
  return local;
 }
 function salvar(){
-  const obj=lerFormulario();if(!obj)return;
+  if(publicando||!estado.sha)return;const obj=lerFormulario();if(!obj)return;
   if(estado.selecionado){
     const i=estado.locais.findIndex(x=>x.id===estado.selecionado);if(i<0)return;
     const anterior=estado.locais[i],atual={...obj,id:estado.selecionado};
@@ -420,18 +423,18 @@ function salvar(){
   salvarHistoricoVerificacao();
   estado.sugestaoCoordenadas=null;
   estado.alterado=true;estado.formularioAlterado=false;
-  $('tituloEditorLocal').textContent='Editar local';$('salvarLocal').textContent='Salvar na lista';$('excluirLocal').hidden=false;
-  renderizar();mensagem('Local salvo na lista. Clique em “Publicar alterações” para atualizar o cadastro.','alerta');
+  $('tituloEditorLocal').textContent='Editar local';$('salvarLocal').textContent='Salvar';$('excluirLocal').hidden=false;
+  renderizar();publicar();
 }
 async function carregar(){
-  $('publicarLocais').disabled=true;$('mensagemLocais').hidden=true;
+  $('tentarLocais').hidden=true;$('salvarLocal').disabled=true;$('mensagemLocais').hidden=true;
   try{const r=await fetch(API,{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.erro||`HTTP ${r.status}`);if(!Array.isArray(d.locais)||!d.sha)throw new Error('Resposta incompleta.');estado.locais=d.locais;estado.sha=d.sha;estado.alterado=false;restaurarHistoricoVerificacao();estado.pendentesNovos.clear();const filtro=new URLSearchParams(location.search).get('filtro');estado.filtroErros=filtro==='erros';estado.filtroSemCoordenadas=filtro==='semCoordenadas';$('filtroLocais').value=filtro==='erros'||filtro==='semCoordenadas'?filtro:'todos';limpar();}
   catch(e){mensagem('Não foi possível carregar os locais: '+e.message,'erro');$('listaLocais').textContent='Confira o acesso e o arquivo data/locais.json no GitHub.';}
 }
 async function publicar(){
   if(estado.formularioAlterado){mensagem('Salve ou descarte as alterações do formulário antes de publicar.','alerta');return;}
-  if(!estado.alterado)return;
-  $('publicarLocais').disabled=true;mensagem('Publicando cadastro…');
+  if(publicando||!estado.sha||!estado.alterado)return;
+  publicando=true;bloquearEnvio(true);atualizarResumo();mensagem('Salvando cadastro…');
   try{const r=await fetch(API,{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:estado.sha,locais:estado.locais.map(l=>confirmarCoordenadasManuais({...l}))})});const d=await r.json();if(!r.ok)throw new Error(d.erro||`HTTP ${r.status}`);estado.sha=d.sha;estado.alterado=false;
    const selecionado=estado.selecionado;
    try{
@@ -443,7 +446,7 @@ async function publicar(){
     if(selecionado&&estado.locais.some(l=>l.id===selecionado))selecionar(selecionado);else limpar();
     mensagem(d.aviso||'Cadastro publicado.','sucesso');
    }catch(e){renderizar();mensagem('Cadastro publicado, mas a atualização dos dados falhou. Atualize a página.','alerta');}}
-  catch(e){mensagem('Erro ao publicar: '+e.message,'erro');atualizarResumo();}
+  catch(e){mensagem('Erro ao salvar: '+e.message+' As alterações foram mantidas. Use Tentar novamente.','erro');}finally{publicando=false;bloquearEnvio(false);renderizar();}
 }
 function separarCoordenadasColadas(texto){
  const m=texto.trim().match(/^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/);
@@ -477,9 +480,9 @@ $('cidadeLocal').addEventListener('change',()=>{
 });
 $('novoLocal').addEventListener('click',()=>{if(confirmarDescarte()){limpar();$('nomeLocal').focus();}});
 $('limparLocal').addEventListener('click',()=>{if(confirmarDescarte())limpar();});
-$('excluirLocal').addEventListener('click',async()=>{const l=estado.locais.find(x=>x.id===estado.selecionado);if(!l)return;try{const r=await fetch('/api/admin/agenda',{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok||!Array.isArray(d.agenda))throw Error(d.erro||'Agenda indisponível');const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');const n=d.agenda.filter(e=>e.localId===l.id||(!e.localId&&norm(e.local).replace(/\s*\(you\s*tube\)$/,'')===norm(l.nome))).length;if(n){mensagem(`Não é possível excluir “${l.nome}”: ${n} evento(s) vinculado(s) na Agenda.`,'erro');return;}}catch(e){mensagem('Não foi possível verificar os vínculos da Agenda: '+e.message,'erro');return;}if(estado.selecionado!==l.id)return;if(!confirm(`Excluir o cadastro de “${l.nome}”?`))return;estado.locais=estado.locais.filter(x=>x.id!==l.id);estado.verificacao.delete(l.id);estado.pendentesNovos.delete(l.id);salvarHistoricoVerificacao();estado.alterado=true;limpar();mensagem('Local excluído da lista. Publique para efetivar.','alerta');});
+$('excluirLocal').addEventListener('click',async()=>{if(publicando||!estado.sha)return;const l=estado.locais.find(x=>x.id===estado.selecionado);if(!l)return;try{const r=await fetch('/api/admin/agenda',{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok||!Array.isArray(d.agenda))throw Error(d.erro||'Agenda indisponível');const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');const n=d.agenda.filter(e=>e.localId===l.id||(!e.localId&&norm(e.local).replace(/\s*\(you\s*tube\)$/,'')===norm(l.nome))).length;if(n){mensagem(`Não é possível excluir “${l.nome}”: ${n} evento(s) vinculado(s) na Agenda.`,'erro');return;}}catch(e){mensagem('Não foi possível verificar os vínculos da Agenda: '+e.message,'erro');return;}if(publicando||estado.selecionado!==l.id)return;if(!confirm(`Excluir o cadastro de “${l.nome}”?`))return;estado.locais=estado.locais.filter(x=>x.id!==l.id);estado.verificacao.delete(l.id);estado.pendentesNovos.delete(l.id);salvarHistoricoVerificacao();estado.alterado=true;limpar();publicar();});
 $('fecharMensagemLocais').addEventListener('click',()=>{ $('mensagemLocais').hidden=true; });
-$('publicarLocais').addEventListener('click',publicar);
+$('tentarLocais').addEventListener('click',publicar);
 $('buscaLocal').addEventListener('input',renderizar);$('filtroLocais').addEventListener('change',()=>{estado.filtroErros=$('filtroLocais').value==='erros';estado.filtroSemCoordenadas=$('filtroLocais').value==='semCoordenadas';renderizar();});
 $('verificarLocais').addEventListener('click',verificarEnderecos);
 $('guardarCoordenadas').addEventListener('click',prepararCoordenadasConfirmadas);

@@ -8,7 +8,7 @@
   <title>Administração da Agenda | Estudos e Reflexões Espíritas</title>
   <link rel="stylesheet" href="/admin/admin.css?v=vinculos-20261129">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
-  <script defer src="/js/vinculos-agenda.js?v=2"></script><script defer src="/admin/admin.js?v=pendencias-dia-seguinte-20261129"></script>
+  <script defer src="/js/vinculos-agenda.js?v=2"></script><script defer src="/admin/admin.js?v=salvar-direto-20261130"></script>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=20261123a">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261123a">
   <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
@@ -22,15 +22,15 @@
   </header>
   <main class="container">
     <div class="intro">
-      <div><p class="sobretitulo">PAINEL DE CONTROLE</p><h1>Agenda de apresentações</h1><p>Cadastre, atualize ou exclua eventos. As mudanças só ficam públicas depois de clicar em <strong>Publicar alterações</strong>.</p></div>
-      <button id="publicar" type="button" class="botao principal" disabled>Publicar alterações</button>
+      <div><p class="sobretitulo">PAINEL DE CONTROLE</p><h1>Agenda de apresentações</h1><p>Cadastre, atualize ou exclua eventos. As mudanças são enviadas automaticamente ao salvar.</p></div>
+      
     </div>
     <div id="mensagem" class="mensagem" hidden role="status" aria-live="polite"><span id="mensagemTexto">Conectando à agenda…</span><button id="fecharMensagem" type="button" class="fechar-mensagem" aria-label="Fechar mensagem" title="Fechar mensagem">×</button></div>
     <div class="indicadores" aria-label="Resumo da agenda">
       <div class="indicador"><span>Total de eventos</span><strong id="total">—</strong></div>
       <div class="indicador"><span>Próximos</span><strong id="futuros">—</strong></div>
       <div class="indicador"><span>Realizados</span><strong id="passados">—</strong></div>
-      <div class="indicador" id="cartaoSituacaoAgenda"><span>Situação</span><strong id="situacao" class="situacao">Carregando</strong></div>
+      <div class="indicador" id="cartaoSituacaoAgenda"><span>Situação</span><strong id="situacao" class="situacao">Carregando</strong><button id="tentarAgenda" type="button" class="botao discreto" hidden>Tentar novamente</button></div>
     </div>
     <div class="painel">
       <section class="cartao lista" aria-labelledby="tituloLista">
@@ -62,8 +62,8 @@
             <a id="mapaLocalResumo" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver no Google Maps</a>
           </div>
           <label>Link do evento (opcional)<input id="link" type="url" maxlength="500" placeholder="https://..." pattern="https://.*"><small>Se houver um link específico, informe-o aqui. O endereço e o mapa vêm do Cadastro de Locais.</small></label>
-          <div class="acoes"><button class="botao principal" type="submit" id="salvar">Salvar na lista</button><button class="botao discreto" type="button" id="cancelar">Limpar</button><button class="botao perigoso" type="button" id="excluir" hidden>Excluir evento</button></div>
-          <p class="ajuda">Salvar na lista prepara a mudança. <strong>Publicar alterações</strong> envia todas as mudanças ao GitHub.</p>
+          <div class="acoes"><button class="botao principal" type="submit" id="salvar">Salvar</button><button class="botao discreto" type="button" id="cancelar">Limpar</button><button class="botao perigoso" type="button" id="excluir" hidden>Excluir evento</button></div>
+          <p class="ajuda">Salvar envia a alteração ao GitHub.</p>
         </form>
       </section>
       <section class="cartao caixa-importar-csv" aria-labelledby="tituloCaixaCsv">
@@ -83,7 +83,7 @@
         <div><h2 id="tituloImportacao">Importar eventos por CSV</h2><p id="arquivoCsvNome">Revise os registros antes de acrescentá-los à agenda.</p></div>
       </div>
       <div class="importacao-conteudo">
-        <p class="importacao-instrucao">Os eventos já cadastrados serão preservados. Registros inválidos serão rejeitados, e os válidos poderão ser importados. Duplicados serão ignorados. Os Centros e Locais devem estar cadastrados, exceto as opções fixas YouTube e Instagram. Duplicidade é verificada pela data, horário e local, independentemente do título. Endereços e mapas vêm do Cadastro de Locais; colunas antigas de endereço e bairro serão ignoradas. Aceita datas DD/MM/AAAA ou AAAA-MM-DD e horários HH:MM. Nenhuma alteração será publicada sem clicar em <strong>Publicar alterações</strong>.</p>
+        <p class="importacao-instrucao">Os eventos já cadastrados serão preservados. Registros inválidos serão rejeitados, e os válidos poderão ser importados. Duplicados serão ignorados. Os Centros e Locais devem estar cadastrados, exceto as opções fixas YouTube e Instagram. Duplicidade é verificada pela data, horário e local, independentemente do título. Endereços e mapas vêm do Cadastro de Locais; colunas antigas de endereço e bairro serão ignoradas. Aceita datas DD/MM/AAAA ou AAAA-MM-DD e horários HH:MM. Os registros válidos serão salvos somente após confirmar a importação.</p>
         <div id="resumoCsv" class="importacao-resumo" role="status" aria-live="polite"></div>
         <p id="avisoCsv" class="importacao-aviso" role="alert" hidden></p>
         <div class="importacao-tabela-rolagem">
@@ -93,7 +93,7 @@
           </table>
         </div>
         <div class="importacao-acoes">
-          <button type="button" id="confirmarCsv" class="botao principal" disabled>Acrescentar eventos à lista</button>
+          <button type="button" id="confirmarCsv" class="botao principal" disabled>Confirmar importação</button>
           <button type="button" id="cancelarCsv" class="botao discreto">Cancelar</button>
           <button type="button" id="baixarErrosPrevia" class="botao discreto" hidden>Baixar erros CSV</button>
         </div>

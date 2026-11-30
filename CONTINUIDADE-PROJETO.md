@@ -1554,3 +1554,8 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Modal para evento retroativo no Acervo (implementação autorizada)
 
 - Elimina dependência circular entre salvar palestra e criar evento. Dialog nativo responsivo sobre o formulário, com título/data/centro atuais, horário obrigatório, aviso de data aproximada, cancelar e criar. Usa GET recente e PUT da API existente da Agenda, com SHA e validações de servidor (inclusive duplicidade); ID estável durante tentativas na janela. Sem limpar formulário ou arquivos. Após sucesso, seleciona evento e fecha modal; Salvar confirma vínculo no Acervo. Não há transação atômica entre Agenda e Acervo, evento já publicado permanece se usuário descartar palestra. Nenhuma alteração no Access ou cursos. Sintaxe JS validada; teste real de navegador pendente. Ponto de retorno `1a99a252f6dc813181a47c0785f87a326984f8fb`.
+
+
+## 30/11/2026 — Salvar diretamente nas demais abas (implementação solicitada)
+
+- Agenda, Locais e Shorts: botão global Publicar alterações removido. Salvar individual, exclusões confirmadas, ativação e ordem dos Shorts passam a gravar diretamente nas APIs existentes. CSV da Agenda exige prévia e confirmação; coordenadas verificadas em Locais exigem confirmação explícita. Ação Tentar novamente aparece na situação quando há alterações pendentes; dados mantidos em falha, bloqueio de edição durante envio e validação de SHA continuam. Demais abas não possuíam botão global; Acervo permanece como está. Sem alteração de dados, segurança, APIs ou cursos. Sintaxe JS e presença/ausência de elementos verificadas; testes de navegador e Cloudflare pendentes. Ponto de retorno `d089e90b6bcd256a32b5a62ce88d0ddbd22dc464`.
