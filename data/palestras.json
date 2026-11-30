@@ -602,8 +602,8 @@
       "pid": "PAL-0050",
       "youtubeId": "NwIy3BPTG-E",
       "titulo": "Precisamos conversar sobre a caridade",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-19",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:45:23",
       "audio": "https://archive.org/details/precisamos-conversar-sobre-a-caridade",
@@ -611,7 +611,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "instagram",
+      "centroId": "",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0051",
