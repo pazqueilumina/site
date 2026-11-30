@@ -759,8 +759,8 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:02:13",
-      "audio": "https://archive.org/details/o-terceiro-ano-do-ministe-rio-de-jesus-o-final-do-me-s-de-fevereio-de-33-d.-c.-u",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0055-archive-28c6503d39deee7e95edfadc3fc4a3373385a445.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -770,7 +770,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-terceiro-ano-do-ministe-rio-de-jesus-o-final-do-me-s-de-fevereio-de-33-d.-c.-u",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0055-archive-28c6503d39deee7e95edfadc3fc4a3373385a445.mp3",
+          "size": 85684796,
+          "sha1": "28c6503d39deee7e95edfadc3fc4a3373385a445",
+          "data": "2026-11-30T23:16:21.749Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0033",
