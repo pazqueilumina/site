@@ -121,6 +121,7 @@ function atualizarUploadPdf(){
  $('pdfVinculadoEstado').classList.toggle('vinculado',!!vinculo);
  $('pdfVinculadoDetalhes').hidden=!vinculo;
  let nome=vinculo; if(url){nome=url.pathname.split('/').filter(Boolean).pop()||url.hostname;try{nome=decodeURIComponent(nome);}catch{}}
+ if(url&&url.hostname==='drive.google.com'&&/^\/file\/d\/[^/]+\/view\/?$/i.test(url.pathname)&&/^PAL-\d+$/i.test(state.selecionado||''))nome=state.selecionado+'.pdf';
  $('pdfVinculadoNome').textContent=nome;
  $('pdfVinculadoLink').hidden=!url;if(url)$('pdfVinculadoLink').href=url.href;else $('pdfVinculadoLink').removeAttribute('href');
  $('rotuloArquivoPdf').textContent=vinculo?'Substituir PDF (até 20 MiB)':'Arquivo PDF (até 20 MiB)';

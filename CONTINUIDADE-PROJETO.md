@@ -1536,3 +1536,11 @@ Estamos continuando o projeto Paz que Ilumina, repositório pazqueilumina/site, 
 - **Internacionalização das palestras:** estudar inglês como primeiro idioma adicional, com projeto-piloto de uma palestra. Avaliar legendas e dublagem automática do YouTube (elegibilidade e acesso ao canal a confirmar), tradução de slides/PDFs e posteriormente MP3 em inglês. Revisar terminologia espírita e qualidade das traduções; preservar material original. Proposta de arquitetura multilíngue por palestra, com títulos e mídias por idioma, mantendo o ID PAL existente, sem duplicar registros; prever expansão futura para espanhol e francês. Definir experiência no site e no cadastro administrativo, permissões e fluxo de revisão antes de implementar. Não confundir com a plataforma de cursos.
 
 Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias está autorizada para implementação ou deploy neste momento.
+
+
+## 30/11/2026 — Presença à direita e identificação excepcional de PDF (deploy autorizado)
+
+- Indicador de usuários ativos alinhado à direita nas seis páginas administrativas que já possuem presença; menu, contador, lista e pulso preservados. Em telas largas, aproveita espaço fora da largura central; em telas menores mantém fluxo flexível e lista alinhada à direita. Validação visual real pendente.
+- PDF vinculado: somente links do Google Drive no formato /file/d/.../view recebem o ID da palestra como referência visual (PAL-0031.pdf no único registro com esse formato encontrado). Outros arquivos mantêm o nome real derivado do endereço, como PAL-0019.pdf. URL, link Visualizar e dados intactos. Sintaxe JS e cinco cenários simulados de nome aprovados. Internacionalização continua apenas planejada. Ponto de retorno `32a46e7725712dc8c3e1efe39a1d67eb6e823bc6`; confirmação Cloudflare pendente.
+
+- Ponto de retorno atualizado antes da publicação: `953c3606de0857bf034556a7a8ab2451558e9712`. Alterações concorrentes do cadastro preservadas.
