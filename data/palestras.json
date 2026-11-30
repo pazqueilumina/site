@@ -578,8 +578,8 @@
       "pid": "PAL-0048",
       "youtubeId": "xu1KHYtiYPg",
       "titulo": "A transformação de Zaqueu",
-      "data": "2026-09-07",
-      "dataAproximada": true,
+      "data": "2026-08-22",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:51:33",
       "audio": "https://archive.org/details/a-transformaca-o-de-zaqueu",
@@ -587,7 +587,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "evt-6a638706-615a-4b12-844a-f644f953ea7a",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0049",
