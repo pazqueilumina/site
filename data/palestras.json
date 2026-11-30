@@ -1245,7 +1245,7 @@
       "pid": "PAL-0019",
       "youtubeId": "u3Y89hyzD_g",
       "titulo": "Bem-aventurados os mansos porque eles herdarão a Terra",
-      "data": "2026-06-07",
+      "data": "2026-05-27",
       "dataAproximada": true,
       "serie": "temas",
       "duracao": "00:33:52",
@@ -1258,7 +1258,13 @@
       "publicacoes": {
         "audio": "2026-11-23T21:00:48.024Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "pendente",
+      "plataformaOnline": "",
+      "centroId": "",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0020",
