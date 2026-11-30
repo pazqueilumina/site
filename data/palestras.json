@@ -634,8 +634,8 @@
       "pid": "PAL-0035",
       "youtubeId": "--QRLDpkM2s",
       "titulo": "O semeador - Uma reflexão sobre a recepção da mensagem divina",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-07-30",
+      "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:31:22",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0035.mp3",
@@ -643,10 +643,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T20:49:04.640Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0036",
