@@ -370,6 +370,7 @@ const DADOS = {
       "local": "Grupo Espírita Saint Germain",
       "endereco": "Rua Domingos Cabral, 111",
       "bairro": "Freguesia (Jacarepaguá)",
+      "link": "https://www.youtube.com/watch?v=ZgrIII7edtM&t=2280s",
       "localId": "grupo-espirita-saint-germain"
     },
     {
