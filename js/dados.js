@@ -342,6 +342,14 @@ const DADOS = {
       "link": "https://www.youtube.com/watch?v=3NcYFOePZrg&list=PLzyEmRoyAJYksXKE63NkcqGs36rrrnxE9&index=27&t=2s"
     },
     {
+      "id": "evt-cf3b5f34-ddb3-4f59-a221-757dba55b20c",
+      "data": "2026-10-28",
+      "horario": "20:00",
+      "titulo": "A Ressurreição de Lázaro nos Dias Atuais",
+      "local": "Aliança do Divino Pastor",
+      "localId": "alianca-do-divino-pastor"
+    },
+    {
       "id": "evt-0006",
       "data": "2026-11-03",
       "horario": "20:00",
