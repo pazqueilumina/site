@@ -748,8 +748,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:02:16",
-      "audio": "https://archive.org/details/pegadas-na-areia",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0054-archive-04264ea79d76364f9a5d7e5ddfe54aef1cecfae9.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -759,7 +759,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/pegadas-na-areia",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0054-archive-04264ea79d76364f9a5d7e5ddfe54aef1cecfae9.mp3",
+          "size": 3114620,
+          "sha1": "04264ea79d76364f9a5d7e5ddfe54aef1cecfae9",
+          "data": "2026-11-30T23:37:29.248Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0055",
