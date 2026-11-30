@@ -1064,7 +1064,9 @@
       "ativo": true,
       "eventoId": "",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "nao-utiliza",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0024",
