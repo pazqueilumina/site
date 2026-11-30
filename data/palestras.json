@@ -1373,8 +1373,8 @@
       "pid": "PAL-0014",
       "youtubeId": "8WTBEBeBnzI",
       "titulo": "Jesus e as parábolas, a vinda de Jesus",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-05-10",
+      "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:57:39",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0014.mp3",
@@ -1382,10 +1382,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:11:06.600Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0015",
