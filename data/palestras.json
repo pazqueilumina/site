@@ -1305,8 +1305,8 @@
       "pid": "PAL-0011",
       "youtubeId": "kpLFAuhPpW8",
       "titulo": "Nas terras de Chico - Parte 2 - Uberaba",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-03-24",
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:58:19",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0011.mp3",
@@ -1318,7 +1318,13 @@
       "publicacoes": {
         "audio": "2026-11-23T21:09:37.576Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "evt-e8f23a63-b2f6-440b-a563-c9f5c1a5b5f3",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0012",
