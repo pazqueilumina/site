@@ -213,8 +213,8 @@
       "pid": "PAL-0070",
       "youtubeId": "JpJBbmSHIag",
       "titulo": "Antes de amar o mundo, aprenda a amar quem mora com você",
-      "data": "2026-10-17",
-      "dataAproximada": true,
+      "data": "2026-10-10",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:38:08",
       "audio": "https://archive.org/details/antes-de-amar-o-mundo-aprenda-a-amar-quem-mora-com-voce",
@@ -222,7 +222,13 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente"
+      "statusPdf": "sem-arquivo",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0067",
