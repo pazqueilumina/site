@@ -1102,8 +1102,8 @@
       "pid": "PAL-0024",
       "youtubeId": "ZbKpq7RUQro",
       "titulo": "O sermão da montanha",
-      "data": "2026-06-07",
-      "dataAproximada": true,
+      "data": "2026-05-08",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "01:00:43",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0024.mp3",
@@ -1111,10 +1111,16 @@
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "pendente",
+      "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-11-23T21:04:23.182Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0002",
