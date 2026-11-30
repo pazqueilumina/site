@@ -1184,8 +1184,8 @@
       "pid": "PAL-0006",
       "youtubeId": "IQooPJ9idf4",
       "titulo": "A vida e obra de Eurípides Barsanulfo",
-      "data": "2026-05-07",
-      "dataAproximada": true,
+      "data": "2026-05-03",
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "01:10:06",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0006.mp3",
@@ -1196,7 +1196,13 @@
       "statusPdf": "existente",
       "publicacoes": {
         "audio": "2026-11-23T21:05:46.160Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0007",
