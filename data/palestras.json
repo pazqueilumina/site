@@ -682,8 +682,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:59:30",
-      "audio": "https://archive.org/details/o-segundo-dos-ultimos-dias-do-ministerio-de-jesus-a-expulsao-dos-vendilhoes-do-templo",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0044-archive-1ee3a58ffd6361d994a7197eca1744b68404feda.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -693,7 +693,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-segundo-dos-ultimos-dias-do-ministerio-de-jesus-a-expulsao-dos-vendilhoes-do-templo",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0044-archive-1ee3a58ffd6361d994a7197eca1744b68404feda.mp3",
+          "size": 82657844,
+          "sha1": "1ee3a58ffd6361d994a7197eca1744b68404feda",
+          "data": "2026-12-01T01:53:48.377Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0045",
