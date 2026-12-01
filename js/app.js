@@ -647,7 +647,6 @@ function renderizarInicio() {
     '<div class="destaque-meta">' +
     "<span>" + icone("agenda") + fmtData(destaque.data) + "</span>" +
     "<span>" + icone("tema") + escapar(destaque.serieNome) + "</span>" +
-    "<span>" + icone("pessoa") + escapar(destaque.autor) + "</span>" +
     (destaque.centroNome ? '<span>' + icone("pin") + escapar(destaque.centroNome) + '</span>' : '') +
     "</div>" +
     (destaque.descricao ? '<p class="destaque-descricao">' + escapar(destaque.descricao) + "</p>" : "") +
@@ -841,7 +840,6 @@ function renderizarAudios() {
       '<div class="audio-info"><h3>' + escapar(a.titulo) + "</h3>" +
       '<div class="audio-detalhes">' +
       "<span>" + icone("agenda") + fmtData(a.data) + "</span>" +
-      "<span>" + icone("pessoa") + escapar(a.autor) + "</span>" +
       (a.duracao ? "<span>" + icone("relogio") + escapar(a.duracao) + "</span>" : "") +
       "</div></div>" +
       '<span class="plataforma">' + escapar(a.audioPlataforma || "ÁUDIO") + "</span>" +
