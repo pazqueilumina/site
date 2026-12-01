@@ -91,8 +91,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:54:50",
-      "audio": "https://archive.org/details/do-outro-lado-da-vida-o-que-a-doutrina-espirita-nos-ensina-sobre-a-morte",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0075-archive-a79a3943d19dd594c84b92dcc8cc996b1feabfe5.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "https://archive.org/details/o-fenomeno-da-morte",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -102,7 +102,17 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/do-outro-lado-da-vida-o-que-a-doutrina-espirita-nos-ensina-sobre-a-morte",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0075-archive-a79a3943d19dd594c84b92dcc8cc996b1feabfe5.mp3",
+          "size": 71367116,
+          "sha1": "a79a3943d19dd594c84b92dcc8cc996b1feabfe5",
+          "data": "2026-12-01T01:24:39.532Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0074",
