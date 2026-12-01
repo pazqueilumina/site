@@ -737,8 +737,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:57:54",
-      "audio": "https://archive.org/details/o-primeiro-dos-ultimos-dias-de-jesus-a-entrada-triunfal-em-jerusalem",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0046-archive-4a954b3b3a01e8c068899b4352187ced15306e6e.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -748,7 +748,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-primeiro-dos-ultimos-dias-de-jesus-a-entrada-triunfal-em-jerusalem",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0046-archive-4a954b3b3a01e8c068899b4352187ced15306e6e.mp3",
+          "size": 81275468,
+          "sha1": "4a954b3b3a01e8c068899b4352187ced15306e6e",
+          "data": "2026-12-01T01:52:15.930Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0047",
