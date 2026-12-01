@@ -429,15 +429,25 @@
       "dataAproximada": true,
       "serie": "temas",
       "duracao": "00:34:52",
-      "audio": "https://archive.org/details/vivendo-em-coletividade-um-raio-x-da-sociedade-atual-e-como-melhorar-o-convi-vio-social",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0062-archive-b7bb6843fbdaac9f5ab8497d812c2ccff7482272.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/PAL-0062.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "existente",
       "publicacoes": {
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/vivendo-em-coletividade-um-raio-x-da-sociedade-atual-e-como-melhorar-o-convi-vio-social",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0062-archive-b7bb6843fbdaac9f5ab8497d812c2ccff7482272.mp3",
+          "size": 51599108,
+          "sha1": "b7bb6843fbdaac9f5ab8497d812c2ccff7482272",
+          "data": "2026-12-01T01:08:40.465Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0063",
