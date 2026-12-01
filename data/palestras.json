@@ -274,8 +274,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:01",
-      "audio": "https://archive.org/details/o-quarto-dos-u-ltimos-dias-de-jesus-as-negaco-es-de-pedro-a-vinda-do-consolador-prometido",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0068-archive-f391134f237c856dbbcec87a6c63b116e9ba21d7.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -285,7 +285,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-quarto-dos-u-ltimos-dias-de-jesus-as-negaco-es-de-pedro-a-vinda-do-consolador-prometido",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0068-archive-f391134f237c856dbbcec87a6c63b116e9ba21d7.mp3",
+          "size": 113234348,
+          "sha1": "f391134f237c856dbbcec87a6c63b116e9ba21d7",
+          "data": "2026-12-01T02:19:12.701Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0069",
