@@ -683,8 +683,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:01:07",
-      "audio": "https://archive.org/details/o-suicidio-a-luz-da-doutrina-espirita-reflexoes-e-esperanca-no-setembro-amarelo",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0045-archive-7add589993538688787c6086e77d013167b29715.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/PAL-0045.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -697,7 +697,17 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-suicidio-a-luz-da-doutrina-espirita-reflexoes-e-esperanca-no-setembro-amarelo",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0045-archive-7add589993538688787c6086e77d013167b29715.mp3",
+          "size": 81768812,
+          "sha1": "7add589993538688787c6086e77d013167b29715",
+          "data": "2026-12-01T01:44:17.623Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0046",
