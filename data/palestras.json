@@ -279,14 +279,24 @@
       "duracao": "00:39:49",
       "audio": "https://archive.org/details/o-esca-ndalo-e-necessa-rio-mas-ai-daquele-por-quem-o-esca-ndalo-vem",
       "audioPlataforma": "Internet Archive",
-      "pdf": "https://archive.org/details/escandalos_202611",
+      "pdf": "/pdf/PAL-0056-archive-e736edaf1620.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "existente",
       "ativo": true,
       "eventoId": "evt-0001",
       "centroId": "",
-      "materialApresentacao": "nao-informado"
+      "materialApresentacao": "nao-informado",
+      "migracoes": [
+        {
+          "tipo": "pdf",
+          "origem": "https://archive.org/details/escandalos_202611",
+          "destino": "/pdf/PAL-0056-archive-e736edaf1620.pdf",
+          "size": 15005952,
+          "sha1": "e736edaf1620e7a0e42db734b25df6bd6c0525f5",
+          "data": "2026-12-01T00:46:30.973Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0057",
