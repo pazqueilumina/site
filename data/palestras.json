@@ -736,8 +736,8 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:45:19",
-      "audio": "https://archive.org/details/a-ressurreica-o-de-la-zaro-jesus-esta-te-chamando-vem-pra-fora",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0052-archive-6684e7630684bd8e01f8f9c9ecf772e231d22463.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -747,7 +747,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/a-ressurreica-o-de-la-zaro-jesus-esta-te-chamando-vem-pra-fora",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0052-archive-6684e7630684bd8e01f8f9c9ecf772e231d22463.mp3",
+          "size": 63010460,
+          "sha1": "6684e7630684bd8e01f8f9c9ecf772e231d22463",
+          "data": "2026-12-01T00:58:16.519Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0053",
