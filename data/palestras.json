@@ -642,8 +642,8 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:51:33",
-      "audio": "https://archive.org/details/a-transformaca-o-de-zaqueu",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -653,7 +653,17 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/a-transformaca-o-de-zaqueu",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3",
+          "size": 67749356,
+          "sha1": "f93308bc8101664cd19abeb0cd6c1473f406c6b8",
+          "data": "2026-12-01T01:01:34.111Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0049",
