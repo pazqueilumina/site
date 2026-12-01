@@ -649,11 +649,11 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:01:00",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0064.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "ativo": true,
       "eventoId": "evt-07cc6c8c-9f59-4473-bc94-507db2e68057",
@@ -661,6 +661,8 @@
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
       "materialApresentacao": "possui"
+    ,
+      "publicacoes": {"audio":"2026-12-01T02:42:10.233Z"}
     },
     {
       "pid": "PAL-0065",
