@@ -620,8 +620,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:00:09",
-      "audio": "https://archive.org/details/o-terceiro-dos-ultimos-dias-de-jesus-parabola-das-bodas-tributo-a-cesar-e-o-maior-dos-mandamentos",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0066-archive-83239de060462edecc3939b2c244edd4881207fd.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -631,7 +631,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-terceiro-dos-ultimos-dias-de-jesus-parabola-das-bodas-tributo-a-cesar-e-o-maior-dos-mandamentos",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0066-archive-83239de060462edecc3939b2c244edd4881207fd.mp3",
+          "size": 85912844,
+          "sha1": "83239de060462edecc3939b2c244edd4881207fd",
+          "data": "2026-12-01T01:48:13.759Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0043",
