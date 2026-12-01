@@ -212,8 +212,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:02:45",
-      "audio": "https://archive.org/details/o-quarto-dos-u-ltimos-dias-de-jesus-jesus-se-despede-dos-seus-discipulos",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0071-archive-76cb6e8b885143bcd4da903800b61a0b4ffdfc07.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -223,7 +223,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-quarto-dos-u-ltimos-dias-de-jesus-jesus-se-despede-dos-seus-discipulos",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0071-archive-76cb6e8b885143bcd4da903800b61a0b4ffdfc07.mp3",
+          "size": 88958516,
+          "sha1": "76cb6e8b885143bcd4da903800b61a0b4ffdfc07",
+          "data": "2026-12-01T02:15:39.434Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0072",
