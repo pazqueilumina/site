@@ -112,8 +112,8 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:52:13",
-      "audio": "https://archive.org/details/a-ressurreica-o-de-la-zaro-nos-dias-atuais",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0074-archive-e901458b723878299d305c0866a8d3d339f4f6be.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/A%20Ressurrei%C3%A7%C3%A3o%20de%20L%C3%A1zaro%20nos%20Dias%20Atuais.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -123,7 +123,17 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "alianca-do-divino-pastor",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/a-ressurreica-o-de-la-zaro-nos-dias-atuais",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0074-archive-e901458b723878299d305c0866a8d3d339f4f6be.mp3",
+          "size": 67776284,
+          "sha1": "e901458b723878299d305c0866a8d3d339f4f6be",
+          "data": "2026-12-01T01:21:47.514Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0073",
