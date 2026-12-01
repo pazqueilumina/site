@@ -719,8 +719,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:15:35",
-      "audio": "https://archive.org/details/o-que-nos-espera-depois-da-morte",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0043-archive-d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -730,7 +730,17 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-que-nos-espera-depois-da-morte",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0043-archive-d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca.mp3",
+          "size": 100516988,
+          "sha1": "d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca",
+          "data": "2026-12-01T02:17:46.936Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0044",
