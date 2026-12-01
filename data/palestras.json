@@ -684,8 +684,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:45:23",
-      "audio": "https://archive.org/details/precisamos-conversar-sobre-a-caridade",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0050-archive-da7e83d86539b3f7de969bdf1aaa07623e117536.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -695,7 +695,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "instagram",
       "centroId": "",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/precisamos-conversar-sobre-a-caridade",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0050-archive-da7e83d86539b3f7de969bdf1aaa07623e117536.mp3",
+          "size": 61575668,
+          "sha1": "da7e83d86539b3f7de969bdf1aaa07623e117536",
+          "data": "2026-12-01T01:00:13.309Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0051",
