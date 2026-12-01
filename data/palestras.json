@@ -175,8 +175,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:37:03",
-      "audio": "https://archive.org/details/a-forc-a-invisi-vel-da-fe-como-superar-o-medo-a-dor-e-o-desanimo",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0072-archive-3881b0850b80198db694baf29fdc13efdb3503b2.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -186,7 +186,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/a-forc-a-invisi-vel-da-fe-como-superar-o-medo-a-dor-e-o-desanimo",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0072-archive-3881b0850b80198db694baf29fdc13efdb3503b2.mp3",
+          "size": 69596588,
+          "sha1": "3881b0850b80198db694baf29fdc13efdb3503b2",
+          "data": "2026-12-01T01:09:47.378Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0068",
