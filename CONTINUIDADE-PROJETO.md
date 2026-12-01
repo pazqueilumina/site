@@ -1591,3 +1591,9 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 30/11/2026 — Segunda etapa do diagnóstico de deploy
 
 - Confirmado sucesso do Cloudflare no commit b3cfcdc. Reativada isoladamente a consulta automática dos tamanhos com ação tamanho somente leitura e cache local; cache-busting do JavaScript atualizado. Sem alterações de cadastro, histórico ou transferência. Base de retorno `b3cfcdcef43c9882c10af685696b47acfed50b3a`. Resultado da nova implantação a verificar.
+
+
+## 30/11/2026 — Encerramento da migração do Internet Archive
+
+- Auditoria do cadastro oficial (81 palestras): nenhum vínculo ativo de áudio/PDF com archive.org; 36 migrações automáticas registradas e 2 regularizações manuais (PAL-0064 MP3 no R2, PAL-0077 PDF no GitHub). Fila de migração fica vazia ao atualizar a lista. Histórico de origem preservado.
+- Sincronizadas 38 URLs legadas de js/dados.js (35 áudios e 3 PDFs) e 35 rótulos de plataforma com o cadastro oficial, cruzando o ID do YouTube; nenhum outro campo alterado. Sem referências ao domínio archive.org em js/dados.js após a alteração. Sintaxe e escopo validados. Commit preparado para autorização de deploy; ponto de retorno `99926b8f32eb4aaed6d6b6427f4f3513ed527e17`.
