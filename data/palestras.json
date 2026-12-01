@@ -227,15 +227,25 @@
       "dataAproximada": true,
       "serie": "temas",
       "duracao": "00:46:50",
-      "audio": "https://archive.org/details/que-marcas-estamos-deixando-no-coraca-o-das-nossas-crianc-as",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0069-archive-a6f3175f8116b27ff80a504fffdbec724f312c82.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/PAL-0069.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "existente",
       "publicacoes": {
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/que-marcas-estamos-deixando-no-coraca-o-das-nossas-crianc-as",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0069-archive-a6f3175f8116b27ff80a504fffdbec724f312c82.mp3",
+          "size": 68766092,
+          "sha1": "a6f3175f8116b27ff80a504fffdbec724f312c82",
+          "data": "2026-12-01T01:17:25.630Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0070",
