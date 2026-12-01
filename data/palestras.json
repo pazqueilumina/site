@@ -163,8 +163,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:59:06",
-      "audio": "https://archive.org/details/o-quinto-dos-u-ltimos-dias-de-jesus-a-agonia-de-jesus-no-jardim-do-getsemani",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0073-archive-a5faaa83133cb7f7cb1908cd56f2088ae7de3b65.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -174,7 +174,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-quinto-dos-u-ltimos-dias-de-jesus-a-agonia-de-jesus-no-jardim-do-getsemani",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0073-archive-a5faaa83133cb7f7cb1908cd56f2088ae7de3b65.mp3",
+          "size": 81359516,
+          "sha1": "a5faaa83133cb7f7cb1908cd56f2088ae7de3b65",
+          "data": "2026-12-01T01:33:54.272Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0071",
