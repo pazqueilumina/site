@@ -49,8 +49,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:48:16",
-      "audio": "https://archive.org/details/prisioneiros-dos-pro-prios-pensamentos-como-a-fixacao-mental-aprisiona-o-espirito",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0077-archive-035aa3b9111fca4b82b95d96eaca5b6192ba6461.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "https://archive.org/details/fixacao-mental",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -60,7 +60,17 @@
       "eventoId": "evt-0009",
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/prisioneiros-dos-pro-prios-pensamentos-como-a-fixacao-mental-aprisiona-o-espirito",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0077-archive-035aa3b9111fca4b82b95d96eaca5b6192ba6461.mp3",
+          "size": 63495260,
+          "sha1": "035aa3b9111fca4b82b95d96eaca5b6192ba6461",
+          "data": "2026-12-01T01:25:48.169Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0076",
