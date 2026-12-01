@@ -595,8 +595,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:03:56",
-      "audio": "https://archive.org/details/o-terceiro-dos-u-ltimos-dias-de-jesus-parte-2-o-serma-o-dos-oito-ais-o-o-bolo-da-viuva",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0063-archive-4a9e8617d33b84f8c1849f011ac19d50630f988d.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -606,7 +606,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-terceiro-dos-u-ltimos-dias-de-jesus-parte-2-o-serma-o-dos-oito-ais-o-o-bolo-da-viuva",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0063-archive-4a9e8617d33b84f8c1849f011ac19d50630f988d.mp3",
+          "size": 90423308,
+          "sha1": "4a9e8617d33b84f8c1849f011ac19d50630f988d",
+          "data": "2026-12-01T02:13:10.151Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0064",
