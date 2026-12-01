@@ -338,8 +338,8 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:17:20",
-      "audio": "https://archive.org/details/lampadas-acesas-na-transicao-planetaria-a-parabola-das-dez-virgens-e-o-chamado-a-vigilancia",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0059-archive-7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -349,7 +349,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/lampadas-acesas-na-transicao-planetaria-a-parabola-das-dez-virgens-e-o-chamado-a-vigilancia",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0059-archive-7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4.mp3",
+          "size": 24823076,
+          "sha1": "7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4",
+          "data": "2026-12-01T00:46:08.515Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0060",
