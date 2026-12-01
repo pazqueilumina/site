@@ -485,8 +485,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:58:25",
-      "audio": "https://archive.org/details/o-terceiro-dos-u-ltimos-dias-de-jesus-parte-3-as-para-bolas-do-jui-zo-final",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0060-archive-dae2aeb411d3b802629cb1fcce2f4b956486698c.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -496,7 +496,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-terceiro-dos-u-ltimos-dias-de-jesus-parte-3-as-para-bolas-do-jui-zo-final",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0060-archive-dae2aeb411d3b802629cb1fcce2f4b956486698c.mp3",
+          "size": 84892748,
+          "sha1": "dae2aeb411d3b802629cb1fcce2f4b956486698c",
+          "data": "2026-12-01T01:59:52.688Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0061",
