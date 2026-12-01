@@ -245,8 +245,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:38:08",
-      "audio": "https://archive.org/details/antes-de-amar-o-mundo-aprenda-a-amar-quem-mora-com-voce",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0070-archive-ceb5797570635f828025e87da3a8e997f70f4fee.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -256,7 +256,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/antes-de-amar-o-mundo-aprenda-a-amar-quem-mora-com-voce",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0070-archive-ceb5797570635f828025e87da3a8e997f70f4fee.mp3",
+          "size": 52802972,
+          "sha1": "ceb5797570635f828025e87da3a8e997f70f4fee",
+          "data": "2026-12-01T01:11:04.076Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0067",
