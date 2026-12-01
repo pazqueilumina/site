@@ -412,8 +412,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:02:17",
-      "audio": "https://archive.org/details/luz-na-escurida-o-como-o-conhecimento-da-doutrina-espi-rita-liberta-do-medo-e-da-incerteza",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0057-archive-ae7dbd5e81e7fe098bdf2d648ad523e8ba19df4f.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -423,7 +423,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/luz-na-escurida-o-como-o-conhecimento-da-doutrina-espi-rita-liberta-do-medo-e-da-incerteza",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0057-archive-ae7dbd5e81e7fe098bdf2d648ad523e8ba19df4f.mp3",
+          "size": 86690444,
+          "sha1": "ae7dbd5e81e7fe098bdf2d648ad523e8ba19df4f",
+          "data": "2026-12-01T02:08:06.943Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0058",
