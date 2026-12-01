@@ -519,8 +519,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:44:11",
-      "audio": "https://archive.org/details/por-que-a-familia-nos-desafia-tanto",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0065-archive-8b239c3ec5409d7a35345628cd57c5f4707641b2.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -530,7 +530,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/por-que-a-familia-nos-desafia-tanto",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0065-archive-8b239c3ec5409d7a35345628cd57c5f4707641b2.mp3",
+          "size": 63134300,
+          "sha1": "8b239c3ec5409d7a35345628cd57c5f4707641b2",
+          "data": "2026-12-01T01:13:01.155Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0066",
