@@ -277,8 +277,8 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:39:49",
-      "audio": "https://archive.org/details/o-esca-ndalo-e-necessa-rio-mas-ai-daquele-por-quem-o-esca-ndalo-vem",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0056-archive-ca2e556327b6f74f0ae41fabbda5446f9736839c.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/PAL-0056-archive-e736edaf1620.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -295,6 +295,14 @@
           "size": 15005952,
           "sha1": "e736edaf1620e7a0e42db734b25df6bd6c0525f5",
           "data": "2026-12-01T00:46:30.973Z"
+        },
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-esca-ndalo-e-necessa-rio-mas-ai-daquele-por-quem-o-esca-ndalo-vem",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0056-archive-ca2e556327b6f74f0ae41fabbda5446f9736839c.mp3",
+          "size": 58359188,
+          "sha1": "ca2e556327b6f74f0ae41fabbda5446f9736839c",
+          "data": "2026-12-01T01:07:10.320Z"
         }
       ]
     },
