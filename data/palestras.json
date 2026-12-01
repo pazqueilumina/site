@@ -610,8 +610,8 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:54:03",
-      "audio": "https://archive.org/details/um-toque-de-esperanca-a-historia-da-mulher-hemorroissa",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0047-archive-19a9aadffa836f954db1dfe37d817b05682d577a.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/PAL-0047-A-HEMORROISSA.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -622,7 +622,17 @@
       "materialApresentacao": "possui",
       "publicacoes": {
         "pdf": "2026-11-24T03:50:54.946Z"
-      }
+      },
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/um-toque-de-esperanca-a-historia-da-mulher-hemorroissa",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0047-archive-19a9aadffa836f954db1dfe37d817b05682d577a.mp3",
+          "size": 69596396,
+          "sha1": "19a9aadffa836f954db1dfe37d817b05682d577a",
+          "data": "2026-12-01T00:57:24.672Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0048",
