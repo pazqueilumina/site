@@ -113,7 +113,7 @@
       "duracao": "00:54:50",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0075-archive-a79a3943d19dd594c84b92dcc8cc996b1feabfe5.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "https://archive.org/details/o-fenomeno-da-morte",
+      "pdf": "/pdf/PAL-0075-archive-47d1db9f071a.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "existente",
@@ -131,6 +131,14 @@
           "size": 71367116,
           "sha1": "a79a3943d19dd594c84b92dcc8cc996b1feabfe5",
           "data": "2026-12-01T01:24:39.532Z"
+        },
+        {
+          "tipo": "pdf",
+          "origem": "https://archive.org/details/o-fenomeno-da-morte",
+          "destino": "/pdf/PAL-0075-archive-47d1db9f071a.pdf",
+          "size": 18719519,
+          "sha1": "47d1db9f071a456278319fae35649d201ddb763b",
+          "data": "2026-12-01T01:54:12.058Z"
         }
       ]
     },
