@@ -433,8 +433,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:25",
-      "audio": "https://archive.org/details/o-mais-longo-dos-u-ltimos-dias-de-jesus-a-para-bola-dos-talentos-e-o-plano-para-prender-jesus",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0058-archive-95451101ae86f120b4fe79d95a78bb47966ec18a.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -444,7 +444,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-mais-longo-dos-u-ltimos-dias-de-jesus-a-para-bola-dos-talentos-e-o-plano-para-prender-jesus",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0058-archive-95451101ae86f120b4fe79d95a78bb47966ec18a.mp3",
+          "size": 84914732,
+          "sha1": "95451101ae86f120b4fe79d95a78bb47966ec18a",
+          "data": "2026-12-01T02:01:27.655Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0059",
