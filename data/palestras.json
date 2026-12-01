@@ -673,8 +673,8 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:53:15",
-      "audio": "https://archive.org/details/o-3-ano-do-ministerio-de-jesus-marco-de-33-d.-c.-a-cura-dos-cegos-em-jerico-o-encontro-com-zaqueu",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0049-archive-9401764684650af364581e89e59cb26a5451be2e.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -684,7 +684,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/o-3-ano-do-ministerio-de-jesus-marco-de-33-d.-c.-a-cura-dos-cegos-em-jerico-o-encontro-com-zaqueu",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0049-archive-9401764684650af364581e89e59cb26a5451be2e.mp3",
+          "size": 72071180,
+          "sha1": "9401764684650af364581e89e59cb26a5451be2e",
+          "data": "2026-12-01T01:04:10.753Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0050",
