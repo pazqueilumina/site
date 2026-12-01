@@ -80,8 +80,8 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:02:36",
-      "audio": "https://archive.org/details/a-prisa-o-de-jesus-sera-que-judas-foi-apenas-um-traidor",
-      "audioPlataforma": "Internet Archive",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0076-archive-b7465e8d2ca6b5197fc2e53fb8fd4cb12f869429.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
@@ -91,7 +91,17 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "migracoes": [
+        {
+          "tipo": "audio",
+          "origem": "https://archive.org/details/a-prisa-o-de-jesus-sera-que-judas-foi-apenas-um-traidor",
+          "destino": "https://audio.pazqueilumina.com.br/PAL-0076-archive-b7465e8d2ca6b5197fc2e53fb8fd4cb12f869429.mp3",
+          "size": 85481804,
+          "sha1": "b7465e8d2ca6b5197fc2e53fb8fd4cb12f869429",
+          "data": "2026-12-01T01:50:44.997Z"
+        }
+      ]
     },
     {
       "pid": "PAL-0075",
