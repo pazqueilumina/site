@@ -570,6 +570,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-3b789d16-be74-4724-8b07-433dd6ac3eea",
+      "data": "2027-01-26",
+      "horario": "11:30",
+      "titulo": "A definir",
+      "local": "Centro Espírita Tarefeiros do Bem",
+      "localId": "centro-espirita-tarefeiros-do-bem"
+    },
+    {
       "id": "evt-10013246",
       "data": "2027-01-26",
       "horario": "20:00",
