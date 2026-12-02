@@ -588,6 +588,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-e9841f96-2f0e-483c-b12c-3caf184b809a",
+      "data": "2027-02-04",
+      "horario": "15:00",
+      "titulo": "Quantas vezes preciso reencarnar e por que?",
+      "local": "Centro Espírita Deus, Luz e Verdade",
+      "localId": "centro-espirita-deus-luz-e-verdade"
+    },
+    {
       "id": "evt-10013247",
       "data": "2027-02-10",
       "horario": "20:00",
