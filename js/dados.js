@@ -636,6 +636,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-479e6e78-d95b-403e-b2d6-a95505c74360",
+      "data": "2027-04-15",
+      "horario": "15:00",
+      "titulo": "O passe e seus benefícios",
+      "local": "Centro Espírita Deus, Luz e Verdade",
+      "localId": "centro-espirita-deus-luz-e-verdade"
+    },
+    {
       "id": "evt-10013252",
       "data": "2027-04-26",
       "horario": "20:00",
