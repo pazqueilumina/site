@@ -37,6 +37,14 @@
       "verificacaoEndereco": "responsavel"
     },
     {
+      "id": "centro-espirita-deus-luz-e-verdade",
+      "nome": "Centro Espírita Deus, Luz e Verdade",
+      "endereco": "Rua Pernambuco 1197",
+      "bairro": "Encantado",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ"
+    },
+    {
       "id": "centro-espirita-tarefeiros-do-bem",
       "nome": "Centro Espírita Tarefeiros do Bem",
       "endereco": "Rua Mena Barreto, 110",
