@@ -297,7 +297,9 @@ const DADOS = {
       "data": "2026-10-07",
       "horario": "18:00",
       "titulo": "O Escândalo É Necessário, Mas Ai Daquele por Quem o Escândalo Vem",
-      "local": "Lar de Frei Luiz"
+      "local": "Lar de Frei Luiz",
+      "link": "https://www.youtube.com/watch?v=nj_FZaci2xA&list=PLzyEmRoyAJYkbuPz1A_lBDrzCnsCUZ_lM&index=26&t=6988s",
+      "localId": "lar-de-frei-luiz"
     },
     {
       "id": "evt-5465b2e6-8f00-4829-813c-21ef6fd0f3b3",
