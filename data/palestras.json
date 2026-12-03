@@ -660,9 +660,10 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
-    ,
-      "publicacoes": {"audio":"2026-12-01T02:42:10.233Z"}
+      "materialApresentacao": "possui",
+      "publicacoes": {
+        "audio": "2026-12-01T02:42:10.233Z"
+      }
     },
     {
       "pid": "PAL-0065",
@@ -2118,7 +2119,7 @@
       "eventoId": "evt-10013244-3ebe-4e5b-b7b7-05f17640b393",
       "data": "2026-12-02",
       "dataAproximada": false,
-      "youtubeId": "",
+      "youtubeId": "gvqcUotX2UM",
       "serie": "evangelho",
       "centroId": "alianca-do-divino-pastor",
       "audio": "",
@@ -2126,10 +2127,13 @@
       "pdf": "",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "sem-fonte",
+      "statusAudio": "pendente",
       "statusPdf": "sem-arquivo",
       "situacaoAgenda": "vinculada",
-      "plataformaOnline": ""
+      "plataformaOnline": "",
+      "publicacoes": {
+        "video": "2026-12-03T18:50:32.386Z"
+      }
     },
     {
       "pid": "PAL-0081",
