@@ -2124,15 +2124,16 @@
       "centroId": "alianca-do-divino-pastor",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0080-A-NOITE-EM-QUE-O-CEU-TOCOU-A-TERRA.pdf",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "pendente",
-      "statusPdf": "sem-arquivo",
+      "statusPdf": "existente",
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "publicacoes": {
-        "video": "2026-12-03T18:50:32.386Z"
+        "video": "2026-12-03T18:50:32.386Z",
+        "pdf": "2026-12-03T19:17:01.276Z"
       }
     },
     {
