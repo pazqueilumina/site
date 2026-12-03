@@ -1602,3 +1602,10 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 ## 01/12/2026 — Autoria redundante nos cartões públicos (deploy autorizado)
 
 - Retirada exclusivamente a exibição do nome do autor e do ícone de pessoa na apresentação em destaque da Home e nos itens da página Áudios, em desktop e celular. Autoria interna, busca, cabeçalho, imagens, livro e biografias preservados. Cache de app.js atualizado nas duas páginas afetadas. Sintaxe JS e escopo verificados; conferência visual em produção pendente. Ponto de retorno `0b23b2c17c290cf0eae16733d34edbfa52f77c48`.
+
+
+## 03/12/2026 — Normalização de títulos parcialmente em caixa alta nos Shorts (deploy autorizado)
+
+- O cadastro de Shorts mantinha em maiúsculas trechos de títulos em caixa mista, pois a função compartilhada normalizava apenas textos integralmente em caixa alta. Correção restrita ao cadastro de Shorts: normalizar trechos em caixa alta, mantendo grafia mista revisada, nomes próprios, siglas/UFs reconhecidas e capitalização no início de frase. Preservado o comportamento existente para títulos totalmente em caixa alta.
+- Corrigido exclusivamente o título de SHO-0022 para “Ei, você que está aí do outro lado. Já abraçou alguém hoje?”. Os 22 registros, IDs, vídeos, datas de publicação, ordem e estados foram preservados; nenhuma outra informação alterada. Cache-busting de admin/shorts.js atualizado. Sem alterações em Agenda, Acervo, Worker, programa Windows ou cursos neste deploy.
+- Sete casos de normalização e comparação integral do cadastro aprovados; conferência visual em produção pendente. Ponto de retorno `554ff5a5cb3ceced21ca2ad19c98567d1673ed98`.

@@ -15,7 +15,27 @@ function youtubeId(valor){
   return /^[a-zA-Z0-9_-]{11}$/.test(id||'')?id:null;
  }catch{return null;}
 }
-function formatarTitulo(titulo){return normalizarTituloCadastro(String(titulo||'').trim().replace(/\s+/g,' '));}
+// Shorts mantêm a grafia mista já revisada, mas normalizam palavras em caixa alta.
+function formatarTitulo(titulo){
+ const texto=String(titulo||'').trim().replace(/\s+/g,' ');
+ if(texto===texto.toLocaleUpperCase('pt-BR'))return normalizarTituloCadastro(texto);
+ const siglas=new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO EUA TDAH TOC IBGE PDF CSV ONU OMS FEB TI IA QR DDD NASA UNESCO COVID SUS'.split(' '));
+ const especiais={YOUTUBE:'YouTube',INSTAGRAM:'Instagram',WHATSAPP:'WhatsApp',JESUS:'Jesus',CRISTO:'Cristo',DEUS:'Deus',CHICO:'Chico',XAVIER:'Xavier',ALLAN:'Allan',KARDEC:'Kardec',FRANCISCO:'Francisco',ASSIS:'Assis',MARIA:'Maria',JOSÉ:'José',JOÃO:'João',PEDRO:'Pedro',PAULO:'Paulo',BRASIL:'Brasil',ESPÍRITA:'Espírita'};
+ const palavras=[...texto.matchAll(/[\p{L}\p{M}]+/gu)];
+ const caixaAlta=p=>p.length>=2&&p===p.toLocaleUpperCase('pt-BR')&&p!==p.toLocaleLowerCase('pt-BR');
+ const adjacente=(a,b)=>a&&b&&caixaAlta(a[0])&&caixaAlta(b[0])&&/^\s+$/.test(texto.slice(a.index+a[0].length,b.index));
+ const maiuscula=p=>p.charAt(0).toLocaleUpperCase('pt-BR')+p.slice(1);
+ let i=0;
+ return texto.replace(/[\p{L}\p{M}]+/gu,(p,pos)=>{
+  const idx=i++;
+  if(!caixaAlta(p))return p;
+  if(Object.hasOwn(especiais,p))return especiais[p];
+  if(siglas.has(p)||/^(?:II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)$/.test(p))return p;
+  if(p.length<4&&!adjacente(palavras[idx-1],palavras[idx])&&!adjacente(palavras[idx],palavras[idx+1]))return p;
+  const menor=p.toLocaleLowerCase('pt-BR');
+  return !texto.slice(0,pos).trim()||/[.!?:]\s*["“‘(]*\s*$/.test(texto.slice(0,pos))?maiuscula(menor):menor;
+ });
+}
 function idNovo(){return 'SHO-'+String(estado.dados.proximoId).padStart(4,'0');}
 function normalizarOrdem(){estado.dados.shorts.forEach((s,i)=>s.ordem=i+1);}
 function listaOrdenada(){return [...estado.dados.shorts].sort((a,b)=>a.ordem-b.ordem||a.sid.localeCompare(b.sid));}
