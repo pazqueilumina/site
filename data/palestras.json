@@ -2122,17 +2122,18 @@
       "youtubeId": "gvqcUotX2UM",
       "serie": "evangelho",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0080.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/PAL-0080-A-NOITE-EM-QUE-O-CEU-TOCOU-A-TERRA.pdf",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "existente",
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "publicacoes": {
         "video": "2026-12-03T18:50:32.386Z",
+        "audio": "2026-12-03T19:19:16.878Z",
         "pdf": "2026-12-03T19:17:01.276Z"
       }
     },
