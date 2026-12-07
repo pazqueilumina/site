@@ -588,6 +588,13 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-f7d7619b-d997-45c2-9e9a-b0b5a5fd2e9c",
+      "data": "2027-01-26",
+      "horario": "20:30",
+      "titulo": "A Bênção da Dor",
+      "local": "YouTube"
+    },
+    {
       "id": "evt-e9841f96-2f0e-483c-b12c-3caf184b809a",
       "data": "2027-02-04",
       "horario": "15:00",
