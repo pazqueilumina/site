@@ -830,7 +830,7 @@ function renderizarVideos() {
 
 function renderizarAudios() {
   const principal = document.getElementById("principal");
-  const lista = prepararApresentacoes().filter((a) => a.audio);
+  const lista = ordenarPorDataDesc(prepararApresentacoes()).filter((a) => a.audio);
   let filtroSerie = null;
 
   function itemAudio(a) {
@@ -879,7 +879,7 @@ function renderizarAudios() {
 
 function renderizarSlides() {
   const principal = document.getElementById("principal");
-  const lista = prepararApresentacoes().filter((a) => a.slides);
+  const lista = ordenarPorDataDesc(prepararApresentacoes()).filter((a) => a.slides);
 
   function cartaoSlide(a) {
     return (

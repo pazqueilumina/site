@@ -1609,3 +1609,11 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 - O cadastro de Shorts mantinha em maiúsculas trechos de títulos em caixa mista, pois a função compartilhada normalizava apenas textos integralmente em caixa alta. Correção restrita ao cadastro de Shorts: normalizar trechos em caixa alta, mantendo grafia mista revisada, nomes próprios, siglas/UFs reconhecidas e capitalização no início de frase. Preservado o comportamento existente para títulos totalmente em caixa alta.
 - Corrigido exclusivamente o título de SHO-0022 para “Ei, você que está aí do outro lado. Já abraçou alguém hoje?”. Os 22 registros, IDs, vídeos, datas de publicação, ordem e estados foram preservados; nenhuma outra informação alterada. Cache-busting de admin/shorts.js atualizado. Sem alterações em Agenda, Acervo, Worker, programa Windows ou cursos neste deploy.
 - Sete casos de normalização e comparação integral do cadastro aprovados; conferência visual em produção pendente. Ponto de retorno `554ff5a5cb3ceced21ca2ad19c98567d1673ed98`.
+
+
+## 06/12/2026 — Ordenação cronológica do acervo público (deploy autorizado)
+
+- Apresentações, Áudios e Slides (PDF) devem listar pela data efetiva da palestra, da mais recente para a mais antiga, independentemente da ordem de cadastro ou inclusão dos arquivos. Apresentações já utilizava ordenarPorDataDesc; Áudios e Slides passaram a utilizar a mesma função antes dos filtros. Busca global e Home já utilizavam a ordenação por data e foram preservadas. Shorts permanecem com ordenação manual.
+- Cache-busting de app.js atualizado exclusivamente nos três HTML envolvidos. Nenhum registro, layout, filtro, link, Worker, configuração do Cloudflare, programa Windows ou plataforma de cursos alterado.
+- Validação: sintaxe JavaScript aprovada; ordenação simulada com o cadastro real (81 apresentações, 81 áudios, 22 PDFs, todas as datas válidas), incluindo PAL-0080 (02/12) e PAL-0081 (28/11) no topo das três listas, preservando a quantidade de itens. Conferência em produção pendente.
+- Ponto de retorno: `aadfbba77b16d424b9064d10bf186763910f8a71`.
