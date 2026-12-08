@@ -1658,3 +1658,10 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Código candidato do Worker independente preparado a partir da cópia de 29/11, compatível em tamanho e referências com versão ativa 2c403c38 observada anteriormente. Preservar essa versão como referência de retorno e verificar a versão ativa antes de publicar. Duas tabelas aditivas pqi_weekly_transport e pqi_mailtrap_attempts, criadas pelo candidato quando necessário; nenhuma migração executada manualmente. Limite Mailtrap local conservador de 40 tentativas/dia UTC, não cota oficial ou compartilhada. Não revelar chaves.
 - Painel Comunicação e APIs de histórico/monitor adaptados para distinguir provedor e consumo Mailtrap; toleram ausência das tabelas novas e Worker antigo. Ponto de retorno GitHub: 5dbf876db48b0d187f56ed52bbc4f6ced244702e. Doze testes simulados SQLite/fetch e sintaxe aprovados. Pacote candidato entregue: PazQueIlumina-Mailtrap-preparado.zip.
 - Responsável autorizou deploy, mas proibiu disparos reais de teste agora. Não alterar estados de envio, cron ou infraestrutura de cursos. Deploy do site e publicação do Worker são independentes. **Este commit somente publica suporte do painel; publicação efetiva do Worker depende de acesso ao Cloudflare e conferência da fila/versão, e não está comprovada por este commit.** Conferir sucesso do Pages e UI autenticada separadamente.
+
+### Resultado da publicação — 08/12/2026
+
+- Painel: commit `b341b881b2fa73db94e6e5f525cc876fedc925bd`, branch main.
+- Worker institucional: versão `e3032aa4`, confirmada como Active/Latest no Cloudflare; rollback `2c403c38`.
+- Código inserido conferido integralmente contra o arquivo homologado (127627 caracteres, checksum 580be2d8).
+- Nenhum disparo real de teste acionado; validação da entrega Mailtrap em produção permanece pendente de autorização específica.
