@@ -1617,3 +1617,37 @@ Registro de planejamento solicitado pelo responsável; nenhuma dessas melhorias 
 - Cache-busting de app.js atualizado exclusivamente nos três HTML envolvidos. Nenhum registro, layout, filtro, link, Worker, configuração do Cloudflare, programa Windows ou plataforma de cursos alterado.
 - Validação: sintaxe JavaScript aprovada; ordenação simulada com o cadastro real (81 apresentações, 81 áudios, 22 PDFs, todas as datas válidas), incluindo PAL-0080 (02/12) e PAL-0081 (28/11) no topo das três listas, preservando a quantidade de itens. Conferência em produção pendente.
 - Ponto de retorno: `aadfbba77b16d424b9064d10bf186763910f8a71`.
+
+
+## 08/12/2026 — Consolidação para o chat Site e Programa XII
+
+Este registro atualiza o estado vigente e prevalece sobre informações históricas conflitantes. Não autoriza novas implementações, publicações, compilações ou rollbacks.
+
+### Site institucional
+
+- Correção dos Shorts: commit `39f28d88e3492538c97c767a8f18ff578635f4a4`; o primeiro deploy falhou na inicialização do build do Cloudflare Pages. A atualização posterior do cadastro (SHO-0023), commit `aadfbba77b16d424b9064d10bf186763910f8a71`, foi publicada com sucesso no deployment `2131397a-3eaf-4bfb-b5db-f02383fba102`. Conferida a página pública /videos com SHO-0022 corretamente em caixa de frase (“Ei, você que está aí do outro lado. Já abraçou alguém hoje?”) e o novo Short. Não reintroduzir caixa alta indevida nem modificar a ordenação manual dos Shorts.
+- Ordenação do acervo: commit `34aba4b6825219d81e7687670b7d487fdfec4af7`. Em 07/12, o painel Cloudflare Pages mostrou a implantação correspondente (prefixo f7e8a3e2) com URL e a produção posterior no commit `d72448273839533987f9ef7de977a67cff94f566`. A correção está incorporada às versões posteriores. Apresentações, Áudios e Slides: data efetiva da palestra em ordem decrescente, não a data de cadastro ou upload. Manter filtros, busca, vínculos e autoria interna. A conferência visual específica das três listas em produção não foi registrada como concluída.
+- ID PAL identifica o registro da palestra no acervo; PDF/apresentação podem compartilhar o mesmo identificador-base, distinguindo-se pela extensão e tipo do material. O vínculo com a Agenda é feito pelo evento; não confundir os identificadores nem renumerar registros existentes.
+- HEAD antes desta consolidação: `b46ed1bdf4ae6e7be1cd550264d26c6cab202be2`. Desde a correção cronológica, houve quatro commits de cadastro pelo painel (agenda, locais, agenda, palestras), com mudanças somente em data/locais.json, data/palestras.json e js/dados.js. Preservar essas atualizações, não restaurar cadastros antigos. Confirmar HEAD novamente ao iniciar outro chat; status do deploy desse HEAD não verificado aqui.
+
+### Programa Windows — v3.2 gerada em 03/12/2026
+
+- Geração autorizada explicitamente pelo responsável; v3.2 substitui a referência histórica v3.1 como última versão gerada, sem presumir instalação efetiva. Base e ponto de retorno: PazQueIlumina_v3.1_codigo_fonte_acervo_atualizado_20261123.zip. Programa separado do repositório do site.
+- Após conversão PowerPoint para PDF, arquivos maiores que 20.000.000 bytes passam por até dez perfis progressivos Ghostscript, sempre a partir do PDF temporário original, visando 19.000.000 bytes. Preservar os arquivos de até 20.000.000 bytes; aceitar até esse limite se a margem de segurança não for atingida. Se ainda exceder o limite, informar erro por item e continuar o lote, sem sobrescrever o original. Exibir tamanho antes/depois e progresso das tentativas.
+- Mantidos seleção múltipla, arrastar/soltar, dois modos de PDF, fila/cancelamento, proteção contra sobrescrita, MP3, publicação e atualização do acervo, configuração e DPAPI. Ghostscript detectado no Windows, com instalação pela aba Ferramentas (WinGet); PowerPoint continua necessário para conversão PPT/PPTX.
+- Testes Go em Linux aprovados, inclusive PDF real de 80 páginas (27.028.582 para 18.770.742 bytes em quatro tentativas, mesmas dimensões e páginas), amostragem visual aprovada e compilação cruzada Windows amd64 concluída. Execução nativa com PowerPoint, WinGet e interface Windows ainda a confirmar. Não presumir que houve teste/instalação Windows nem nova publicação do site.
+- Pacotes gerados: PazQueIlumina_Windows_v3.2.zip (SHA-256 1bbd3f977b010063ec804ceb6b990c3b113613fb8a0caf4e602aa2bdc665686b) e PazQueIlumina_v3.2_codigo_fonte.zip (SHA-256 37590a9e28bbf2a68a0230e9bef813bb979cd31e0e5203788cbf7e07b9aa2dbf). O código-fonte contém CONTINUIDADE-PROGRAMA.md. Localizar os pacotes entregues nesta conversa antes de qualquer trabalho futuro. Não compilar, gerar ou publicar nova versão sem autorização expressa.
+
+### Comunicação — Mailtrap e separação das infraestruturas (verificação 07/12/2026)
+
+- Worker institucional independente `pazqueilumina-lembretes`, gerenciado diretamente pelo painel Cloudflare e não atualizado automaticamente pelo GitHub/Pages. Em produção, versão ativa 2c403c38, adicionada pelo responsável no painel.
+- Confirmado diretamente em Settings > Runtime variables and secrets: `WEEKLY_MAILTRAP_FROM` cadastrada como Variable; `WEEKLY_MAILTRAP_API_KEY` cadastrada exclusivamente como Secret. Os valores não são registrados aqui. Nenhum código, variável, secret, binding, cron, estado de envio, D1, Cloudflare Access ou configuração foi modificado durante a verificação. Nenhum deploy foi realizado pelo assistente.
+- O repositório institucional auditado não contém wrangler.toml/wrangler.jsonc nem código-fonte desse Worker. O editor Cloudflare exibia somente worker.js. Não inventar configuração Wrangler nem adicionar arquivo à raiz do site. Se no futuro houver adoção autorizada do Wrangler para o Worker, preservar o conjunto atual de variáveis usando keep_vars=true e nunca inserir o valor da chave API em arquivo, GitHub ou chat. Conferir todos os bindings e configurações reais antes de qualquer migração.
+- Cadastro das variáveis não comprova que o Worker institucional já envia via Mailtrap. Integração e testes reais institucionais não foram realizados nesta etapa e dependem de autorização. Manter o funcionamento vigente (Resend) e não alterar tipos de envio, agendamentos ou cotas por pressuposição.
+- Foi entregue mensagem para o chat de cursos esclarecendo a situação dessas duas variáveis. A plataforma de cursos/Bíblia tem repositório, infraestrutura, documentação e chats próprios; não modificar nenhum desses projetos a partir deste chat. Não interpretar pedidos relacionados a cursos como autorização de mudança institucional; avisar o responsável quando uma demanda estiver fora do escopo.
+
+### Continuidade
+
+- Escopo exclusivo: site público Paz que Ilumina, administração/palestrante, Agenda/Locais, Acervo, Shorts, dashboards, relatórios, inscritos, Comunicação e Worker institucional, programa Windows, manutenção da funcionalidade Estudo Semanal existente (sem desenvolvimento da plataforma de cursos ou módulo Bíblia).
+- Trabalhar diretamente na main, com autorização expressa para alterações/commits/publicação; preservar funcionalidades e pontos de retorno, validar aparência em desktop/celular e funcionamento, verificar Cloudflare separadamente do GitHub, atualizar documentação. Não alterar configurações globais de Cloudflare Access. Avisar antes de qualquer trabalho fora do escopo.
+- Esta consolidação é exclusivamente documental; usar o prefixo de commit [CF-Pages-Skip] para omitir o build do Pages. Não realizar deploy do Worker ou nova compilação Windows.
