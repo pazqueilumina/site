@@ -1665,3 +1665,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Worker institucional: versão `e3032aa4`, confirmada como Active/Latest no Cloudflare; rollback `2c403c38`.
 - Código inserido conferido integralmente contra o arquivo homologado (127627 caracteres, checksum 580be2d8).
 - Nenhum disparo real de teste acionado; validação da entrega Mailtrap em produção permanece pendente de autorização específica.
+
+## 08/12/2026 — Ajuste de campos em celulares estreitos
+
+- Autorizada a implementação exclusivamente para telas de até 360 px. Nos formulários de Agenda, Locais, Palestras (inclusive novo evento retroativo) e Shorts, os grupos de dois campos passam a uma coluna. Acima de 360 px, layout original preservado. Atualização da versão CSS nas quatro páginas, sem mudanças de lógica, dados, outros estilos ou projetos.
+- Ponto de retorno: `a87510168297caceaa7a30fd63dbcb154fa37931`. Validação estática do escopo e dos seletores; validação visual em celular pendente. Publicação somente mediante autorização expressa.

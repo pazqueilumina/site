@@ -191,3 +191,14 @@
 .evento-corpo .vinculo-agenda-status.possivelAgenda{color:#2569ae}.sugestoes-agenda{border:1px solid #c7dbea;background:#f4f8fc;border-radius:9px;padding:12px;margin:12px 0 16px;color:var(--navy)}.sugestoes-agenda[hidden]{display:none}.sugestoes-agenda .ajuda{margin:5px 0 10px}.sugestao-agenda-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #dbe7f0}.sugestao-agenda-row strong{font-size:12px}.sugestao-agenda-row .botao{white-space:normal;flex:none;padding:8px 10px;font-size:11px}@media(max-width:590px){.sugestao-agenda-row{align-items:flex-start;flex-direction:column}}
 
 .indicador-filtro{text-align:left;cursor:pointer;font:inherit;color:inherit}.indicador-filtro:hover,.indicador-filtro:focus-visible{border-color:#779bc0;outline:2px solid #c6daef;outline-offset:2px}.evento-corpo .vinculo-agenda-status.online{color:#8054be}.pagina-palestras [hidden]{display:none!important}
+
+/* Formulários administrativos: somente telas de até 360px. */
+@media (max-width: 360px) {
+  #formEvento .duas-colunas,
+  #formLocal .duas-colunas,
+  #formP .duas-colunas,
+  #formEventoRetro .duas-colunas,
+  #formShort .duas-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
