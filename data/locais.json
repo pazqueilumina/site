@@ -147,6 +147,19 @@
       "verificacaoEndereco": "responsavel"
     },
     {
+      "id": "lar-de-tereza",
+      "nome": "Lar de Tereza",
+      "endereco": "Avenida Nossa Senhora de Copacabana, 709 - Sala 504",
+      "bairro": "Copacabana",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "maps": "https://maps.app.goo.gl/TtMHao2oxGAZF58CA",
+      "latitude": "-22.9715075",
+      "longitude": "-43.1871972",
+      "verificacaoCoordenadas": "conferido",
+      "verificacaoEndereco": "responsavel"
+    },
+    {
       "id": "lar-paulo-de-tarso",
       "nome": "Lar Paulo de Tarso",
       "endereco": "Rua Souza Lima, 433",
