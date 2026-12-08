@@ -2161,6 +2161,29 @@
         "audio": "2026-11-30T02:56:51.210Z",
         "pdf": "2026-11-30T02:56:51.210Z"
       }
+    },
+    {
+      "pid": "PAL-0082",
+      "titulo": "Nascimento de Jesus",
+      "ativo": true,
+      "eventoId": "evt-6364c2c4-d0c7-4bb1-bd9e-00620673a4bb",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-07",
+      "dataAproximada": false,
+      "youtubeId": "di_1xGTBQuY",
+      "serie": "evangelho",
+      "centroId": "lar-de-tereza",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "publicacoes": {
+        "video": "2026-12-08T01:20:12.480Z"
+      }
     }
   ]
 }
