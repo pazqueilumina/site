@@ -1670,3 +1670,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 
 - Autorizada a implementação exclusivamente para telas de até 360 px. Nos formulários de Agenda, Locais, Palestras (inclusive novo evento retroativo) e Shorts, os grupos de dois campos passam a uma coluna. Acima de 360 px, layout original preservado. Atualização da versão CSS nas quatro páginas, sem mudanças de lógica, dados, outros estilos ou projetos.
 - Ponto de retorno: `a87510168297caceaa7a30fd63dbcb154fa37931`. Validação estática do escopo e dos seletores; validação visual em celular pendente. Publicação somente mediante autorização expressa.
+
+## 08/12/2026 — Favicon institucional
+
+- Proposta autorizada para substituição exclusiva dos ícones institucionais pelo Lucide sun, fundo #14243B, traço #DFC38A e raio de 22% da largura, sem texto, sombra ou degradê. SVG, ICO multirresolução, PNG iOS 180 e Android 192/512 e manifesto com display browser. Atualizadas referências nas 22 páginas institucionais (públicas e administrativas), com versão de cache. Nenhuma alteração em Bíblia, cursos, Estudo Semanal, lógica, Worker ou dados. Base de retorno: `d9d2c87d2a2c2c9a0d76dcf3133b74c1283595e2`. Preparado localmente; publicação depende de autorização expressa.
