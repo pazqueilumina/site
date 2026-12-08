@@ -464,6 +464,14 @@ const DADOS = {
       "link": "https://www.youtube.com/c/WebRadioCristoConsolador"
     },
     {
+      "id": "evt-6364c2c4-d0c7-4bb1-bd9e-00620673a4bb",
+      "data": "2026-12-07",
+      "horario": "19:00",
+      "titulo": "Natal de Jesus",
+      "local": "Lar de Tereza",
+      "localId": "lar-de-tereza"
+    },
+    {
       "id": "evt-0017",
       "data": "2026-12-08",
       "horario": "19:30",
