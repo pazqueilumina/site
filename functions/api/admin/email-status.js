@@ -12,7 +12,7 @@ function respond(body,status=200) {
 }
 const safeCount = n => Number.isFinite(Number(n)) ? Math.max(0,Number(n)) : 0;
 const safeText = (value,max=160) => String(value||'').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[e-mail]').slice(0,max);
-const VALID_TABLES = new Set(['reminder_deliveries','monthly_deliveries','weekly_deliveries','email_worker_runs','pqi_comm_state','pqi_comm_attempts','subscription_welcome_deliveries']);
+const VALID_TABLES = new Set(['reminder_deliveries','monthly_deliveries','weekly_deliveries','email_worker_runs','pqi_comm_state','pqi_comm_attempts','pqi_mailtrap_attempts','subscription_welcome_deliveries']);
 async function tableExists(db,name) {
   if(!VALID_TABLES.has(name)) throw Error('Tabela não permitida');
   return !!(await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").bind(name).first());
@@ -56,6 +56,7 @@ async function unifiedHistory(db,start,end,recentStart,now){
  }
  if(await tableExists(db,'subscription_welcome_deliveries'))sources.push({sql:"SELECT 'welcome' AS kind,CASE WHEN sent_at IS NOT NULL THEN 'sent' WHEN last_error IS NOT NULL THEN 'failed' ELSE 'pending' END AS status,COALESCE(sent_at,created_at) AS at,last_error AS error FROM subscription_welcome_deliveries WHERE COALESCE(sent_at,created_at)<?",args:[cut]});
  sources.push({sql:"SELECT kind,status,at,error FROM pqi_comm_attempts WHERE at>=?",args:[cut]});
+ if(await tableExists(db,'pqi_mailtrap_attempts'))sources.push({sql:"SELECT kind,CASE WHEN status='uncertain' THEN 'failed' ELSE status END AS status,at,error FROM pqi_mailtrap_attempts WHERE at>=?",args:[cut]});
  const union=sources.map(s=>s.sql).join(' UNION ALL '),args=sources.flatMap(s=>s.args);
  async function stats(a,b){const r=await db.prepare("WITH history AS ("+union+") SELECT COALESCE(SUM(CASE WHEN status='sent' AND kind NOT LIKE 'test:%' THEN 1 ELSE 0 END),0) AS realSent,COALESCE(SUM(CASE WHEN status='sent' AND kind LIKE 'test:%' THEN 1 ELSE 0 END),0) AS testSent,COALESCE(SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END),0) AS failed FROM history WHERE at>=? AND at<?").bind(...args,a,b).first();const list=await db.prepare("WITH history AS ("+union+") SELECT kind,status,at,error FROM history WHERE at>=? AND at<? AND status='failed' ORDER BY at DESC LIMIT 12").bind(...args,a,b).all();const labels={monthly:'Agenda mensal',weekly:'Agenda semanal','24h':'Lembrete de 24 horas','1h':'Lembrete de 1 hora',signup:'Confirmação de inscrição',cancel:'Confirmação de cancelamento',welcome:'Boas-vindas'};return {realSent:safeCount(r.realSent),testSent:safeCount(r.testSent),failed:safeCount(r.failed),failures:list.results.map(x=>({label:(x.kind.startsWith('test:')?'Teste · ':'')+(labels[x.kind.replace(/^test:/,'')]||safeText(x.kind)),at:x.at,error:safeText(x.error),status:'failed'}))};}
  return {annual:await stats(start,end),recent:await stats(recentStart,now)};

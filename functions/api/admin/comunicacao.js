@@ -1,7 +1,7 @@
 // Comunicação — área protegida pelo middleware de Cloudflare Access.
 // D1 compartilhado com Worker. Nunca retorna destinatários, payloads reais, tokens ou chaves.
 const TYPES=['monthly','weekly','24h','1h','signup','cancel'];
-const TABLES=['reminder_deliveries','monthly_deliveries','weekly_deliveries','subscription_welcome_deliveries','monthly_subscribers','pqi_comm_settings','pqi_comm_state','pqi_comm_templates','pqi_comm_tests','pqi_comm_attempts'];
+const TABLES=['reminder_deliveries','monthly_deliveries','weekly_deliveries','subscription_welcome_deliveries','monthly_subscribers','pqi_comm_settings','pqi_comm_state','pqi_comm_templates','pqi_comm_tests','pqi_comm_attempts','pqi_mailtrap_attempts'];
 const respond=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
 const clean=v=>String(v||'').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[e-mail]').slice(0,180);
 const num=v=>Number.isFinite(Number(v))?Math.max(0,Number(v)):0;
@@ -53,11 +53,21 @@ export async function onRequestGet({env,request}){
   let attempts={day:0,month:0,sinceQuota:0};
   const q=st.data.quota||null;
   if(names.has('pqi_comm_attempts')){
-   const r=await db.prepare('SELECT kind,status,at,error FROM pqi_comm_attempts ORDER BY at DESC LIMIT 100').all();history.push(...r.results.map(x=>({...x,legacy:false})));
+   const r=await db.prepare('SELECT kind,status,at,error FROM pqi_comm_attempts ORDER BY at DESC LIMIT 100').all();history.push(...r.results.map(x=>({...x,legacy:false,provider:'Resend'})));
    const c=await db.prepare("SELECT COUNT(*) AS month,COALESCE(SUM(CASE WHEN at>=? THEN 1 ELSE 0 END),0) AS day,COALESCE(SUM(CASE WHEN at>=? THEN 1 ELSE 0 END),0) AS sinceQuota FROM pqi_comm_attempts WHERE at>=? AND status IN ('sent','reserved','failed')").bind(day,q?.checkedAt||now,month).first();
    attempts={day:num(c?.day),month:num(c?.month),sinceQuota:num(c?.sinceQuota)};
   }
-  return respond({status:'ok',worker:{ready:st.active,at:st.at,version:st.data.version||null,scheduleAt:st.data.scheduleAt||null,previewRevision:st.data.previewRevision||null},settings:settings.filter(x=>TYPES.includes(x.kind)),templates:templates.filter(x=>TYPES.includes(x.kind)).map(x=>({...x,meta:st.data.previewMeta?.[x.kind]||null})),tests:tests.map(x=>({...x,error:clean(x.error)})),history:history.sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,100).map(x=>({...x,error:clean(x.error)})),subscribers:{active,weekly},upcoming:st.data.upcoming||[],fixedRecipients:st.data.fixedRecipients??null,quota:{diagnostic:st.data.quotaDiagnostic||null,official:q,local:{day:legacy.day+attempts.day,month:legacy.month+attempts.month},sinceQuota:attempts.sinceQuota,limits:{day:100,month:3000},reserve:{day:15,month:300}},checkedAt:now});
+  let mailtrap=null;
+  if(st.data.mailtrap||names.has('pqi_mailtrap_attempts')){
+   mailtrap={configured:false,localDailyLimit:null,...st.data.mailtrap,day:0,month:0};
+   if(names.has('pqi_mailtrap_attempts')){
+    const r=await db.prepare('SELECT kind,status,at,error FROM pqi_mailtrap_attempts ORDER BY at DESC LIMIT 100').all();
+    history.push(...r.results.map(x=>({...x,legacy:false,provider:'Mailtrap'})));
+    const c=await db.prepare("SELECT COUNT(*) AS month,COALESCE(SUM(CASE WHEN at>=? THEN 1 ELSE 0 END),0) AS day FROM pqi_mailtrap_attempts WHERE at>=? AND status IN ('sent','reserved','failed','uncertain')").bind(day,month).first();
+    mailtrap.day=num(c?.day);mailtrap.month=num(c?.month);
+   }
+  }
+  return respond({status:'ok',mailtrap,worker:{ready:st.active,at:st.at,version:st.data.version||null,scheduleAt:st.data.scheduleAt||null,previewRevision:st.data.previewRevision||null},settings:settings.filter(x=>TYPES.includes(x.kind)),templates:templates.filter(x=>TYPES.includes(x.kind)).map(x=>({...x,meta:st.data.previewMeta?.[x.kind]||null})),tests:tests.map(x=>({...x,error:clean(x.error)})),history:history.sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,100).map(x=>({...x,error:clean(x.error)})),subscribers:{active,weekly},upcoming:st.data.upcoming||[],fixedRecipients:st.data.fixedRecipients??null,quota:{diagnostic:st.data.quotaDiagnostic||null,official:q,local:{day:legacy.day+attempts.day,month:legacy.month+attempts.month},sinceQuota:attempts.sinceQuota,limits:{day:100,month:3000},reserve:{day:15,month:300}},checkedAt:now});
  }catch(e){console.error('Falha na leitura de Comunicação.');return respond({status:'error',message:'Não foi possível consultar o D1 de e-mails.'},503);}
 }
 export async function onRequestPost({env,request}){
