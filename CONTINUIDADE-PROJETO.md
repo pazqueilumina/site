@@ -1717,3 +1717,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 08/12/2026 — Backup Programa Windows v3.2
 - Recuperados os dois ZIPs originais de 03/12/2026: executável (2.894.999 bytes) e código-fonte/documentação (54.485 bytes). SHA-256 coincide integralmente com os registros anteriores; teste de integridade dos ZIPs aprovado. Sem recompilação ou execução do EXE.
 - Upload confirmado no Drive privado Site/05 — Programa Windows: https://drive.google.com/drive/folders/1FG5v47pizq3eCCuP_bdCxQDHFrM3x4h3 . Manter cópias de novas versões a cada lançamento, sem necessidade de backup diário estático. Nenhuma alteração no programa.
+
+
+### 08/12/2026 — Configurações, recuperação e diagnóstico D1
+- Teste agendado D1 executou 22h20min17 Brasília; log `OAuth Drive falhou: 401` durante troca de refresh token, antes da consulta ao banco/upload. Pasta vazia; cron temporário removido, salvo e ausência confirmada. Versão ativa 90567e23; quatro Secrets preservados, sem rota pública. Renovar/verificar credenciais OAuth pelo titular; não ativar cron diário antes de restauração real.
+- Inventário Pages produção e Workers consolidado em ZIP privado com plano de recuperação, política proposta, código Worker backup D1 e configuração reconstruída. Manifesto SHA-256 validado. Link https://drive.google.com/file/d/1BwsQd-aJxJ2VgUAVNwI9oz-iW2AhtFbL/view . DNS detalhado e Access por aplicação ainda pendentes de exportação. Identificada chave RESEND_USAGE_API_KEY como Text no Pages; recomendar migração controlada a Secret e rotação conforme necessário, sem divulgar valor. Nenhuma alteração de produção além da remoção do cron temporário de backup.
