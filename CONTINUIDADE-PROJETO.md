@@ -1708,3 +1708,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 08/12/2026 — Backup Worker institucional
 - Versão ativa `e3032aa4` (100% Ready), anterior `2c403c38`; código local de publicação coincide em comprimento e trechos inicial/final com editor ativo, sem comparação de hash remoto. Configuração reconstruída do painel, cron a cada 5 minutos, D1 institucional, logs e variáveis não secretas; valores dos Secrets não coletados.
 - ZIP validado e armazenado no Drive privado: https://drive.google.com/file/d/11vbPfl2pmUFkDDgK05Jjo3fZRKHp8wB0/view . Preferir arquivo com sufixo `-validado`; inclui manifesto SHA-256, código anterior e instruções. Sintaxe, integridade ZIP e 12 cenários locais com mocks passaram, sem disparos de e-mail ou deploy. Recuperação em ambiente Cloudflare isolado ainda não executada. Autorização expressa para prosseguir com backups e testes institucionais sem confirmação a cada etapa.
+
+
+### 08/12/2026 — Exclusão do acervo de áudios R2 da política de backup
+- Decisão expressa do responsável: não copiar os áudios R2 para o Google Drive, devido ao espaço ocupado e à possibilidade de regeneração a partir dos vídeos do YouTube. Preservar integralmente os objetos R2 existentes e suas referências; não excluir arquivos nem alterar o acervo. Dependência de disponibilidade dos vídeos originais reconhecida. Próximo item: Programa Windows.
