@@ -519,7 +519,7 @@ const DADOS = {
       "id": "evt-0020",
       "data": "2026-12-16",
       "horario": "19:30",
-      "titulo": "O Caminho da Vida",
+      "titulo": "O verdadeiro significado do Natal",
       "local": "Associação Espírita União Fraterna",
       "endereco": "Rua Diniz Cordeiro, 23",
       "bairro": "Botafogo",
