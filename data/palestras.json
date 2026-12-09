@@ -1638,8 +1638,8 @@
       "pid": "PAL-0020",
       "youtubeId": "n4DpA-H8V4s",
       "titulo": "A fé raciocinada",
-      "data": "2026-06-07",
-      "dataAproximada": true,
+      "data": "2026-05-26",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:48:05",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0020.mp3",
@@ -1651,7 +1651,13 @@
       "publicacoes": {
         "audio": "2026-11-23T21:01:29.187Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0021",
