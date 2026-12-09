@@ -537,7 +537,7 @@ const DADOS = {
       "id": "evt-0022",
       "data": "2026-12-19",
       "horario": "20:00",
-      "titulo": "A Vinda de Jesus",
+      "titulo": "O verdadeiro sentido do Natal",
       "local": "Centro Espírita Cristófilos",
       "endereco": "Rua Martins Ferreira, 57",
       "bairro": "Botafogo",
