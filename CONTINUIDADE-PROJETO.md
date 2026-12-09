@@ -1698,3 +1698,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Git bundle integral: 277437597 bytes, SHA-256 `0c2d080ec7140ce41aeb1f35e73dc52c46a258e84dcc531f9e26e52a03108274`. `git fsck --full`, `git bundle verify` e restauração em espelho com comparação de referências e contagem de commits aprovados localmente.
 - Cópia inicial depositada na pasta privada Google Drive Site/03 — Repositório GitHub/2026-12-08 — d54652d: https://drive.google.com/drive/folders/1NAWj2ZNJRqVVvpOQuvfUJpDqglIMBht3 . Três partes (limite de transferência de 100 MiB), SHA256SUMS.txt e instruções LEIA-ME.txt; listagem e tamanhos confirmados após upload. Sem criptografia adicional por se tratar do repositório público; dados e credenciais externas não incluídos. Não houve teste de download do Drive.
 - Backup pontual concluído; automação recorrente independente do desktop ainda pendente. Nenhuma alteração no site em produção, cursos, Bíblia ou Worker institucional.
+
+
+### 08/12/2026 — Agendamento do backup GitHub
+- Tarefa recorrente em nuvem `Backup semanal do GitHub` ativa, domingos pela manhã (Brasília), primeira execução prevista em 13/12/2026. Identificador `Automation_d77fcb9fe4848191ad3b421750c9d85a`.
+- Clone espelho, validação Git, teste de restauração local, divisão em partes de 90 MiB, hashes, upload e conferência no Drive institucional. Preservação dos backups existentes; evita duplicatas de refs idênticas. Primeira execução automática ainda não homologada; sem dependência de desktop, sem alterações no código ou deploy.
