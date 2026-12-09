@@ -1712,3 +1712,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 
 ### 08/12/2026 — Exclusão do acervo de áudios R2 da política de backup
 - Decisão expressa do responsável: não copiar os áudios R2 para o Google Drive, devido ao espaço ocupado e à possibilidade de regeneração a partir dos vídeos do YouTube. Preservar integralmente os objetos R2 existentes e suas referências; não excluir arquivos nem alterar o acervo. Dependência de disponibilidade dos vídeos originais reconhecida. Próximo item: Programa Windows.
+
+
+### 08/12/2026 — Backup Programa Windows v3.2
+- Recuperados os dois ZIPs originais de 03/12/2026: executável (2.894.999 bytes) e código-fonte/documentação (54.485 bytes). SHA-256 coincide integralmente com os registros anteriores; teste de integridade dos ZIPs aprovado. Sem recompilação ou execução do EXE.
+- Upload confirmado no Drive privado Site/05 — Programa Windows: https://drive.google.com/drive/folders/1FG5v47pizq3eCCuP_bdCxQDHFrM3x4h3 . Manter cópias de novas versões a cada lançamento, sem necessidade de backup diário estático. Nenhuma alteração no programa.
