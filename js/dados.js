@@ -495,7 +495,7 @@ const DADOS = {
       "id": "evt-5b5b3b33-7d40-4219-80b5-bae5be5b074d",
       "data": "2026-12-11",
       "horario": "19:30",
-      "titulo": "A noite em que o céu tocou a Terra: O nascimento de Jesus",
+      "titulo": "O verdadeiro sentido do Natal",
       "local": "Grupo Espírita Fonte Viva",
       "localId": "grupo-espirita-fonte-viva"
     },
