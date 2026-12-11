@@ -2540,6 +2540,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0097",
+      "titulo": "Programa pelos Caminhos de Jesus",
+      "ativo": true,
+      "eventoId": "evt-0016",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-04",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "youtube",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
