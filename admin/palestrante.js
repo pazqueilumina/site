@@ -772,6 +772,11 @@ function journeyInstallTileLayer(attempt=0){
  layer.addTo(journeyMapInstance);
 }
 
+function letraCentroMapa(index){
+ let n=index+1,label='';
+ while(n>0){n--;label=String.fromCharCode(65+n%26)+label;n=Math.floor(n/26);}
+ return label;
+}
 function renderJourneyMap(trips){
  journeyMapLastTrips=trips;
  const items=journeyMapVenues(trips),host=clear('journeyCentresList');
@@ -788,7 +793,7 @@ function renderJourneyMap(trips){
  const markers=new Map();
  for(let i=0;i<items.length;i++){
   const item=items[i],v=item.venue,point=journeyMapPoints.get(v.id);
-  const row=el('button',null,'speaker-map-centre'),num=el('span',String(i+1),'speaker-map-centre-num');
+  const row=el('button',null,'speaker-map-centre'),num=el('span',letraCentroMapa(i),'speaker-map-centre-num');
   const copy=el('span',null,'speaker-map-centre-copy');
   copy.append(el('strong',v.nome||'Centro Espírita'));
   const status=journeyMapIssues.get(v.id);
@@ -836,7 +841,7 @@ function renderJourneyMap(trips){
    const item=items[i],point=journeyMapPoints.get(item.venue.id);
    if(!point)continue;
    const icon=window.L.divIcon({className:'speaker-map-pin-wrap',
-    html:'<span class="speaker-map-pin"><b>'+String(i+1)+'</b></span>',iconSize:[31,31],iconAnchor:[16,30]});
+    html:'<span class="speaker-map-pin"><b>'+letraCentroMapa(i)+'</b></span>',iconSize:[31,31],iconAnchor:[16,30]});
    const marker=window.L.marker([point.lat,point.lon],{icon}).bindPopup(journeyMapPopup(item));
    marker.addTo(journeyMapMarkers);markers.set(item.venue.id,marker);bounds.push([point.lat,point.lon]);
   }

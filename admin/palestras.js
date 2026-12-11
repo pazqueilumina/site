@@ -449,12 +449,13 @@ function renderEventosPendentes(filtro){
  const rows=(filtro==='semGravacao'?state.agenda.filter(e=>dispensados.includes(e.id)&&e.data<hojeBrasilia()):eventosSemAcervo(state.agenda,state.dados.palestras,hojeBrasilia(),dispensados)).filter(e=>!term||normalizarTituloVinculo(e.titulo+' '+e.local+' '+e.data).includes(term)).sort((a,b)=>(state.ordemDesc?-1:1)*a.data.localeCompare(b.data));
  if(!rows.length){list.textContent='Nenhum evento encontrado.';return;}
  for(const e of rows){
-  const row=document.createElement('div');row.className='evento evento-registro';row.style.flexWrap='wrap';
-  const body=document.createElement('div');body.className='evento-corpo';body.style.flex='1 1 100%';
+  const row=document.createElement('div');row.className='evento evento-pendencia';
+  const body=document.createElement('div');body.className='evento-corpo';
   const title=document.createElement('strong');title.textContent=formatarTituloSite(e.titulo);
   const meta=document.createElement('small');meta.textContent=fmtDataAgenda(e.data)+' · '+e.local;
   body.append(title,meta);row.append(body);
-  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='botao secundario';b.textContent=label;b.disabled=state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading||state.resolvendoEvento;b.addEventListener('click',fn);row.append(b);};
+  const acoes=document.createElement('div');acoes.className='evento-pendencia-acoes';row.append(acoes);
+  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='botao secundario';b.textContent=label;b.disabled=state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading||state.resolvendoEvento;b.addEventListener('click',fn);acoes.append(b);};
   if(filtro==='semAcervo'){
    button('Nova palestra',()=>{if(!confirmarDescarte())return;limpar(true);$('eventoId').value=e.id;$('eventoId').dispatchEvent(new Event('change',{bubbles:true}));$('titulo').focus();});
    button('Vincular existente',()=>{if(!confirmarDescarte())return;limpar(true);$('filtroP').value='todos';$('buscaP').value='';state.eventoParaVincular=e.id;somenteAtivas=true;somentePendencias=false;render();msg('Selecione no Acervo a palestra correspondente ao evento de '+fmtDataAgenda(e.data)+' e salve o vínculo.','alerta');});
