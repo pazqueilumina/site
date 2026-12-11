@@ -1533,8 +1533,8 @@
       "pid": "PAL-0031",
       "youtubeId": "wsriatvWvfM",
       "titulo": "A revelação da missão de Kardec",
-      "data": "2026-07-07",
-      "dataAproximada": true,
+      "data": "2026-06-16",
+      "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:53:25",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0031.mp3",
@@ -1545,7 +1545,13 @@
       "statusPdf": "existente",
       "publicacoes": {
         "audio": "2026-11-23T20:57:40.220Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0032",
