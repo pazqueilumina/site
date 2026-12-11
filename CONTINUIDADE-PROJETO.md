@@ -1734,3 +1734,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Autorizado por André. Base v3.3 preservada. Removidas sugestões aproximadas; identificação exata automática mantida. Seletor modal por ID/título, ordem numérica crescente PAL, título completo e bloqueio de IDs já usados. Ações compactas olho/lixeira; visualização abre arquivo da fila no aplicativo associado pelo Windows (cópia temporária para arrastar pelo navegador), sem alterar a fila ou IDs. Endpoint autenticado recebe apenas ID da fila, valida existência/extensão e usa ShellExecuteW sem comandos shell. Conversão simples, compactação e demais módulos preservados.
 - 15 verificações JS e testes Go independentes aprovados; compilação Windows amd64 e da suíte Windows, incluindo teste do endpoint com mock, aprovada; execução nativa Windows/PowerPoint pendente. ZIPs íntegros.
 - Backup privado Drive Site/05 — Programa Windows: executável https://drive.google.com/file/d/1wJ_vk7ByJKHzFkFeVvvSNC6Pg7JquA4f/view (SHA-256 `1f6618052a09fbd6fd70865365c444c829fc3aea1fdf37707ec2054f6f5343b4`); fonte https://drive.google.com/file/d/1CGNAMNzXT03UhnAYb6fwpFpzYEEoz5Dx/view (SHA-256 `3743db69f606bdc4742436f8f882cbb32977ebcb9e579228a0c91c2cc44fc3ec`). Sem alteração de código do site ou deploy. Pendência D1 permanece suspensa.
+
+
+### 11/12/2026 — Atalho YouTube no editor de palestras
+- Autorizada publicação por André. Ponto de rollback anterior à publicação: `88740ed831c1a52fd919c168122d27e257fbc5fe` (restaurar somente admin/palestras.html e admin/palestras.js se necessário; não reverter alterações do acervo).
+- Adicionar link compacto ao lado do rótulo URL do YouTube, atualizado na seleção, digitação e reinicialização do formulário; abre vídeo em nova aba, sem perder edição. Somente URL HTTP(S) YouTube reconhecida, destino canônico seguro. Sem alterar dados, demais módulos ou Worker.
+- Sintaxe JS e seis cenários de URL aprovados localmente. Publicação a verificar.
