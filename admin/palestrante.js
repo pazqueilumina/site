@@ -227,6 +227,11 @@ function centreRanking(){
  columns.append(section('Visitas presenciais',pres,'physical'),section('Participações online',rem,'online'));
  host.append(columns);
 }
+function resumoOrigemAtividades(items){
+ const agenda=items.filter(p=>p.source==='agenda').length;
+ const online=items.filter(p=>p.source==='acervo'&&p.situacaoAgenda==='online'&&!p.eventoId).length;
+ return {agenda,online,historico:items.length-agenda-online};
+}
 function donut(items){
  const host=clear('temas'),entries=countBy(items,topicLabel);
  if(!entries.length){empty(host,'Nenhuma palestra encontrada neste período.');return;}
@@ -235,7 +240,7 @@ function donut(items){
  let start=0;const stops=[];
  entries.forEach(([label,n],i)=>{const end=start+n/total*100;stops.push(colors[i%colors.length]+' '+start.toFixed(3)+'% '+end.toFixed(3)+'%');start=end;});
  chart.style.background='conic-gradient('+stops.join(',')+')';
- chart.setAttribute('role','img');chart.setAttribute('aria-label',entries.map(([name,n])=>name+': '+n+' palestra'+(n===1?'':'s')+' ('+(n/total*100).toFixed(1)+'%)').join('; '));
+ chart.setAttribute('role','img');chart.setAttribute('aria-label',entries.map(([name,n])=>name+': '+n+' atividade'+(n===1?'':'s')+' ('+(n/total*100).toFixed(1)+'%)').join('; '));
  const labels=document.createElementNS('http://www.w3.org/2000/svg','svg');
  labels.setAttribute('viewBox','0 0 200 200');labels.setAttribute('class','speaker-donut-labels');
  labels.setAttribute('aria-hidden','true');
@@ -250,7 +255,7 @@ function donut(items){
  });
  chart.append(labels);
  const inner=el('div',null,'speaker-donut-center');
- inner.append(el('strong',nf(total)),el('span','palestras'));chart.append(inner);
+ inner.append(el('strong',nf(total)),el('span','atividades'));chart.append(inner);
  const legend=el('div',null,'speaker-donut-legend');
  entries.forEach(([label,n],i)=>{
   const line=el('div',null,'speaker-donut-legend-row'),dot=el('span',null,'speaker-donut-dot');
@@ -261,7 +266,12 @@ function donut(items){
  });
  wrap.append(chart,legend);host.append(wrap);
  const top=entries[0];const summary=el('div',null,'speaker-donut-summary');
- summary.append(el('strong',top[0]),document.createTextNode(' é o tema mais frequente, com '+(100*top[1]/total).toFixed(1).replace('.',',')+'% das palestras do período.'));
+ summary.append(el('strong',top[0]),document.createTextNode(' é o tema mais frequente, com '+(100*top[1]/total).toFixed(1).replace('.',',')+'% das atividades do período.'));
+ const origem=resumoOrigemAtividades(items);
+ const partes=[nf(origem.agenda)+' na Agenda'];
+ if(origem.online)partes.push(nf(origem.online)+' exclusivamente online, sem Agenda');
+ if(origem.historico)partes.push(nf(origem.historico)+' do histórico do Acervo');
+ summary.append(el('div',partes.join(' · ')));
  host.append(summary);
 }
 
@@ -910,14 +920,14 @@ function highlights(items){
  const media=filteredMaterials();
  const host=clear('destaques'),note=$('highlightsNote');note.textContent='';
  if(!items.length){empty(host,'Ainda não há palestras neste período.');return;}
- const topics=countBy(media.filter(p=>p.serie),p=>topicNames[p.serie]||p.serie);
+ const topics=countBy(items.filter(p=>p.serie),p=>topicNames[p.serie]||p.serie);
  const knownCentres=items.filter(hasCentre),centres=countBy(knownCentres,p=>centreName(p));
  const longest=knownSeconds(media).sort((a,b)=>b.seconds-a.seconds)[0];
  const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];
  const peakDate=peak?new Date(peak[0]+'-01T12:00:00'):null;
  const peakLabel=peakDate?fmtMonthYear(peakDate):'Sem data informada';
  const cards=[
-  {icon:'i-layers',tone:'violet',label:'Tema mais abordado',value:topics.length?nf(topics[0][1]):'—',name:topics.length?topics[0][0]:'Nenhum tema informado',detail:'palestras sobre este assunto'},
+  {icon:'i-layers',tone:'violet',label:'Tema mais abordado',value:topics.length?nf(topics[0][1]):'—',name:topics.length?topics[0][0]:'Nenhum tema informado',detail:'atividades sobre este assunto'},
   {icon:'i-map-pin',tone:'mint',label:'Centro Espírita mais visitado',value:centres.length?nf(centres[0][1]):'—',name:centres.length?centres[0][0]:'Nenhum Centro Espírita informado',detail:centres.length?'Entre as '+nf(knownCentres.length)+' palestras com Centro Espírita ou You Tube informado':'Cadastre o Centro Espírita ou You Tube'},
   {icon:'i-calendar',tone:'blue',label:'Mês mais ativo',value:peak?nf(peak[1]):'—',name:peakLabel,detail:'palestras neste mês'},
   {icon:'i-clock',tone:'amber',label:'Palestra mais longa',value:longest?hm(longest.seconds):'—',name:longest?tituloFraseApresentacao(longest.titulo):'Duração não informada',detail:'maior duração entre as palestras'}
@@ -991,9 +1001,9 @@ function history(items){
 }
 function render(){
  if(error)return;
- const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(media,'serie')));const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' neste mês':'Sem palestras no período');
+ const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(items,'serie')));const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' neste mês':'Sem palestras no período');
  chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
- centreRanking();donut(media);
+ centreRanking();donut(items);
  renderJourneys();renderModalidades(items);annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
  set('siteStatus','Dados atualizados');
 }
