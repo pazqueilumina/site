@@ -96,6 +96,13 @@ function idYoutube(url){
  return /^[a-zA-Z0-9_-]{11}$/.test(id||'')?id:null;
  }catch{return null;}
 }
+function atualizarLinkYoutube(){
+ const link=$('abrirYoutube');if(!link)return;
+ const valor=$('youtube').value.trim();let id=null;
+ try{const u=new URL(valor);if(['https:','http:'].includes(u.protocol))id=idYoutube(valor);}catch{}
+ link.hidden=!id;
+ if(id)link.href='https://www.youtube.com/watch?v='+id;else link.removeAttribute('href');
+}
 function novoId(){const nums=state.dados.palestras.map(p=>Number((p.pid||'').replace(/^PAL-/,''))).filter(Number.isFinite);return 'PAL-'+String(Math.max(0,...nums)+1).padStart(4,'0');}
 function confirmarDescarte(){
  if(state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving){msg('Aguarde a conclusão da operação antes de mudar de palestra.','alerta');return false;}
@@ -332,7 +339,7 @@ function preencher(p){
    const opt=document.createElement('option');opt.value=p.eventoId;opt.textContent='Evento não encontrado: '+p.eventoId;$('eventoId').append(opt);
   }
   $('situacaoAgenda').value=p.eventoId?'vinculada':p.situacaoAgenda==='online'?'online':'pendente';$('plataformaOnline').value=p.plataformaOnline||'';$('eventoId').value=p.eventoId||'';atualizarVinculoAgenda();
- $('youtube').value=p.youtubeId?'https://www.youtube.com/watch?v='+p.youtubeId:'';
+ $('youtube').value=p.youtubeId?'https://www.youtube.com/watch?v='+p.youtubeId:'';atualizarLinkYoutube();
  $('audio').value=p.audio||'';$('pdf').value=p.pdf||'';$('materialApresentacao').value=p.materialApresentacao||'nao-informado';$('serie').value=p.serie||'temas';
  const centro=$('centroId');if(p.centroId&&!Array.from(centro.options).some(o=>o.value===p.centroId)){
   const opt=document.createElement('option');opt.value=p.centroId;opt.textContent='Centro não encontrado: '+p.centroId;centro.append(opt);
@@ -353,7 +360,7 @@ function trocarAba(aba){
  if(!confirmarDescarte())return false;
  state.formDirty=false;state.tituloEditado=false;
  if(aba==='nova'){
-  state.selecionado=null;$('formP').reset();$('centroId').value='';limparSelecaoMp3();limparSelecaoPdf();$('pid').value=novoId();$('tituloP').textContent='Nova palestra';$('eventoId').value='';atualizarVinculoAgenda();
+  state.selecionado=null;$('formP').reset();atualizarLinkYoutube();$('centroId').value='';limparSelecaoMp3();limparSelecaoPdf();$('pid').value=novoId();$('tituloP').textContent='Nova palestra';$('eventoId').value='';atualizarVinculoAgenda();
  }else if(aba==='editar'&&state.selecionado){
   const p=state.dados.palestras.find(x=>x.pid===state.selecionado);
   if(p)preencher(p);
@@ -368,7 +375,7 @@ function selecionar(pid){
 }
 function limpar(force=false){
  if(!force&&!confirmarDescarte())return;
- state.selecionado=null;state.formDirty=false;state.tituloEditado=false;$('formP').reset();$('centroId').value='';limparSelecaoMp3();limparSelecaoPdf();$('pid').value=novoId();$('tituloP').textContent='Nova palestra';$('eventoId').value='';atualizarVinculoAgenda();
+ state.selecionado=null;state.formDirty=false;state.tituloEditado=false;$('formP').reset();atualizarLinkYoutube();$('centroId').value='';limparSelecaoMp3();limparSelecaoPdf();$('pid').value=novoId();$('tituloP').textContent='Nova palestra';$('eventoId').value='';atualizarVinculoAgenda();
  state.aba='nova';atualizarAbas();render();
 }
 function descartarFormulario(){
@@ -376,7 +383,7 @@ function descartarFormulario(){
  state.formDirty=false;state.tituloEditado=false;
  if(state.aba==='editar'&&state.selecionado){
   const p=state.dados.palestras.find(x=>x.pid===state.selecionado);if(p)preencher(p);
- }else{$('formP').reset();$('centroId').value='';$('pid').value=novoId();$('eventoId').value='';atualizarVinculoAgenda();}
+ }else{$('formP').reset();atualizarLinkYoutube();$('centroId').value='';$('pid').value=novoId();$('eventoId').value='';atualizarVinculoAgenda();}
  atualizarUploadPdf();
  msg('Alterações não salvas do formulário descartadas.','alerta');
 }
@@ -595,7 +602,7 @@ function importar(items){if(!confirmarDescarte())return;const working=structured
  if(problems.length){alert('Importação não aplicada. Corrija os problemas:\n'+problems.slice(0,25).join('\n'));return;}
  if(!changes.length){msg('Nenhuma linha válida encontrada.','alerta');return;}
  if(!confirm(`Prévia da importação (${changes.length} linhas):\n\n${changes.slice(0,18).join('\n')}${changes.length>18?'\n…':''}\n\nAplicar à lista para revisão? A publicação ocorrerá ao confirmar a importação.`))return;
- state.dados.palestras=working;importacaoPendente=true;state.dirty=true;state.formDirty=false;state.selecionado=null;state.aba='importar';$('formP').reset();$('centroId').value='';$('pid').value=novoId();$('eventoId').value='';atualizarVinculoAgenda();atualizarAbas();render();msg(`${changes.length} linhas preparadas. Confira os registros e clique em Confirmar importação quando estiver pronto.`, 'alerta');
+ state.dados.palestras=working;importacaoPendente=true;state.dirty=true;state.formDirty=false;state.selecionado=null;state.aba='importar';$('formP').reset();atualizarLinkYoutube();$('centroId').value='';$('pid').value=novoId();$('eventoId').value='';atualizarVinculoAgenda();atualizarAbas();render();msg(`${changes.length} linhas preparadas. Confira os registros e clique em Confirmar importação quando estiver pronto.`, 'alerta');
 }
 function valoresExportacao(p){return [p.pid,p.titulo,p.data,p.youtubeId?'https://www.youtube.com/watch?v='+p.youtubeId:'',p.materialApresentacao||'nao-informado',p.serie,p.pdf];}
 function baixarCSV(rows,nome){
@@ -673,6 +680,7 @@ $('criarEventoHistorico').addEventListener('click',abrirEventoRetro);
 $('formEventoRetro').addEventListener('submit',criarEventoRetro);
 for(const id of ['retroCancelar','retroFechar'])$(id).addEventListener('click',()=>{if(!eventoRetroOcupado)$('modalEventoRetro').close();});
 $('modalEventoRetro').addEventListener('cancel',e=>{if(eventoRetroOcupado)e.preventDefault();});
+$('youtube').addEventListener('input',atualizarLinkYoutube);$('youtube').addEventListener('change',atualizarLinkYoutube);
 $('formP').addEventListener('submit',e=>{e.preventDefault();salvarEEnviar();});$('formP').addEventListener('input',e=>{if(e.target.id==='titulo')state.tituloEditado=true;if(!['arquivoMp3R2','arquivoPdfGithub'].includes(e.target.id))state.formDirty=true;});$('formP').addEventListener('change',e=>{if(!['arquivoMp3R2','arquivoPdfGithub'].includes(e.target.id))state.formDirty=true;});
  $('fecharStatusAudioR2').addEventListener('click',()=>{$('avisoAudioR2').hidden=true;});
  $('fecharStatusPdfGithub').addEventListener('click',()=>{$('avisoPdfGithub').hidden=true;});
