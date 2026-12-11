@@ -650,28 +650,29 @@
       ]
     },
     {
-      "pid": "PAL-0064",
-      "youtubeId": "VmwrWV0_clI",
-      "titulo": "Céu, inferno e purgatório: o destino do espírito depois da morte",
-      "data": "2026-09-15",
-      "dataAproximada": false,
-      "serie": "temas",
-      "duracao": "01:01:00",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "https://audio.pazqueilumina.com.br/PAL-0064.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "ativo": true,
-      "eventoId": "evt-07cc6c8c-9f59-4473-bc94-507db2e68057",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
+      "data": "2026-09-15",
+      "dataAproximada": false,
+      "duracao": "01:01:00",
+      "eventoId": "evt-07cc6c8c-9f59-4473-bc94-507db2e68057",
       "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0064-9c4f1459b39ab7b37d34cc3a.pdf",
+      "pid": "PAL-0064",
+      "plataformaOnline": "",
       "publicacoes": {
-        "audio": "2026-12-01T02:42:10.233Z"
-      }
+        "audio": "2026-12-01T02:42:10.233Z",
+        "pdf": "2026-12-11T06:14:37.078Z"
+      },
+      "serie": "temas",
+      "situacaoAgenda": "vinculada",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "Céu, inferno e purgatório: o destino do espírito depois da morte",
+      "youtubeId": "VmwrWV0_clI"
     },
     {
       "pid": "PAL-0065",
