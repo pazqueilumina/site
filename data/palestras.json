@@ -2482,9 +2482,10 @@
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "sem-arquivo"
-    ,
-      "publicacoes": {"audio":"2026-12-11T21:51:41.949Z"}
+      "statusPdf": "sem-arquivo",
+      "publicacoes": {
+        "audio": "2026-12-11T21:51:41.949Z"
+      }
     },
     {
       "pid": "PAL-0094",
@@ -2644,7 +2645,7 @@
       "audio": "",
       "audioPlataforma": "",
       "pdf": "",
-      "materialApresentacao": "possui",
+      "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
