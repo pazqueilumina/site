@@ -2380,6 +2380,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0089",
+      "titulo": "Espíritos que Vieram no Séc. XVI na França e Reencarnaram no Brasil",
+      "ativo": true,
+      "eventoId": "evt-0004",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-10-19",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "grupo-espirita-fabiano",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
