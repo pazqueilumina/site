@@ -1484,8 +1484,8 @@
       "pid": "PAL-0029",
       "youtubeId": "b7w7fkoaFp4",
       "titulo": "A parábola da compaixão - Quando a caridade salva vidas",
-      "data": "2026-07-07",
-      "dataAproximada": true,
+      "data": "2026-06-22",
+      "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:07:21",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0029.mp3",
@@ -1497,7 +1497,13 @@
       "publicacoes": {
         "audio": "2026-11-23T21:17:38.596Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0030",
