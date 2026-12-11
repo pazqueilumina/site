@@ -253,6 +253,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-77ca6571-00c4-43ed-bed5-ae65b8993b4e",
+      "data": "2026-08-25",
+      "horario": "14:30",
+      "titulo": "Um Toque de Esperança - A História da Mulher Hemorroíssa",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-f793ff1b-7ac9-46bc-b14b-6a0e4075ba52",
       "data": "2026-08-25",
       "horario": "17:00",
