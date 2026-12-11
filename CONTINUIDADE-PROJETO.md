@@ -1755,3 +1755,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 
 ### 11/12/2026 — Acabamento das pendências e identificação dos Centros no mapa
 - Autorizado deploy por André. Rollback: `73d0d6e6f8a67289d837f0a556563b2988cf9bfd`. Lista de eventos pendentes com espaçamento interno, divisórias, grupo de ações compacto e quebra responsiva; sem alterações às três ações, dados e lista normal do acervo. Mapa do palestrante identifica Centros por letras coincidentes entre mapa e lista (A–Z, AA em diante), sem mudar ordenação, visitas ou distâncias. Cache CSS/JS atualizado. Sintaxe e nove casos de geração de letras aprovados. Verificar publicação.
+
+
+### 11/12/2026 — Seleção de eventos pendentes no Acervo
+- Correção e deploy autorizados por André. Rollback: `40515e352e7ae13256e653f27e4a7547006734c6`. Título e metadados dos eventos pendentes tornam-se botão selecionável, com destaque e aria-pressed; seleção abre formulário novo com evento correto, preservando confirmação de descarte e proteção durante envios. A ação Nova palestra usa o mesmo fluxo; as outras ações permanecem inalteradas. Cache atualizado. Sintaxe e teste de seleção consecutiva/recusa de descarte aprovados. Verificar deploy.
