@@ -1748,28 +1748,29 @@
       "plataformaOnline": "youtube"
     },
     {
-      "pid": "PAL-0024",
-      "youtubeId": "ZbKpq7RUQro",
-      "titulo": "O sermão da montanha",
-      "data": "2026-05-08",
-      "dataAproximada": false,
-      "serie": "evangelho",
-      "duracao": "01:00:43",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "https://audio.pazqueilumina.com.br/PAL-0024.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "audio": "2026-11-23T21:04:23.182Z"
-      },
-      "ativo": true,
-      "eventoId": "",
-      "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "data": "2026-05-08",
+      "dataAproximada": false,
+      "duracao": "01:00:43",
+      "eventoId": "",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0024-81a46bf2f0a7e2f26786e561.pdf",
+      "pid": "PAL-0024",
+      "plataformaOnline": "youtube",
+      "publicacoes": {
+        "audio": "2026-11-23T21:04:23.182Z",
+        "pdf": "2026-12-11T06:11:16.119Z"
+      },
+      "serie": "evangelho",
+      "situacaoAgenda": "online",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "O sermão da montanha",
+      "youtubeId": "ZbKpq7RUQro"
     },
     {
       "pid": "PAL-0002",
