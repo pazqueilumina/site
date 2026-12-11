@@ -396,6 +396,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-efb8628c-a5a1-45e8-b164-2d09f1f09a03",
+      "data": "2026-11-10",
+      "horario": "18:30",
+      "titulo": "Desvendando o Perispírito",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-0010",
       "data": "2026-11-13",
       "horario": "19:00",
