@@ -1276,8 +1276,8 @@
       "pid": "PAL-0038",
       "youtubeId": "QiJMUFk5G9Y",
       "titulo": "A mulher samaritana - A inesquecível história de Miriam e Jesus",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-07-22",
+      "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:32:04",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0038.mp3",
@@ -1289,7 +1289,13 @@
       "publicacoes": {
         "audio": "2026-11-23T20:50:54.818Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0039",
