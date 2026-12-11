@@ -897,24 +897,15 @@
       "plataformaOnline": ""
     },
     {
-      "pid": "PAL-0048",
-      "youtubeId": "xu1KHYtiYPg",
-      "titulo": "A transformação de Zaqueu",
-      "data": "2026-08-22",
-      "dataAproximada": false,
-      "serie": "evangelho",
-      "duracao": "00:51:33",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "https://audio.pazqueilumina.com.br/PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "ativo": true,
-      "eventoId": "evt-6a638706-615a-4b12-844a-f644f953ea7a",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
+      "data": "2026-08-22",
+      "dataAproximada": false,
+      "duracao": "00:51:33",
+      "eventoId": "evt-6a638706-615a-4b12-844a-f644f953ea7a",
       "materialApresentacao": "possui",
       "migracoes": [
         {
@@ -925,7 +916,19 @@
           "sha1": "f93308bc8101664cd19abeb0cd6c1473f406c6b8",
           "data": "2026-12-01T01:01:34.111Z"
         }
-      ]
+      ],
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0048-7d76694c48895a6f1c6dbb21.pdf",
+      "pid": "PAL-0048",
+      "plataformaOnline": "",
+      "publicacoes": {
+        "pdf": "2026-12-11T06:14:00.462Z"
+      },
+      "serie": "evangelho",
+      "situacaoAgenda": "vinculada",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "A transformação de Zaqueu",
+      "youtubeId": "xu1KHYtiYPg"
     },
     {
       "pid": "PAL-0049",
