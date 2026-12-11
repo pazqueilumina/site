@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="/admin/admin.css?v=modalidade-20261129-campos360-20261208">
   <link rel="stylesheet" href="/admin/palestras.css?v=indicadores-alinhados-20261129">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
-  <script defer src="/js/vinculos-agenda.js?v=modalidade-20261129"></script>
-  <script defer src="/admin/palestras.js?v=abrir-youtube-20261211"></script>
+  <script defer src="/js/vinculos-agenda.js?v=pendencias-20261211"></script>
+  <script defer src="/admin/palestras.js?v=pendencias-20261211"></script>
 <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 <link rel="stylesheet" href="/admin/presenca.css?v=direita-20261130"><script defer src="/admin/presenca.js?v=1"></script><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20261208sun">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261208sun">
@@ -50,7 +50,7 @@
         <div class="cartao-cabecalho"><div><h2 id="tituloAcervo">Acervo</h2><p>Selecione uma palestra para editar.</p></div><div class="acoes-acervo"><a href="/admin/migracao.html" class="botao secundario" title="Migrar arquivos externos">Migrar arquivos</a><button id="exportarPdfP" class="botao secundario" type="button" title="Imprimir as palestras exibidas" aria-label="Exportar PDF das palestras exibidas">↓ PDF</button><button id="exportarFiltradoP" class="botao secundario" type="button" title="Baixar CSV das palestras exibidas (filtro, busca e ordem)" aria-label="Baixar CSV das palestras exibidas">↓ CSV</button></div></div>
         <p id="avisoFiltroPendencia" class="ajuda" hidden style="margin:0 24px 10px">Pendências de materiais: somente eventos anteriores a hoje.</p><div class="filtros">
           <label class="campo-busca"><span class="sr-only">Buscar palestra</span><input id="buscaP" type="search" placeholder="Título ou ID…"></label>
-          <select id="filtroP" aria-label="Filtrar palestras"><option value="todos">Todas</option><option value="ativas">Ativas</option><option value="inativas">Inativas</option><option value="comVideo">Com vídeo</option><option value="comAudio">Com áudio</option><option value="comPdf">Com PDF</option><option value="semAudio">Sem MP3</option><option value="semVideo">Sem vídeo</option><option value="semPdf">Sem PDF</option><option value="pdfPendente">PDF pendente</option><option value="naoUtiliza">Não utiliza apresentação</option><option value="materialNaoInformado">Material não informado</option><option value="comAgenda">Com vínculo na Agenda</option><option value="possivelAgenda">Possível correspondência</option><option value="online">Produção exclusiva on-line</option><option value="semAgenda">Sem correspondência na Agenda</option><option value="dataAproximada">Data aproximada</option><option value="vinculoProblema">Vínculo inválido ou divergência</option><option value="divergenciaData">Divergência de data</option></select>
+          <select id="filtroP" aria-label="Filtrar palestras"><option value="todos">Todas</option><option value="semAcervo">Eventos pendentes de vínculo</option><option value="semGravacao">Eventos sem gravação</option><option value="ativas">Ativas</option><option value="inativas">Inativas</option><option value="comVideo">Com vídeo</option><option value="comAudio">Com áudio</option><option value="comPdf">Com PDF</option><option value="semAudio">Sem MP3</option><option value="semVideo">Sem vídeo</option><option value="semPdf">Sem PDF</option><option value="pdfPendente">PDF pendente</option><option value="naoUtiliza">Não utiliza apresentação</option><option value="materialNaoInformado">Material não informado</option><option value="comAgenda">Com vínculo na Agenda</option><option value="possivelAgenda">Possível correspondência</option><option value="online">Produção exclusiva on-line</option><option value="semAgenda">Sem correspondência na Agenda</option><option value="dataAproximada">Data aproximada</option><option value="vinculoProblema">Vínculo inválido ou divergência</option><option value="divergenciaData">Divergência de data</option></select>
           <button id="ordenarP" class="botao-ordenacao" type="button" aria-pressed="false" aria-label="Mais antigas primeiro. Clique para mostrar as mais recentes primeiro." title="Mais antigas primeiro. Clique para mostrar as mais recentes primeiro.">↑↓</button>
         </div>
         <div id="listaP" class="lista-eventos" aria-label="Lista de palestras"></div>
@@ -78,7 +78,7 @@
             </div>
             <div id="dadosSemAgenda"><label id="campoPlataforma" hidden>Plataforma<select id="plataformaOnline"><option value="">Não informada</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="outra">Outra</option></select></label>
               <label id="campoCentroP">Centro Espírita ou plataforma (opcional)<select id="centroId"><option value="" selected>Selecione um Centro ou You Tube</option><option value="youtube">You Tube</option></select></label>
-              <p class="ajuda">Sem evento na Agenda, informe o centro ou cadastre-o em <a href="/admin/locais.html">Locais</a>.</p>
+              <p class="ajuda">Sem evento na Agenda, informe o Centro ou cadastre-o em <a href="/admin/locais.html">Locais</a>.</p>
               <div class="duas-colunas"><label>Data da apresentação *<input id="data" type="date"></label><label>Data aproximada<select id="aproximada"><option value="sim">Sim</option><option value="nao">Não</option></select></label></div>
               <p class="ajuda ajuda-historica">Se a data exata não for conhecida, marque como aproximada.</p>
             </div>
@@ -141,3 +141,4 @@
  </style>
 </body>
 </html>
+

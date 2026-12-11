@@ -46,8 +46,9 @@ export async function onRequestPost({request}){
    if(cache&&fonte==='OpenStreetMap'&&!point.aproximado&&!stored)
     await writeCache(cache,key,{lat:point.lat,lon:point.lon,fonte:'OpenStreetMap',aproximado:false},2592000);
   }catch(e){
-   erros.push({id:local.id,motivo:String(e.message||'Não foi possível localizar o centro.').slice(0,140)});
+   erros.push({id:local.id,motivo:String(e.message||'Não foi possível localizar o Centro.').slice(0,140)});
   }
  }
  return json({pontos,erros});
 }
+

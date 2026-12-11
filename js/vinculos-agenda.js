@@ -27,9 +27,10 @@ function situacaoVinculoAgenda(p,agenda,acervo=[]){
  if(p.data&&p.data!==e.data)return 'divergenciaData';
  return 'comAgenda';
 }
-function eventosSemAcervo(agenda,acervo,hoje){
+function eventosSemAcervo(agenda,acervo,hoje,semGravacao=[]){
  const ids=new Set(acervo.filter(p=>p.ativo!==false&&p.eventoId).map(p=>p.eventoId));
- return agenda.filter(e=>e.data<hoje&&!ids.has(e.id));
+ const dispensados=new Set(semGravacao);
+ return agenda.filter(e=>e.id&&e.data<hoje&&!ids.has(e.id)&&!dispensados.has(e.id));
 }
 
 function hojeBrasilia(now=new Date()){
@@ -42,3 +43,4 @@ function materialPodeSerPendente(p,agenda,hoje=hojeBrasilia()){
  const data=evento?.data||p.data;
  return p.ativo!==false&&/^\d{4}-\d{2}-\d{2}$/.test(data||'')&&data<hoje;
 }
+

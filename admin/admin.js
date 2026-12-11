@@ -70,7 +70,7 @@ function renderizar() {
   const filtrados = estado.agenda.filter(e => {
     if (filtro === 'futuros' && e.data < hoje) return false;
     if (filtro === 'passados' && e.data >= hoje) return false;
-    if(filtro==='semAcervo'&&(!estado.acervo||e.data>=hojeBrasilia()||estado.acervo.some(p=>p.ativo!==false&&p.eventoId&&p.eventoId===e.id)))return false;
+    if(filtro==='semAcervo'&&(!estado.acervo||e.data>=hojeBrasilia()||estado.acervo.some(p=>p.ativo!==false&&p.eventoId&&p.eventoId===e.id)||estado.eventosSemGravacao?.includes(e.id)))return false;
     return correspondeBuscaAgenda(e, busca, localDoEvento(e));
   });
   // Inverter apenas a apresentação, sem alterar os registros ou o estado de publicação.
@@ -170,7 +170,7 @@ async function carregar() {
     if(!Array.isArray(data.agenda)||!data.sha)throw new Error('A resposta da agenda está incompleta.');
     estado.agenda=data.agenda.map(e=>({...e,_key:chave()}));estado.sha=data.sha;estado.alterado=false;estado.formularioAlterado=false;cancelarImportacaoCsv();
     await carregarLocais();
-    try{const r=await fetch('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const p=await r.json();if(!r.ok||!Array.isArray(p.dados?.palestras))throw Error('Acervo indisponível');estado.acervo=p.dados.palestras;}catch{estado.acervo=null;}
+    try{const r=await fetch('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const p=await r.json();if(!r.ok||!Array.isArray(p.dados?.palestras))throw Error('Acervo indisponível');estado.acervo=p.dados.palestras;estado.eventosSemGravacao=p.dados.eventosSemGravacao||[];}catch{estado.acervo=null;}
     formularioEmBranco();const q=new URLSearchParams(location.search);if(/^\d{4}-(0[1-9]|1[0-2])$/.test(q.get('mes')||'')){$('busca').value=q.get('mes');$('filtro').value='todos';renderizar();}if(q.get('filtro')==='semAcervo'){if(estado.acervo){$('filtro').value='semAcervo';renderizar();}else mensagem('Acervo indisponível; não foi possível conferir vínculos.','alerta');}if(q.get('novo')==='1'){if(q.get('titulo'))$('titulo').value=q.get('titulo').slice(0,180);$('data').value=/^\d{4}-\d{2}-\d{2}$/.test(q.get('data')||'')?q.get('data'):'';const local=estado.locais.find(l=>l.id===q.get('centro'));if(local)$('local').value=local.nome;atualizarAvisoLocal();estado.formularioAlterado=true;}
   }catch(e){mensagem('Não foi possível abrir a agenda: '+e.message,'erro');$('listaEventos').textContent='Verifique a configuração do Cloudflare Access e do token do GitHub.';}
 }
@@ -403,7 +403,7 @@ async function carregarLocais() {
   if(!r.ok||!Array.isArray(d.locais))throw new Error(d.erro||'Cadastro de Centros e Locais indisponível. Recarregue a página.');
   estado.locais=d.locais;
   const lista=$('local');lista.replaceChildren();
-  const inicial=document.createElement('option');inicial.value='';inicial.textContent='Selecione um centro ou local';lista.append(inicial);
+  const inicial=document.createElement('option');inicial.value='';inicial.textContent='Selecione um Centro ou local';lista.append(inicial);
   for(const local of estado.locais.filter(l=>!/^(?:you\s*tube|instagram)$/i.test(l.nome))) {
     const opt=document.createElement('option');opt.value=local.nome;opt.textContent=local.nome;lista.append(opt);
   }
@@ -412,7 +412,7 @@ async function carregarLocais() {
 }
 function atualizarAvisoLocal() {
   const l=encontrarLocal($('local').value);
-  $('avisoLocal').textContent=l?.virtual?'Evento on-line, sem centro cadastrado. Informe o link da transmissão, se disponível.':l
+  $('avisoLocal').textContent=l?.virtual?'Evento on-line, sem Centro cadastrado. Informe o link da transmissão, se disponível.':l
     ? 'Endereço e mapa vinculados ao cadastro. Para corrigir, use a aba Locais.'
     : 'Selecione um Centro ou Local cadastrado. Locais não cadastrados não podem ser salvos na agenda.';
   const bloco=$('blocoEnderecoLocal');
@@ -427,7 +427,7 @@ function aplicarLocalDigitado() {
   const l=encontrarLocal($('local').value);
   $('idLocal').value=l?.id||'';
   if(l)$('local').value=l.nome;
-  // Não transferir automaticamente um link de transmissão de outro centro.
+  // Não transferir automaticamente um link de transmissão de outro Centro.
   const anterior=estado.agenda.find(e=>e._key===estado.selecionado);
   if(anterior&&l&&chaveCompromisso({...anterior,data:'',horario:''},estado.locais)!==chaveCompromisso({local:l.nome,localId:l.id,data:'',horario:''},estado.locais)&&$('link').value===anterior.link){
     mensagem('Centro alterado. Confira se o link específico do evento continua correto.','alerta');
@@ -490,3 +490,4 @@ $('ordenarAgenda').addEventListener('click',()=>{
 });
 window.addEventListener('beforeunload',e=>{if(estado.alterado||estado.formularioAlterado){e.preventDefault();e.returnValue='';}});
 carregar();
+

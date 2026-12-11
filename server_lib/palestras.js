@@ -31,6 +31,7 @@ function normalizarDuracao(valor) {
 
 export function validarCadastro(dados) {
  if(!dados||dados.versao!==1||!Array.isArray(dados.palestras)||dados.palestras.length>10000)throw new Error('Formato do cadastro inválido.');
+ if(dados.eventosSemGravacao!==undefined){const a=dados.eventosSemGravacao;if(!Array.isArray(a)||a.length>10000||a.some(id=>typeof id!=='string'||!/^evt-[a-z0-9-]{4,50}$/.test(id))||new Set(a).size!==a.length)throw new Error('Lista de eventos sem gravação inválida.');}
  const ids=new Set(),videos=new Set();
  for(const p of dados.palestras){
   if(!p||typeof p!=='object'||!/^PAL-\d{4,}$/.test(p.pid||'')||ids.has(p.pid))throw new Error('ID inválido ou repetido: '+(p?.pid||''));
@@ -61,3 +62,4 @@ export function validarCadastro(dados) {
  }
  return dados;
 }
+

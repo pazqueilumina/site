@@ -197,7 +197,7 @@ function centreRanking(){
   const header=el('div',null,'speaker-centre-section-header');
   const label=el('h3',title,'speaker-centre-section-title');
   const sum=items.reduce((n,g)=>n+g.n,0);
-  const summary=nf(items.length)+' centro'+(items.length===1?'':'s')+' · '+nf(sum)+' '+(mode==='online'?(sum===1?'participação':'participações'):(sum===1?'visita':'visitas'));
+  const summary=nf(items.length)+' Centro'+(items.length===1?'':'s')+' · '+nf(sum)+' '+(mode==='online'?(sum===1?'participação':'participações'):(sum===1?'visita':'visitas'));
   header.append(label,el('span',summary,'speaker-centre-section-total'));
   group.append(header);
   if(!items.length){
@@ -809,7 +809,7 @@ function renderJourneyMap(trips){
  if(!items.length){
   journeyMapRenderVersion++;
   journeyRemoveTileLayer();
-  frame.hidden=true;message.hidden=false;message.textContent='Nenhum centro presencial visitado no período selecionado.';
+  frame.hidden=true;message.hidden=false;message.textContent='Nenhum Centro presencial visitado no período selecionado.';
   if(journeyMapMarkers)journeyMapMarkers.clearLayers();
   journeyMapSignature='';
   return;
@@ -818,10 +818,10 @@ function renderJourneyMap(trips){
   journeyMapRenderVersion++;
   if(!located.length)journeyRemoveTileLayer();
   frame.hidden=true;message.hidden=false;
-  message.textContent=journeyMapTilesUnavailable?'Não foi possível carregar o mapa completo. A lista de centros permanece disponível.':
+  message.textContent=journeyMapTilesUnavailable?'Não foi possível carregar o mapa completo. A lista de Centros permanece disponível.':
    !window.L?'Mapa interativo indisponível. Verifique a conexão com a biblioteca de mapas.':
-   journeyMapBusy?'Localizando os centros visitados…':
-   'Nenhum centro pôde ser posicionado com segurança. Confira os endereços em Locais.';
+   journeyMapBusy?'Localizando os Centros visitados…':
+   'Nenhum Centro pôde ser posicionado com segurança. Confira os endereços em Locais.';
  }else{
   const wasHidden=frame.hidden;
   frame.hidden=false;message.hidden=true;
