@@ -596,6 +596,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-c6ff2767-9e0a-455f-8f5b-1580d1abfd20",
+      "data": "2027-01-13",
+      "horario": "19:30",
+      "titulo": "Ano novo, vida nova. O que precisamos transformar em nós.",
+      "local": "Associação Espírita União Fraterna",
+      "localId": "associacao-espirita-uniao-fraterna"
+    },
+    {
       "id": "evt-3b789d16-be74-4724-8b07-433dd6ac3eea",
       "data": "2027-01-26",
       "horario": "11:30",
