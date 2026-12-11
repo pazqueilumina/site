@@ -2660,6 +2660,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0103",
+      "titulo": "O Fenômeno da Morte",
+      "ativo": true,
+      "eventoId": "evt-0007",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-11-04",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
