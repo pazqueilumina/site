@@ -1410,7 +1410,13 @@
       "publicacoes": {
         "audio": "2026-11-23T20:54:10.322Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0027",
