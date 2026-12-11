@@ -876,7 +876,7 @@
       "statusPdf": "existente",
       "ativo": true,
       "eventoId": "",
-      "centroId": "",
+      "centroId": "consolador-comunidade-espirita-crista",
       "materialApresentacao": "possui",
       "publicacoes": {
         "pdf": "2026-11-24T03:50:54.946Z"
@@ -890,7 +890,9 @@
           "sha1": "19a9aadffa836f954db1dfe37d817b05682d577a",
           "data": "2026-12-01T00:57:24.672Z"
         }
-      ]
+      ],
+      "situacaoAgenda": "pendente",
+      "plataformaOnline": ""
     },
     {
       "pid": "PAL-0048",
