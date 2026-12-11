@@ -1742,3 +1742,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Sintaxe JS e seis cenários de URL aprovados localmente. Publicação a verificar.
 
 - Deploy de produção confirmado no Cloudflare Pages: commit `3d32341de8264130d1fbfae86874057a19e12361`, deployment `a225a02c-2afe-4da1-9c6c-b3135bd0a2bb`, status success às 00h18 de 11/12 (Brasília). Painel protegido pelo Access; conferência visual autenticada pendente do responsável. Nenhuma alteração de Access.
+
+
+### 11/12/2026 — Correção de duração do acervo
+- Autorizada correção e publicação por André. Ponto de retorno anterior: `923015bc7a65c7903cad940abb51384da90e42f0` (restaurar apenas os quatro campos de duração se necessário).
+- Durações verificadas diretamente nos players dos vídeos cadastrados, após anúncios, sem API: PAL-0080 00:58:12; PAL-0081 00:58:47; PAL-0082 00:41:12; PAL-0083 00:51:25. Inserir somente os quatro campos ausentes em data/palestras.json; preservar todos os demais dados e publicações. Automação de futuras entradas não incluída nesta correção pontual. Validar deploy separadamente.
