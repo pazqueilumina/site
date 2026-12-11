@@ -1759,3 +1759,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 
 ### 11/12/2026 — Seleção de eventos pendentes no Acervo
 - Correção e deploy autorizados por André. Rollback: `40515e352e7ae13256e653f27e4a7547006734c6`. Título e metadados dos eventos pendentes tornam-se botão selecionável, com destaque e aria-pressed; seleção abre formulário novo com evento correto, preservando confirmação de descarte e proteção durante envios. A ação Nova palestra usa o mesmo fluxo; as outras ações permanecem inalteradas. Cache atualizado. Sintaxe e teste de seleção consecutiva/recusa de descarte aprovados. Verificar deploy.
+
+
+### 11/12/2026 — Fluxo contínuo de regularização de eventos
+- Correção e deploy autorizados por André. Rollback: `f1aaad5ddbc030e0fd71dc5d2eb905debca12855` (restaurar somente admin/palestras.js, admin/palestras.html e functions/api/admin/palestras.js, sem reverter o acervo). Após confirmação da gravação no GitHub, liberar formulário e abrir o primeiro evento restante no filtro de pendências, inclusive ao marcar sem gravação; não avançar em erro, envio parcial ou fora do filtro. Monitor do Cloudflare independente, sem recarregar estado ou sobrescrever mensagens de edição; indicador separado. Resposta PUT inclui catálogo efetivamente gravado, preservando metadados gerados no servidor. Cache atualizado. Teste local de duas gravações consecutivas antes do deploy, isolamento do retorno tardio, falha e última pendência aprovado; sintaxe JS validada. Sem alteração de dados, outros módulos ou Access. Verificar publicação.

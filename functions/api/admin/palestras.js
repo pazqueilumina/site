@@ -24,6 +24,6 @@ export async function onRequestPut({request,env}){
  for(const p of payload.dados.palestras){const anterior=anteriores.get(p.pid);if(!p.data&&(!anterior||anterior.data))return resp({erro:'Data da apresentação obrigatória em '+p.pid},400);}
  registrarPublicacoesPalestras(payload.dados,atual.dados);
  validarCadastro(payload.dados);
- const resultado=await gravarArquivo(env.GITHUB_TOKEN,payload.dados,atual.sha,branchDaRequisicao(request,env));return resp({ok:true,...resultado,aviso:'Cadastro enviado ao GitHub. Aguarde o deploy do Cloudflare.'});
+ const resultado=await gravarArquivo(env.GITHUB_TOKEN,payload.dados,atual.sha,branchDaRequisicao(request,env));return resp({ok:true,...resultado,dados:payload.dados,aviso:'Cadastro enviado ao GitHub. Aguarde o deploy do Cloudflare.'});
  }catch(e){return resp({erro:e.message},e.message.startsWith('CONFLITO:')?409:502);}
 }

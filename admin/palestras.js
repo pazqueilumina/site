@@ -55,28 +55,25 @@ async function confirmarRenovacaoAdmin(){
 }
 $('confirmarSessaoAdmin').addEventListener('click',confirmarRenovacaoAdmin);
 
+function statusPublicacao(texto,tipo=''){
+ const painel=$('statusPublicacaoP');painel.hidden=false;painel.className='mensagem'+(tipo?' '+tipo:'');painel.textContent=texto;
+}
 async function acompanharPublicacao(commit){
  const monitor=++monitorPublicacao;
- if(!commit){msg('Cadastro enviado ao GitHub; status do deploy indisponível nesta versão.','alerta');return;}
- msg('Publicando alterações no Cloudflare Pages…');
+ if(!commit){statusPublicacao('Gravado no GitHub; status da publicação indisponível.','alerta');return;}
+ statusPublicacao('Publicação no site em andamento — você pode continuar trabalhando.');
  for(let i=0;i<60;i++){
   if(monitor!==monitorPublicacao)return;
   try{
-   const r=await fetchAdminP('/api/admin/palestras?deploy='+encodeURIComponent(commit),{credentials:'same-origin',cache:'no-store'});const o=await r.json();
+   const r=await fetch('/api/admin/palestras?deploy='+encodeURIComponent(commit),{credentials:'same-origin',cache:'no-store',redirect:'manual'});
+   const o=await r.json();
    if(monitor!==monitorPublicacao)return;
-   if(r.ok&&o.status==='success'){
-    if(!state.dirty&&!state.formDirty&&!state.autoSaving&&!state.statusSaving&&!state.r2Uploading&&!state.pdfUploading){
-     const leitura=await fetchAdminP('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const atual=await leitura.json();
-     if(monitor!==monitorPublicacao)return;
-     if(leitura.ok&&atual.sha&&Array.isArray(atual.dados?.palestras)&&!state.dirty&&!state.formDirty&&!state.autoSaving&&!state.statusSaving&&!state.r2Uploading&&!state.pdfUploading&&!$('arquivoMp3R2').files.length&&!$('arquivoPdfGithub').files.length){state.dados=atual.dados;state.sha=atual.sha;state.baseDados=structuredClone(atual.dados);state.publicados=new Set(atual.dados.palestras.map(p=>p.pid));const p=state.dados.palestras.find(p=>p.pid===state.selecionado);if(p&&state.aba==='editar')preencher(p);render();}
-    }
-    msg('Publicação concluída com sucesso.','sucesso');return;
-   }
-   if(r.ok&&o.status==='failure'){msg('O cadastro está no GitHub, mas o deploy do Cloudflare falhou. Não reenvie os arquivos.','erro');return;}
-  }catch(e){/* falhas transitórias: tentar novamente */}
+   if(r.ok&&o.status==='success'){statusPublicacao('Publicação no site concluída.','sucesso');return;}
+   if(r.ok&&o.status==='failure'){statusPublicacao('Cadastro gravado no GitHub; publicação no site falhou. Não reenvie os arquivos.','erro');return;}
+  }catch{}
   await new Promise(resolve=>setTimeout(resolve,5000));
  }
- if(monitor===monitorPublicacao)msg('Cadastro salvo no GitHub; não foi possível confirmar o deploy em cinco minutos.','alerta');
+ if(monitor===monitorPublicacao)statusPublicacao('Cadastro gravado; publicação ainda não confirmada.','alerta');
 }
 function msg(s,type=''){ $('mensagemTexto').textContent=s;$('mensagemP').className='mensagem'+(type?' '+type:'');$('mensagemP').hidden=false; }
 // Remove pontuação terminal dos títulos, preservando abreviações como d.C.
@@ -449,13 +446,25 @@ function abrirEventoPendente(e, focar=false){
  render();
  if(focar)$('titulo').focus();
 }
+function eventosPendentesVisiveis(filtro){
+ const dispensados=state.dados.eventosSemGravacao||[];
+ const term=normalizarTituloVinculo($('buscaP').value);
+ return (filtro==='semGravacao'?state.agenda.filter(e=>dispensados.includes(e.id)&&e.data<hojeBrasilia()):eventosSemAcervo(state.agenda,state.dados.palestras,hojeBrasilia(),dispensados)).filter(e=>!term||normalizarTituloVinculo(e.titulo+' '+e.local+' '+e.data).includes(term)).sort((a,b)=>(state.ordemDesc?-1:1)*a.data.localeCompare(b.data));
+}
+function avancarPendencia(eventoId){
+ if(!eventoId||$('filtroP').value!=='semAcervo'||!state.agendaDisponivel||state.dirty||state.formDirty)return;
+ const restantes=eventosPendentesVisiveis('semAcervo');
+ if(restantes.some(e=>e.id===eventoId))return;
+ limpar(true);
+ if(restantes.length){$('eventoId').value=restantes[0].id;$('eventoId').dispatchEvent(new Event('change',{bubbles:true}));state.formDirty=false;}
+ render();
+ msg(restantes.length?'Cadastro gravado. Próximo evento selecionado.':'Cadastro gravado. Nenhuma pendência neste filtro.','sucesso');
+}
 function renderEventosPendentes(filtro){
  const list=$('listaP');list.replaceChildren();
  $('exportarFiltradoP').disabled=true;$('exportarPdfP').disabled=true;
  if(!state.agendaDisponivel){list.textContent='Agenda indisponível. Recarregue a página.';return;}
- const dispensados=state.dados.eventosSemGravacao||[];
- const term=normalizarTituloVinculo($('buscaP').value);
- const rows=(filtro==='semGravacao'?state.agenda.filter(e=>dispensados.includes(e.id)&&e.data<hojeBrasilia()):eventosSemAcervo(state.agenda,state.dados.palestras,hojeBrasilia(),dispensados)).filter(e=>!term||normalizarTituloVinculo(e.titulo+' '+e.local+' '+e.data).includes(term)).sort((a,b)=>(state.ordemDesc?-1:1)*a.data.localeCompare(b.data));
+ const rows=eventosPendentesVisiveis(filtro);
  if(!rows.length){list.textContent='Nenhum evento encontrado.';return;}
  for(const e of rows){
   const row=document.createElement('div');row.className='evento evento-pendencia'+(state.aba==='nova'&&$('eventoId').value===e.id?' ativo':'');
@@ -482,14 +491,15 @@ function renderEventosPendentes(filtro){
 async function alterarSemGravacao(e,marcar){
  if(!state.sha||state.dirty||state.formDirty||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading||state.resolvendoEvento||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){msg('Salve ou descarte as alterações da palestra antes de continuar.','alerta');return;}
  if(!confirm((marcar?'Marcar como realizada sem gravação?':'Reabrir a pendência?')+' '+e.titulo+' — '+fmtDataAgenda(e.data)))return;
+ let salvo=false;
  const anterior=state.dados.eventosSemGravacao;
  const ids=new Set(anterior||[]);if(marcar)ids.add(e.id);else ids.delete(e.id);
  state.dados.eventosSemGravacao=[...ids];state.dirty=true;state.resolvendoEvento=true;render();
- try{await exigirSessaoAdmin();if(!await publicar(true)){if(anterior===undefined)delete state.dados.eventosSemGravacao;else state.dados.eventosSemGravacao=anterior;state.dirty=false;}}
+ try{await exigirSessaoAdmin();salvo=await publicar(true);if(!salvo){if(anterior===undefined)delete state.dados.eventosSemGravacao;else state.dados.eventosSemGravacao=anterior;state.dirty=false;}}
  catch(err){if(anterior===undefined)delete state.dados.eventosSemGravacao;else state.dados.eventosSemGravacao=anterior;state.dirty=false;msg('Não foi possível salvar: '+err.message,'erro');}
- finally{state.resolvendoEvento=false;render();}
+ finally{state.resolvendoEvento=false;render();if(salvo&&marcar)avancarPendencia(e.id);}
 }
-function render(){atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled=state.resolvendoEvento||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading;$('salvarP').textContent=importacaoPendente?'Salvar revisão':'Salvar';const rows=state.dados.palestras; $('totalP').textContent=rows.length;$('videosP').textContent=rows.filter(p=>p.youtubeId).length;$('audiosP').textContent=rows.filter(p=>p.audio).length;$('pdfsP').textContent=rows.filter(p=>p.pdf).length;$('pdfsPendentesP').textContent=rows.filter(pdfPendente).length;$('pdfsNaoUtilizaP').textContent=rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length;$('pdfsNaoInformadoP').textContent=rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length;
+function render(){$('formP').inert=!!(state.resolvendoEvento||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading);atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled=state.resolvendoEvento||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading;$('salvarP').textContent=importacaoPendente?'Salvar revisão':'Salvar';const rows=state.dados.palestras; $('totalP').textContent=rows.length;$('videosP').textContent=rows.filter(p=>p.youtubeId).length;$('audiosP').textContent=rows.filter(p=>p.audio).length;$('pdfsP').textContent=rows.filter(p=>p.pdf).length;$('pdfsPendentesP').textContent=rows.filter(pdfPendente).length;$('pdfsNaoUtilizaP').textContent=rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length;$('pdfsNaoInformadoP').textContent=rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length;
  $('confirmarImportacaoP').disabled=!state.sha||!importacaoPendente||!state.dirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving;$('avisoImportacaoP').hidden=!importacaoPendente;
  // ORDEM é a posição cronológica no acervo completo, independentemente de busca, filtro e inversão.
  const ordemCronologica=[...rows].sort((a,b)=>(dataEfetivaPalestra(a)||'9999').localeCompare(dataEfetivaPalestra(b)||'9999')||a.pid.localeCompare(b.pid));
@@ -537,9 +547,9 @@ async function publicar(semConfirmacao=false,interno=false){
     continue;
    }
    if(!r.ok||!o.sha)throw new Error(o.erro||`HTTP ${r.status}`);
-   state.dados=dados;state.sha=o.sha;state.baseDados=structuredClone(dados);
-   state.dirty=false;state.publicados=new Set(dados.palestras.map(p=>p.pid));render();
-   ultimoCommit=o.commit||'';if(!state.autoSaving)acompanharPublicacao(ultimoCommit);
+   state.dados=Array.isArray(o.dados?.palestras)?o.dados:dados;state.sha=o.sha;state.baseDados=structuredClone(state.dados);
+   state.dirty=false;state.publicados=new Set(state.dados.palestras.map(p=>p.pid));render();
+   ultimoCommit=o.commit||'';msg('Cadastro gravado no GitHub.','sucesso');if(!state.autoSaving)acompanharPublicacao(ultimoCommit);
    return true;
   }
   throw new Error('Não foi possível concluir a publicação.');
@@ -558,7 +568,7 @@ async function alternarStatus(pid){
  try{
   const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:state.sha,dados:novo})});
   const o=await r.json().catch(()=>({}));if(!r.ok||!o.sha)throw new Error(o.erro||`HTTP ${r.status}`);
-  state.dados=novo;state.sha=o.sha;state.baseDados=structuredClone(novo);
+  state.dados=Array.isArray(o.dados?.palestras)?o.dados:novo;state.sha=o.sha;state.baseDados=structuredClone(state.dados);
   acompanharPublicacao(o.commit);
  }catch(e){msg('Não foi possível alterar o status: '+e.message,'erro');}
  finally{state.statusSaving=false;render();}
@@ -575,15 +585,18 @@ async function salvarEEnviar(){
  if(!mp3&&!pdf){
   if(!state.sha){msg('Aguarde o carregamento do cadastro antes de salvar.','erro');return;}
   if(state.dirty&&!confirm('Há alterações ainda não publicadas. Salvar também as alterações pendentes?'))return;
+  const eventoSalvo=$('eventoId').value;let salvo=false;
   state.autoSaving=true;render();
   try{
    await exigirSessaoAdmin();
    if(!salvar(true,true))return;
-   if(await publicar(true,true))acompanharPublicacao(ultimoCommit);
+   salvo=await publicar(true,true);
+   if(salvo)acompanharPublicacao(ultimoCommit);
   }catch(e){msg('Salvamento não concluído: '+e.message,'erro');}
-  finally{state.autoSaving=false;render();}
+  finally{state.autoSaving=false;render();if(salvo)avancarPendencia(eventoSalvo);}
   return;
  }
+ const eventoSalvo=$('eventoId').value;let salvoCompleto=false;
  const novoNaoPublicado=state.aba==='nova'||(state.aba==='editar'&&state.selecionado&&!state.publicados.has(state.selecionado));
  if(!state.sha){msg('Aguarde o carregamento do cadastro antes de salvar.','erro');return;}
  if(mp3&&!state.r2Ativo){msg('Envio de MP3 indisponível: '+state.r2Erro,'erro');return;}
@@ -622,10 +635,10 @@ async function salvarEEnviar(){
   }else if(registroFinal?.ativo===false){
    msg('Arquivos enviados e vinculados. A palestra continua inativa; ative-a no Acervo quando estiver pronta.','alerta');
   }else{
-   acompanharPublicacao(ultimoCommit);
+   salvoCompleto=true;acompanharPublicacao(ultimoCommit);
   }
  }catch(e){msg('Cadastro ou envio não concluído: '+e.message,'erro');}
- finally{state.autoSaving=false;render();}
+ finally{state.autoSaving=false;render();if(salvoCompleto)avancarPendencia(eventoSalvo);}
 }
 function csvRows(text){const out=[];let row=[],val='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){val+='"';i++;}else if(c==='"')q=false;else val+=c;}else if(c==='"')q=true;else if(c===', '){val+=c;}else if(c===','||c===';' ){row.push(val);val='';}else if(c==='\n'){row.push(val.replace(/\r$/,''));out.push(row);row=[];val='';}else val+=c;}if(q)throw Error('Aspas não fechadas no CSV.');if(val||row.length){row.push(val);out.push(row);}return out;}
 function parseCSV(text){const lines=csvRows(text.replace(/^\uFEFF/,''));if(lines.length<2)throw Error('CSV sem registros.');const normalize=s=>s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const cols=lines.shift().map(normalize);const aliases={id:['id'],titulo:['titulo','title'],data:['data','date'],youtube:['youtube','url','url do youtube'],apresentacao:['apresentacao','arquivo','pdf','pptx'],material:['materialapresentacao','material de apresentacao'],serie:['serie'],linkpdf:['linkpdf','link do pdf','urlpdf']};
