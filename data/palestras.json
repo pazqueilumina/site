@@ -2420,6 +2420,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0091",
+      "titulo": "A Lei do Progresso",
+      "ativo": true,
+      "eventoId": "evt-128bf89c-61e7-42cd-b6ee-7a7cd52259f7",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-09-02",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "associacao-espirita-uniao-fraterna",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
