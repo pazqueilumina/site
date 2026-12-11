@@ -304,8 +304,8 @@
       "pid": "PAL-0069",
       "youtubeId": "sLQaEz-7NV4",
       "titulo": "Que marcas estamos deixando no coração das nossas crianças?",
-      "data": "2026-10-17",
-      "dataAproximada": true,
+      "data": "2026-10-12",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:46:50",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0069-archive-a6f3175f8116b27ff80a504fffdbec724f312c82.mp3",
@@ -326,7 +326,13 @@
           "sha1": "a6f3175f8116b27ff80a504fffdbec724f312c82",
           "data": "2026-12-01T01:17:25.630Z"
         }
-      ]
+      ],
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0070",
@@ -2187,7 +2193,10 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {"audio":"2026-12-11T02:54:06.678Z","video":"2026-12-08T01:20:12.480Z"}
+      "publicacoes": {
+        "video": "2026-12-08T01:20:12.480Z",
+        "audio": "2026-12-11T02:54:06.678Z"
+      }
     },
     {
       "pid": "PAL-0083",
@@ -2208,7 +2217,10 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {"audio":"2026-12-11T02:54:38.464Z","video":"2026-12-11T02:42:44.964Z"}
+      "publicacoes": {
+        "video": "2026-12-11T02:42:44.964Z",
+        "audio": "2026-12-11T02:54:38.464Z"
+      }
     }
   ]
 }
