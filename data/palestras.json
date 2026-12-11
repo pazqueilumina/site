@@ -2280,6 +2280,26 @@
         "video": "2026-12-11T02:42:44.964Z",
         "audio": "2026-12-11T02:54:38.464Z"
       }
+    },
+    {
+      "pid": "PAL-0084",
+      "titulo": "Eurípedes, o Trabalhador da Primeira Hora",
+      "ativo": true,
+      "eventoId": "evt-8130b672-8317-4a3a-bc3c-8294db4ac426",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-01-20",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "doutrina",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
