@@ -1421,28 +1421,29 @@
       "materialApresentacao": "possui"
     },
     {
-      "pid": "PAL-0027",
-      "youtubeId": "gZVZToR0yg0",
-      "titulo": "Os evangelhos e os evangelistas - Características dos textos e a personalidade de seus escritores",
-      "data": "2026-07-02",
-      "dataAproximada": false,
-      "serie": "doutrina",
-      "duracao": "00:59:36",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "https://audio.pazqueilumina.com.br/PAL-0027.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "audio": "2026-11-23T20:54:49.473Z"
-      },
-      "ativo": true,
-      "eventoId": "",
-      "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "data": "2026-07-02",
+      "dataAproximada": false,
+      "duracao": "00:59:36",
+      "eventoId": "",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0027-4f9d27750e9568d43c4fc46b.pdf",
+      "pid": "PAL-0027",
+      "plataformaOnline": "youtube",
+      "publicacoes": {
+        "audio": "2026-11-23T20:54:49.473Z",
+        "pdf": "2026-12-11T06:12:19.438Z"
+      },
+      "serie": "doutrina",
+      "situacaoAgenda": "online",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "Os evangelhos e os evangelistas - Características dos textos e a personalidade de seus escritores",
+      "youtubeId": "gZVZToR0yg0"
     },
     {
       "pid": "PAL-0028",
