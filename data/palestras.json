@@ -1700,28 +1700,29 @@
       "materialApresentacao": "possui"
     },
     {
-      "pid": "PAL-0022",
-      "youtubeId": "qInQXaad5t8",
-      "titulo": "O poder da gratidão",
-      "data": "2026-05-19",
-      "dataAproximada": false,
-      "serie": "temas",
-      "duracao": "00:51:40",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "https://audio.pazqueilumina.com.br/PAL-0022.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "audio": "2026-11-23T21:03:02.751Z"
-      },
-      "ativo": true,
-      "eventoId": "",
-      "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "data": "2026-05-19",
+      "dataAproximada": false,
+      "duracao": "00:51:40",
+      "eventoId": "",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0022-f0f547ad35da0aa833136aae.pdf",
+      "pid": "PAL-0022",
+      "plataformaOnline": "youtube",
+      "publicacoes": {
+        "audio": "2026-11-23T21:03:02.751Z",
+        "pdf": "2026-12-11T06:11:48.257Z"
+      },
+      "serie": "temas",
+      "situacaoAgenda": "online",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "O poder da gratidão",
+      "youtubeId": "qInQXaad5t8"
     },
     {
       "pid": "PAL-0023",
