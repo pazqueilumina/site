@@ -1303,28 +1303,29 @@
       "materialApresentacao": "possui"
     },
     {
-      "pid": "PAL-0040",
-      "youtubeId": "g7OHiTcm08Q",
-      "titulo": "O vaso escolhido - A conversão de Saulo de Tarso",
-      "data": "2026-07-11",
-      "dataAproximada": false,
-      "serie": "evangelho",
-      "duracao": "00:51:24",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "https://audio.pazqueilumina.com.br/PAL-0040.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "audio": "2026-11-23T20:52:20.526Z"
-      },
-      "ativo": true,
-      "eventoId": "evt-de8237c3-1529-42de-9e60-0adc603ed2e6",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "data": "2026-07-11",
+      "dataAproximada": false,
+      "duracao": "00:51:24",
+      "eventoId": "evt-de8237c3-1529-42de-9e60-0adc603ed2e6",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0040-d5f1817ad8ad2c9bd5f979fb.pdf",
+      "pid": "PAL-0040",
+      "plataformaOnline": "",
+      "publicacoes": {
+        "audio": "2026-11-23T20:52:20.526Z",
+        "pdf": "2026-12-11T06:13:26.343Z"
+      },
+      "serie": "evangelho",
+      "situacaoAgenda": "vinculada",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "O vaso escolhido - A conversão de Saulo de Tarso",
+      "youtubeId": "g7OHiTcm08Q"
     },
     {
       "pid": "PAL-0041",
