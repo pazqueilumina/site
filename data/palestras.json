@@ -2440,6 +2440,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0092",
+      "titulo": "Jesus no Lar (6º Capítulo)",
+      "ativo": true,
+      "eventoId": "evt-0002",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-10-09",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
