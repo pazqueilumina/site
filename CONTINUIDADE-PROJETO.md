@@ -1768,3 +1768,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 11/12/2026 — Programa Windows v3.6: seleção MP3
 - Autorizada nova versão por André; base/rollback v3.5 preservada. Catálogo consultado: 103 palestras, 20 sem áudio e sem vídeo, zero aptas a gerar MP3. Contadores separados, status Sem vídeo de origem, seleção individual/coletiva somente de itens aptos, estado parcial da caixa geral e exclusão de itens já na fila. PDFs, publicação, credenciais e configurações preservados.
 - Testes JS de MP3 e 15 verificações PDF aprovados; testes Go portáveis, compilação Windows amd64 do executável e suíte aprovados; ZIPs íntegros; homologação nativa pendente. Executável ZIP SHA-256 1cc229f97fe7ce45681a7c8d7f0146471b661a237d0f593b7ca582d7c407fa30; fonte ZIP e74f61fd7c31108891f2506feaef14655f435dca3b762432efb0ec033f0c2534. Nenhuma mudança funcional no site ou Worker; rollback da documentação: `13c1bb16b68bc4943deeb0eaff9e9589baacc38c`.
+
+
+### 11/12/2026 — Recuperação de três URLs de palestras
+- Atualização autorizada por André. Rollback: `c792cfbf48d8c631ca918aa937a92ed451a94b01` (restaurar somente youtubeId e statusAudio dos três registros). Links recuperados dos respectivos eventos em js/dados.js: PAL-0090 3NcYFOePZrg, PAL-0093 9LMLXRNPbeg, PAL-0094 vgrA8fcP80I. IDs não duplicados no catálogo; statusAudio pendente. Nenhum áudio gerado ou enviado. Demais registros preservados. Publicação automática Pages a verificar.
