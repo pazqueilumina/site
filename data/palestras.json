@@ -2400,6 +2400,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0090",
+      "titulo": "O Terceiro Ano do Ministério de Jesus (Parte 14)",
+      "ativo": true,
+      "eventoId": "evt-0005",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-10-23",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "youtube",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
