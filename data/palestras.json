@@ -597,8 +597,8 @@
       "pid": "PAL-0062",
       "youtubeId": "BnEyAM4iw4U",
       "titulo": "Vivendo em coletividade - Um raio X da sociedade atual e como melhorar o convívio social",
-      "data": "2026-10-07",
-      "dataAproximada": true,
+      "data": "2026-09-21",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:34:52",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0062-archive-b7bb6843fbdaac9f5ab8497d812c2ccff7482272.mp3",
@@ -619,7 +619,13 @@
           "sha1": "b7bb6843fbdaac9f5ab8497d812c2ccff7482272",
           "data": "2026-12-01T01:08:40.465Z"
         }
-      ]
+      ],
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0063",
