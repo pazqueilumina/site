@@ -2300,6 +2300,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0085",
+      "titulo": "Eurípedes, o Trabalhador da Primeira Hora",
+      "ativo": true,
+      "eventoId": "evt-3f3758d4-293a-4ad3-b50e-d8f25d657092",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-01-23",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "grupo-espirita-fonte-viva",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
