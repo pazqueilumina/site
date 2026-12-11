@@ -23,25 +23,28 @@
       "plataformaOnline": "youtube"
     },
     {
-      "pid": "PAL-0078",
-      "youtubeId": "kzVKjXgBc-c",
-      "titulo": "Desvendando o perispírito",
-      "data": "2026-11-10",
-      "dataAproximada": false,
-      "serie": "doutrina",
-      "duracao": "01:01:46",
+      "apresentacaoOriginal": "",
+      "ativo": true,
       "audio": "/audio/DESVENDANDO%20O%20PERISP%C3%8DRITO.mp3",
       "audioPlataforma": "Cloudflare Pages",
-      "pdf": "",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
       "centroId": "consolador-comunidade-espirita-crista",
-      "ativo": true,
+      "data": "2026-11-10",
+      "dataAproximada": false,
+      "duracao": "01:01:46",
       "eventoId": "evt-efb8628c-a5a1-45e8-b164-2d09f1f09a03",
       "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0078-6e51586a66318e04dbac3956.pdf",
+      "pid": "PAL-0078",
+      "plataformaOnline": "",
+      "publicacoes": {
+        "pdf": "2026-12-11T06:15:12.251Z"
+      },
+      "serie": "doutrina",
       "situacaoAgenda": "vinculada",
-      "plataformaOnline": ""
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "Desvendando o perispírito",
+      "youtubeId": "kzVKjXgBc-c"
     },
     {
       "pid": "PAL-0077",
