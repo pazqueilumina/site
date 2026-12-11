@@ -2520,6 +2520,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0096",
+      "titulo": "Live no Instagram",
+      "ativo": true,
+      "eventoId": "evt-0013",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-11-27",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
