@@ -2460,6 +2460,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0093",
+      "titulo": "Programa pelos Caminhos de Jesus",
+      "ativo": true,
+      "eventoId": "evt-5465b2e6-8f00-4829-813c-21ef6fd0f3b3",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-10-09",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "youtube",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
