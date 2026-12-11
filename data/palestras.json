@@ -2320,6 +2320,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0086",
+      "titulo": "Bem-aventurados os que São Brandos e Pacíficos",
+      "ativo": true,
+      "eventoId": "evt-273602bb-b245-4eae-8ae7-a16eec81c5f9",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-05-27",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "associacao-espirita-uniao-fraterna",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
