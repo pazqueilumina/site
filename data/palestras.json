@@ -2340,6 +2340,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0087",
+      "titulo": "Lei da Sociedade: Vivendo em Coletividade",
+      "ativo": true,
+      "eventoId": "evt-ec8d8a42-fdae-4ede-a597-73fe0731d643",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-09-21",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "lar-paulo-de-tarso",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
