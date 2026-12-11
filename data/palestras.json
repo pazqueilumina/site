@@ -1155,8 +1155,8 @@
       "pid": "PAL-0033",
       "youtubeId": "RngWsY4Bn1M",
       "titulo": "A paternidade à luz da Doutrina Espírita - Um convite à responsabilidade, ao afeto e ao exemplo",
-      "data": "2026-08-07",
-      "dataAproximada": true,
+      "data": "2026-08-04",
+      "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:00:04",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0033.mp3",
@@ -1168,7 +1168,13 @@
       "publicacoes": {
         "audio": "2026-11-23T20:47:50.855Z",
         "pdf": "2026-11-24T02:42:38.000Z"
-      }
+      },
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "centroId": "youtube",
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0034",
