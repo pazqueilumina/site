@@ -2640,6 +2640,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0102",
+      "titulo": "A Parábola do Bom Samaritano",
+      "ativo": true,
+      "eventoId": "evt-0006",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-11-03",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "alianca-do-divino-pastor",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
