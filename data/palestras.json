@@ -2500,6 +2500,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0095",
+      "titulo": "Prisioneiros dos Próprios Pensamentos",
+      "ativo": true,
+      "eventoId": "evt-bd7fed36-720f-48cc-a665-5a758c98eaec",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-11-13",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "grupo-espirita-fonte-viva",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
