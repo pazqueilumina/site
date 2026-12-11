@@ -1740,3 +1740,5 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Autorizada publicação por André. Ponto de rollback anterior à publicação: `88740ed831c1a52fd919c168122d27e257fbc5fe` (restaurar somente admin/palestras.html e admin/palestras.js se necessário; não reverter alterações do acervo).
 - Adicionar link compacto ao lado do rótulo URL do YouTube, atualizado na seleção, digitação e reinicialização do formulário; abre vídeo em nova aba, sem perder edição. Somente URL HTTP(S) YouTube reconhecida, destino canônico seguro. Sem alterar dados, demais módulos ou Worker.
 - Sintaxe JS e seis cenários de URL aprovados localmente. Publicação a verificar.
+
+- Deploy de produção confirmado no Cloudflare Pages: commit `3d32341de8264130d1fbfae86874057a19e12361`, deployment `a225a02c-2afe-4da1-9c6c-b3135bd0a2bb`, status success às 00h18 de 11/12 (Brasília). Painel protegido pelo Access; conferência visual autenticada pendente do responsável. Nenhuma alteração de Access.
