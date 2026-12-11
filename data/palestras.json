@@ -2480,6 +2480,26 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo"
+    },
+    {
+      "pid": "PAL-0094",
+      "titulo": "O Terceiro Ano do Ministério de Jesus (Parte 13)",
+      "ativo": true,
+      "eventoId": "evt-0003",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-10-16",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "serie": "temas",
+      "centroId": "youtube",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ]
 }
