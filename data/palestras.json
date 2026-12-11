@@ -2190,6 +2190,29 @@
       "publicacoes": {
         "video": "2026-12-08T01:20:12.480Z"
       }
+    },
+    {
+      "pid": "PAL-0083",
+      "titulo": "Vá e Não Peques Mais",
+      "ativo": true,
+      "eventoId": "evt-0018",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-09",
+      "dataAproximada": false,
+      "youtubeId": "14gHrsT3f2g",
+      "serie": "temas",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "publicacoes": {
+        "video": "2026-12-11T02:42:44.964Z"
+      }
     }
   ]
 }
