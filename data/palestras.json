@@ -2672,18 +2672,19 @@
       "data": "2026-11-03",
       "dataAproximada": false,
       "youtubeId": "ODSEzY9jRwQ",
-      "serie": "temas",
+      "serie": "parabolas",
       "centroId": "alianca-do-divino-pastor",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0102.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
+      "pdf": "/pdf/PAL-0029.pdf",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
+      "statusPdf": "existente",
       "publicacoes": {
         "video": "2026-12-11T21:30:47.946Z",
-        "audio": "2026-12-12T01:33:10.239Z"
+        "audio": "2026-12-12T01:33:10.239Z",
+        "pdf": "2026-12-12T01:59:05.854Z"
       }
     },
     {
