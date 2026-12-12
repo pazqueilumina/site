@@ -2662,16 +2662,14 @@
       "youtubeId": "ODSEzY9jRwQ",
       "serie": "temas",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0102.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "video": "2026-12-11T21:30:47.946Z"
-      }
+      "publicacoes": {"audio":"2026-12-12T01:33:10.239Z","video":"2026-12-11T21:30:47.946Z"}
     },
     {
       "pid": "PAL-0103",
