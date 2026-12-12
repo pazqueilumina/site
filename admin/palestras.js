@@ -434,6 +434,7 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
  const titulo=state.selecionado&&!state.tituloEditado&&old.titulo?old.titulo:tituloSemPontoFinal($('titulo').value);
  const p={...old,pid,titulo,ativo:old.ativo!==false,eventoId:eventoId||'',situacaoAgenda:eventoId?'vinculada':online?'online':'pendente',plataformaOnline:online?$('plataformaOnline').value:'',data:evento?evento.data:$('data').value,dataAproximada:evento?false:$('aproximada').value==='sim',youtubeId:id||'',serie:$('serie').value,centroId:evento?(evento.localId||(/^you\s*tube/i.test(evento.local)?'youtube':'')):online?($('plataformaOnline').value==='youtube'?'youtube':''):$('centroId').value,audio,audioPlataforma:audio.startsWith('https://audio.pazqueilumina.com.br/')?'Cloudflare R2':audio===(old.audio||'')?(old.audioPlataforma||''):'',pdf,materialApresentacao:$('materialApresentacao').value,apresentacaoOriginal:arquivo,
   statusAudio:audio?'existente':id?'pendente':'sem-fonte',statusPdf:pdf?'existente':arquivo?'pendente':'sem-arquivo'};
+ if((old.youtubeId||'')!==p.youtubeId||(old.audio||'')!==p.audio)delete p.duracao;
  delete p.horario;
   if(!p.titulo){msg('Título obrigatório.','erro');return false;}
  if(p.eventoId&&state.dados.eventosSemGravacao)state.dados.eventosSemGravacao=state.dados.eventosSemGravacao.filter(id=>id!==p.eventoId);
@@ -555,8 +556,31 @@ function render(){$('excluirP').hidden=state.aba!=='editar'||!state.selecionado|
  });
 }
 async function carregar(){$('mensagemP').hidden=true;try{const r=await fetchAdminP('/api/admin/palestras',{credentials:'same-origin',cache:'no-store'});const o=await r.json();if(!r.ok)throw new Error(o.erro||`HTTP ${r.status}`);
- if(!o.sha||!Array.isArray(o.dados?.palestras))throw new Error('Resposta incompleta.');state.dados=o.dados;state.sha=o.sha;state.baseDados=structuredClone(o.dados);state.publicados=new Set(o.dados.palestras.map(p=>p.pid));state.dirty=false;const agendaOk=await carregarAgenda();limpar(true);const eventoInicial=new URLSearchParams(location.search).get('evento');if(agendaOk&&eventoInicial&&eventoDaAgenda(eventoInicial)){const existing=state.dados.palestras.find(p=>p.eventoId===eventoInicial);if(existing)selecionar(existing.pid);else{$('eventoId').value=eventoInicial;$('eventoId').dispatchEvent(new Event('change'));}}if(agendaOk)$('mensagemP').hidden=true;
+ if(!o.sha||!Array.isArray(o.dados?.palestras))throw new Error('Resposta incompleta.');state.dados=o.dados;state.sha=o.sha;state.baseDados=structuredClone(o.dados);state.publicados=new Set(o.dados.palestras.map(p=>p.pid));state.dirty=false;const agendaOk=await carregarAgenda();limpar(true);const eventoInicial=new URLSearchParams(location.search).get('evento');if(agendaOk&&eventoInicial&&eventoDaAgenda(eventoInicial)){const existing=state.dados.palestras.find(p=>p.eventoId===eventoInicial);if(existing)selecionar(existing.pid);else{$('eventoId').value=eventoInicial;$('eventoId').dispatchEvent(new Event('change'));}}if(agendaOk)$('mensagemP').hidden=true;void sincronizarDuracoes();
  }catch(e){msg('Não foi possível carregar: '+e.message,'erro');}}
+function duracaoMidia(url){
+ return new Promise(resolve=>{
+  const audio=new Audio();let done=false;const finish=value=>{if(done)return;done=true;clearTimeout(timer);audio.removeAttribute('src');audio.load();resolve(value);};
+  const timer=setTimeout(()=>finish(''),8000);
+  audio.preload='metadata';audio.onloadedmetadata=()=>{const n=Math.round(audio.duration);finish(Number.isFinite(n)&&n>0?[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(v=>String(v).padStart(2,'0')).join(':'):'');};
+  audio.onerror=()=>finish('');audio.src=url;
+ });
+}
+async function completarDuracoes(dados){
+ const candidatos=dados.palestras.filter(p=>p.ativo!==false&&!p.duracao&&p.audio&&(/^https:\/\/audio\.pazqueilumina\.com\.br\//.test(p.audio)||/^\/audio\//.test(p.audio)));
+ for(let i=0;i<candidatos.length;i+=6)await Promise.all(candidatos.slice(i,i+6).map(async p=>{const d=await duracaoMidia(p.audio);if(d)p.duracao=d;}));
+}
+async function sincronizarDuracoes(){
+ if(state.dirty||state.formDirty||state.autoSaving||state.statusSaving)return;
+ const sha=state.sha, dados=structuredClone(state.dados);
+ await completarDuracoes(dados);
+ if(state.sha!==sha||state.dirty||state.formDirty||state.autoSaving||state.statusSaving)return;
+ if(!dados.palestras.some((p,i)=>p.duracao!==state.dados.palestras[i]?.duracao||(!p.duracao&&p.youtubeId)))return;
+ state.statusSaving=true;render();
+ try{const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha,dados,sincronizarDuracoes:true})});const o=await r.json();if(!r.ok||!o.sha||o.sha===sha)return;
+ state.dados=o.dados;state.sha=o.sha;state.baseDados=structuredClone(o.dados);state.publicados=new Set(o.dados.palestras.map(p=>p.pid));msg('Durações das gravações atualizadas.','sucesso');acompanharPublicacao(o.commit);
+ }catch(e){console.warn('Sincronização de durações:',e);}finally{state.statusSaving=false;render();}
+}
 async function publicar(semConfirmacao=false,interno=false){
  if(!interno&&(state.aba==='nova'||(state.aba==='editar'&&state.selecionado))&&($('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length))return salvarEEnviar();
  if(state.statusSaving||(state.autoSaving&&!interno)||state.r2Uploading||state.pdfUploading){if(!interno)msg('Aguarde o envio do arquivo terminar.','alerta');return false;}
@@ -568,6 +592,7 @@ async function publicar(semConfirmacao=false,interno=false){
  msg('Enviando cadastro ao GitHub…');
  try{
   let dados=state.dados,sha=state.sha;
+  await completarDuracoes(dados);
   for(let tentativa=0;tentativa<2;tentativa++){
    const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha,dados})});
    const o=await r.json().catch(()=>({}));
