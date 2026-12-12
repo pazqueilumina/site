@@ -2743,16 +2743,14 @@
       "youtubeId": "sreRajoQ50w",
       "serie": "evangelho",
       "centroId": "youtube",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0106.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "video": "2026-12-12T02:07:04.726Z"
-      }
+      "publicacoes": {"audio":"2026-12-12T02:23:38.363Z","video":"2026-12-12T02:07:04.726Z"}
     }
   ],
   "maiorIdPalestra": 106
