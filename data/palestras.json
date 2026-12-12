@@ -2522,7 +2522,8 @@
       "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-12-11T21:29:19.147Z"
-      }
+      },
+      "duracao": "01:01:59"
     },
     {
       "pid": "PAL-0095",
@@ -2755,8 +2756,8 @@
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "publicacoes": {
-        "audio": "2026-12-12T02:23:38.363Z",
-        "video": "2026-12-12T02:07:04.726Z"
+        "video": "2026-12-12T02:07:04.726Z",
+        "audio": "2026-12-12T02:23:38.363Z"
       },
       "duracao": "00:31:37"
     }
