@@ -2724,16 +2724,14 @@
       "youtubeId": "_FbrC_9Op9M",
       "serie": "evangelho",
       "centroId": "youtube",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0105.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "video": "2026-12-12T01:29:25.332Z"
-      }
+      "publicacoes": {"audio":"2026-12-12T01:34:28.553Z","video":"2026-12-12T01:29:25.332Z"}
     }
   ]
 }
