@@ -2703,16 +2703,14 @@
       "youtubeId": "mFmnlpiIo-I",
       "serie": "temas",
       "centroId": "consolador-comunidade-espirita-crista",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0104.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "video": "2026-12-11T22:13:19.684Z"
-      }
+      "publicacoes": {"audio":"2026-12-12T01:33:51.805Z","video":"2026-12-11T22:13:19.684Z"}
     },
     {
       "pid": "PAL-0105",
