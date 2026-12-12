@@ -2715,6 +2715,29 @@
       "publicacoes": {
         "video": "2026-12-11T22:13:19.684Z"
       }
+    },
+    {
+      "pid": "PAL-0105",
+      "titulo": "Programa pelos Caminhos de Jesus",
+      "ativo": true,
+      "eventoId": "evt-0019",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-11",
+      "dataAproximada": false,
+      "youtubeId": "_FbrC_9Op9M",
+      "serie": "evangelho",
+      "centroId": "youtube",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "publicacoes": {
+        "video": "2026-12-12T01:29:25.332Z"
+      }
     }
   ]
 }
