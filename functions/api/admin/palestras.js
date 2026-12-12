@@ -21,6 +21,9 @@ export async function onRequestPut({request,env}){
  try{validarCadastro(payload.dados);}catch(e){return resp({erro:e.message},400);}
  try{const atual=await lerArquivo(env.GITHUB_TOKEN,branchDaRequisicao(request,env));if(atual.sha!==payload.sha)return resp({erro:'Cadastro alterado por outra operação. Recarregue.'},409);
  const anteriores=new Map(atual.dados.palestras.map(p=>[p.pid,p]));
+ const maior=Math.max(0,Number(atual.dados.maiorIdPalestra)||0,...atual.dados.palestras.map(p=>Number(p.pid.slice(4))));
+ for(const p of payload.dados.palestras)if(!anteriores.has(p.pid)&&Number(p.pid.slice(4))<=maior)return resp({erro:'ID anteriormente utilizado: '+p.pid+'. Recarregue o cadastro.'},409);
+ payload.dados.maiorIdPalestra=Math.max(maior,...payload.dados.palestras.map(p=>Number(p.pid.slice(4))));
  for(const p of payload.dados.palestras){const anterior=anteriores.get(p.pid);if(!p.data&&(!anterior||anterior.data))return resp({erro:'Data da apresentação obrigatória em '+p.pid},400);}
  registrarPublicacoesPalestras(payload.dados,atual.dados);
  validarCadastro(payload.dados);
