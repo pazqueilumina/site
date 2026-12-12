@@ -2434,7 +2434,8 @@
       "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-12-11T21:28:25.335Z"
-      }
+      },
+      "duracao": "01:03:25"
     },
     {
       "pid": "PAL-0091",
@@ -2497,7 +2498,8 @@
       "statusPdf": "sem-arquivo",
       "publicacoes": {
         "audio": "2026-12-11T21:51:41.949Z"
-      }
+      },
+      "duracao": "00:58:27"
     },
     {
       "pid": "PAL-0094",
@@ -2685,7 +2687,8 @@
         "video": "2026-12-11T21:30:47.946Z",
         "audio": "2026-12-12T01:33:10.239Z",
         "pdf": "2026-12-12T01:59:05.854Z"
-      }
+      },
+      "duracao": "00:55:44"
     },
     {
       "pid": "PAL-0103",
@@ -2729,7 +2732,8 @@
       "publicacoes": {
         "video": "2026-12-12T01:29:25.332Z",
         "audio": "2026-12-12T01:34:28.553Z"
-      }
+      },
+      "duracao": "00:55:50"
     },
     {
       "pid": "PAL-0106",
@@ -2750,7 +2754,11 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {"audio":"2026-12-12T02:23:38.363Z","video":"2026-12-12T02:07:04.726Z"}
+      "publicacoes": {
+        "audio": "2026-12-12T02:23:38.363Z",
+        "video": "2026-12-12T02:07:04.726Z"
+      },
+      "duracao": "00:31:37"
     }
   ],
   "maiorIdPalestra": 106
