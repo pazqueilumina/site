@@ -131,9 +131,12 @@ function initFilters(){
  speakerPeriodUI();
 }
 const topicLabel=p=>topicNames[p.serie]||p.serie||'Sem tema informado';
+function producoesOnlineSemAgenda(items){
+ return items.filter(p=>p.source==='acervo'&&p.situacaoAgenda==='online'&&!p.eventoId).sort((a,b)=>b.data.localeCompare(a.data)||a.titulo.localeCompare(b.titulo,'pt-BR'));
+}
 function centreRanking(){
  // Separar os centros presenciais (mesmos dados do mapa) das instituições online (Agenda).
- const host=clear('centros'),past=journeyPastEvents(),physical=new Map(),online=new Map();
+ const host=clear('centros'),past=journeyPastEvents(),physical=new Map(),online=new Map(),producoes=producoesOnlineSemAgenda(filtered());
  const identity=(id,name)=>id&&placeDetails.has(id)?'id:'+id:'name:'+journeyNorm(name);
  const ensure=(map,key,name)=>{
   if(!map.has(key))map.set(key,{key,name,n:0,last:'',seconds:0,knownTime:0,channels:new Map()});
@@ -187,7 +190,7 @@ function centreRanking(){
  // Uma mesma instituição presencial e online conta uma vez no indicador de centros.
  const institutions=new Set([...pres,...rem].map(g=>journeyNorm(g.name)));
  set('kCentros',nf(institutions.size));
- if(!pres.length&&!rem.length){
+ if(!pres.length&&!rem.length&&!producoes.length&&!filtered().length){
   empty(host,'Nenhuma visita presencial ou participação online identificada na Agenda neste período.');
   return;
  }
@@ -226,10 +229,34 @@ function centreRanking(){
  };
  columns.append(section('Visitas presenciais',pres,'physical'),section('Participações online',rem,'online'));
  host.append(columns);
+ if(producoes.length){
+  const group=el('section',null,'speaker-centre-section is-online');
+  group.style.marginTop='10px';
+  const header=el('div',null,'speaker-centre-section-header');
+  header.append(el('h3','Produções exclusivamente on-line','speaker-centre-section-title'),el('span',nf(producoes.length)+' '+(producoes.length===1?'produção':'produções'),'speaker-centre-section-total'));
+  group.append(header);
+  for(const p of producoes){
+   const item=el('div',null,'speaker-centre-item');
+   const heading=el('div',null,'speaker-centre-item-heading');
+   heading.append(el('strong',tituloFraseApresentacao(p.titulo),'speaker-centre-item-name'),el('span',fmtDate(p.data),'speaker-centre-item-count'));
+   const details=el('div',null,'speaker-centre-item-meta');
+   details.append(el('span',p.plataformaOnline==='youtube'||p.youtubeId?'YouTube':p.plataformaOnline||'On-line'));
+   if(p.seconds!==null)details.append(el('span',hm(p.seconds)));
+   item.append(heading,details);group.append(item);
+  }
+  host.append(group);
+ }
+ const items=filtered(),origem=resumoOrigemAtividades(items);
+ const numVisitas=pres.reduce((n,g)=>n+g.n,0),numParticipacoes=rem.reduce((n,g)=>n+g.n,0);
+ const partes=[nf(numVisitas)+' visitas presenciais',nf(numParticipacoes)+' participações on-line'];
+ if(producoes.length)partes.push(nf(producoes.length)+' produções on-line');
+ const outros=origem.agenda-numVisitas-numParticipacoes+origem.historico;
+ if(outros>0)partes.push(nf(outros)+' outras atividades');
+ host.append(el('p',partes.join(' + ')+' = '+nf(items.length)+' atividades realizadas','speaker-centre-item-meta'));
 }
 function resumoOrigemAtividades(items){
  const agenda=items.filter(p=>p.source==='agenda').length;
- const online=items.filter(p=>p.source==='acervo'&&p.situacaoAgenda==='online'&&!p.eventoId).length;
+ const online=producoesOnlineSemAgenda(items).length;
  return {agenda,online,historico:items.length-agenda-online};
 }
 function donut(items){
@@ -478,8 +505,8 @@ function comparison(){
  if(first>now)caveats.push('O período selecionado ainda não começou.');
  if(!p)caveats.push('Não há palestras no período anterior; a variação percentual não é calculável.');
  if(p&&!timeComparable)caveats.push('Durações insuficientes para comparar o tempo total.');
- const missingDuration=[...current,...previous].filter(x=>x.seconds===null).length;caveats.push('Contagens pela Agenda nos meses cobertos; histórico do Acervo nos demais. Durações do Acervo podem não corresponder a eventos vinculados.');
- if(missingDuration)caveats.push(nf(missingDuration)+' palestra'+(missingDuration===1?' não tem':'s não têm')+' duração informada; o tempo exibido pode ser parcial.');
+ const missingDuration=[...current,...previous].filter(x=>x.seconds===null).length;
+ if(missingDuration)caveats.push(nf(missingDuration)+' palestra'+(missingDuration===1?' não tem':'s não têm')+' duração informada; o total de horas é parcial.');
  const approx=[...current,...previous].filter(x=>x.approx).length;
  if(approx)caveats.push(nf(approx)+' palestra'+(approx===1?' tem':'s têm')+' data estimada; os resultados podem mudar após confirmação.');
  set('cmpCaveat',caveats.join(' '));
