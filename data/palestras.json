@@ -2355,11 +2355,14 @@
       "centroId": "lar-paulo-de-tarso",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-informado",
+      "pdf": "/pdf/PAL-0062.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "publicacoes": {
+        "pdf": "2026-12-12T01:55:39.494Z"
+      }
     },
     {
       "pid": "PAL-0088",
