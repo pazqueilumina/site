@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/admin/palestras.css?v=pendencias-fluxo-20261211">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=pendencias-20261211"></script>
-  <script defer src="/admin/palestras.js?v=pdf-compartilhado-20261212"></script>
+  <script defer src="/admin/palestras.js?v=pdf-busca-modal-20261212"></script>
 <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 <link rel="stylesheet" href="/admin/presenca.css?v=direita-20261130"><script defer src="/admin/presenca.js?v=1"></script><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20261208sun">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261208sun">
@@ -100,12 +100,7 @@
               
               <div id="pdfVinculado" class="pdf-vinculado"><div id="pdfVinculadoEstado">Nenhum PDF vinculado.</div><div id="pdfVinculadoDetalhes" hidden><span id="pdfVinculadoNome"></span> <a id="pdfVinculadoLink" target="_blank" rel="noopener noreferrer">Visualizar ↗</a></div></div>
               <p id="pdfCompartilhadoEstado" class="ajuda" aria-live="polite"></p>
-              <details><summary>Usar PDF de outra palestra</summary>
-                <label for="buscaPdfCompartilhado">Pesquisar por ID PAL ou título<input id="buscaPdfCompartilhado" type="search" placeholder="Título ou ID..." autocomplete="off"></label>
-                <label for="origemPdfCompartilhado">Palestra de origem<select id="origemPdfCompartilhado"><option value="">Selecione uma palestra com PDF</option></select></label>
-                <button id="usarPdfCompartilhado" type="button" class="botao secundario" disabled>Vincular PDF existente</button>
-                <p class="ajuda">Compartilha apenas o PDF; datas, eventos, vídeos e áudios permanecem independentes.</p>
-              </details>
+              <button id="abrirPdfCompartilhado" type="button" class="botao secundario pdf-share-trigger">Usar PDF de outra palestra</button>
               <label for="arquivoPdfGithub"><span id="rotuloArquivoPdf">Arquivo PDF (até 20 MiB)</span>
                 <input id="arquivoPdfGithub" type="file" accept=".pdf,application/pdf">
               </label>
@@ -131,6 +126,13 @@
     </div>
   </main>
   <footer class="rodape">© 2026 Paz Que Ilumina — Divulgação da Doutrina Espírita</footer>
+<dialog id="modalPdfCompartilhado" aria-labelledby="tituloModalPdfCompartilhado" class="retro-modal pdf-share-modal">
+ <div class="retro-cabecalho"><h2 id="tituloModalPdfCompartilhado">Localizar palestra</h2><button type="button" id="fecharPdfCompartilhado" class="retro-fechar" aria-label="Fechar">×</button></div>
+ <label for="buscaPdfCompartilhado">Pesquisar por ID PAL ou título<input id="buscaPdfCompartilhado" type="text" placeholder="Título ou ID..." autocomplete="off"></label>
+ <p id="totalPdfCompartilhado" class="ajuda" aria-live="polite"></p>
+ <div id="resultadosPdfCompartilhado" class="pdf-share-results"></div>
+ <div class="retro-acoes"><button type="button" id="cancelarPdfCompartilhado" class="botao discreto">Cancelar</button></div>
+</dialog>
 <dialog id="modalEventoRetro" aria-labelledby="retroCabecalho" class="retro-modal">
  <div class="retro-cabecalho"><h2 id="retroCabecalho">▣ Criar Evento Retroativo</h2><button type="button" id="retroFechar" class="retro-fechar" aria-label="Fechar">×</button></div>
  <form id="formEventoRetro">
@@ -146,6 +148,9 @@
  .rotulo-youtube{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:6px}.rotulo-youtube label{margin:0}.rotulo-youtube a{font-size:.85rem;font-weight:600;color:#a5221e;text-decoration:underline}.rotulo-youtube a[hidden]{display:none}.editor .campo-youtube{margin-bottom:17px}.editor .rotulo-youtube label{margin:0}.editor .campo-youtube>input{display:block;width:100%;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 12px;color:var(--ink);font-size:13px;background:white;box-sizing:border-box}.editor .campo-youtube>input:focus{outline:2px solid #afc6d5;outline-offset:1px;border-color:var(--navy2)}
  .retro-modal{box-sizing:border-box;width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid #d7dfe4;border-radius:15px;background:#fff;color:#17354e;box-shadow:0 18px 60px #0004}
  .retro-modal::backdrop{background:#142c4266}.retro-cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e1e6eb;padding-bottom:14px;margin-bottom:18px}.retro-cabecalho h2{font:600 23px Georgia,serif;margin:0}.retro-fechar{font-size:26px;border:0;background:none;color:#64748b;padding:0 5px}.retro-modal label{display:block;font-size:12px;font-weight:700;margin-bottom:15px;min-width:0}.retro-modal input,.retro-modal select{display:block;width:100%;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 10px;margin-top:7px;background:#fff;color:#17354e;font-size:14px;min-width:0}.retro-info{font-size:12px;color:#64748b;line-height:1.6}.retro-acoes{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #e1e6eb;padding-top:16px;margin-top:16px;flex-wrap:wrap}.retro-modal .mensagem{margin-top:12px}.retro-modal .ajuda{margin:0 0 14px}@media(max-width:500px){.retro-modal{padding:18px}.retro-cabecalho h2{font-size:20px}.retro-acoes .botao{flex:1}}
+ .pdf-share-trigger{font-size:12px!important;font-weight:600;align-self:flex-start;min-height:30px;padding:6px 10px!important;margin:4px 0 12px}
+ .pdf-share-modal{width:min(700px,calc(100% - 28px))}.pdf-share-results{border:1px solid #d7dfe4;border-radius:8px;max-height:min(45vh,320px);overflow:auto}
+ .pdf-share-result{display:flex;align-items:baseline;gap:10px;width:100%;padding:10px 12px;text-align:left;border:0;border-bottom:1px solid #e1e6eb;background:#fff;color:#17354e;font:inherit;font-size:13px;cursor:pointer}.pdf-share-result:last-child{border-bottom:0}.pdf-share-result strong{white-space:nowrap}.pdf-share-result span{min-width:0;overflow-wrap:anywhere}.pdf-share-result:hover,.pdf-share-result:focus-visible{background:#edf3f7}.pdf-share-results>p{padding:12px;margin:0}
  </style>
 </body>
 </html>
