@@ -5,7 +5,16 @@ const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T12:00:00'):null;
 const shortDate=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(-2);
 const fmtDate=s=>{const d=date(s);return d?shortDate(d):'Sem data';};
 const fmtMonthYear=(d,month='long')=>d.toLocaleDateString('pt-BR',{month,year:'numeric'}).replace(/\s+de\s+/gi,' ').replace(/\./g,'');
-const duration=s=>{const p=String(s||'').split(':').map(Number);if(!p.length||p.some(n=>!Number.isFinite(n)||n<0)||p.length<2||p.length>3)return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];};
+const duration=s=>{const v=String(s||'').trim();if(!/^\d+(?::[0-5]\d){1,2}$/.test(v))return null;const n=v.split(':').reduce((a,b)=>a*60+Number(b),0);return n>0&&Number.isSafeInteger(n)?n:null;};
+// O cadastro atual prevalece; a cópia pública só complementa o mesmo ID e a mesma gravação.
+function integrarDuracoesAcervo(registros,publicados){
+ const byId=new Map(publicados.filter(p=>p.ativo!==false&&p.pid).map(p=>[p.pid,p]));
+ return registros.map(p=>{if(duration(p.duracao)!==null)return p;const q=byId.get(p.pid);
+  if(!q||!p.youtubeId||p.youtubeId!==q.youtubeId||duration(q.duracao)===null)return p;
+  return {...p,duracao:q.duracao};
+ });
+}
+const statusDuracao=p=>p.seconds!==null?hm(p.seconds):p.agendaOnly?'Sem vínculo com Acervo':p.youtubeId||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
 const hm=seconds=>{if(seconds==null)return '—';const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+pad(m%60)+'min':nf(m)+'min';};
 const chartTime=seconds=>{const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+(m%60?pad(m%60):''):nf(m)+'min';};
 const agendaTime=hour=>{const m=/^(\d{2}):(\d{2})$/.exec(hour||'');return m?Number(m[1])+'h'+(m[2]==='00'?'':m[2]+'min'):hour;};
@@ -506,7 +515,7 @@ function comparison(){
  if(!p)caveats.push('Não há palestras no período anterior; a variação percentual não é calculável.');
  if(p&&!timeComparable)caveats.push('Durações insuficientes para comparar o tempo total.');
  const missingDuration=[...current,...previous].filter(x=>x.seconds===null).length;
- if(missingDuration)caveats.push(nf(missingDuration)+' palestra'+(missingDuration===1?' não tem':'s não têm')+' duração informada; o total de horas é parcial.');
+ if(missingDuration)caveats.push(nf(missingDuration)+' atividade'+(missingDuration===1?' sem duração registrada':'s sem duração registrada')+'; o total considera apenas as gravações com duração no Acervo.');
  const approx=[...current,...previous].filter(x=>x.approx).length;
  if(approx)caveats.push(nf(approx)+' palestra'+(approx===1?' tem':'s têm')+' data estimada; os resultados podem mudar após confirmação.');
  set('cmpCaveat',caveats.join(' '));
@@ -1022,7 +1031,7 @@ function history(items){
  for(const p of [...items].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,120)){
   const tr=el('tr'),td=el('td');td.append(document.createTextNode(fmtDate(p.data)));if(p.agendaOnly)td.append(el('div','Sem apresentação vinculada','approx'));if(p.tipo!=='palestra')td.append(el('div',p.tipo==='live'?'Live':'Programa','approx'));tr.append(td);
   const title=el('td'),displayTitle=tituloFraseApresentacao(p.titulo);if(p.youtubeId){const a=el('a',displayTitle);a.href='https://www.youtube.com/watch?v='+encodeURIComponent(p.youtubeId);a.target='_blank';a.rel='noopener noreferrer';title.append(a);}else title.append(el('strong',displayTitle));
-  tr.append(title,el('td',centreName(p)),el('td',topicNames[p.serie]||p.serie||'Sem etiqueta'),el('td',p.seconds===null?'Não informada':hm(p.seconds)));host.append(tr);
+  tr.append(title,el('td',centreName(p)),el('td',topicNames[p.serie]||p.serie||'Sem etiqueta'),el('td',statusDuracao(p)));host.append(tr);
  }
  if(items.length>120){const tr=el('tr'),td=el('td','Exibindo as 120 palestras mais recentes.');td.colSpan=5;tr.append(td);host.append(tr);}
 }
@@ -1042,7 +1051,9 @@ async function load(){
   places=new Map(l.locais.map(x=>[x.id,x.nome]));
   placeDetails=new Map(l.locais.map(x=>[x.id,x]));
   agendaEvents=a.agenda.filter(x=>date(x.data)&&x.horario&&x.titulo&&x.local).sort((x,y)=>x.data.localeCompare(y.data)||x.horario.localeCompare(y.horario));
-  const merged=consolidarAtividades(p.dados.palestras.filter(p=>p.ativo!==false),agendaEvents,journeyBrazilNow());
+  const publicados=await fetch('/data/palestras.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>Array.isArray(d?.palestras)?d.palestras:[]).catch(()=>[]);
+  const acervo=integrarDuracoesAcervo(p.dados.palestras.filter(p=>p.ativo!==false),publicados);
+  const merged=consolidarAtividades(acervo,agendaEvents,journeyBrazilNow());
   records=merged.records;materials=merged.materials;
   // Preservar os tiles já carregados; coordenadas antigas são revalidadas pelo cadastro.
   journeyMapGeneration++;journeyMapRenderVersion++;
