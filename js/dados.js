@@ -450,7 +450,7 @@ const DADOS = {
       "horario": "20:00",
       "titulo": "Programa Pelos Caminhos de Jesus",
       "local": "YouTube",
-      "link": "https://www.youtube.com/c/WebRadioCristoConsolador"
+      "link": "https://www.youtube.com/watch?v=mFmnlpiIo-I&t=251s"
     },
     {
       "id": "evt-0015",
