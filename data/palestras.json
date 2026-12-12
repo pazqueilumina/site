@@ -2754,6 +2754,29 @@
         "video": "2026-12-12T01:29:25.332Z",
         "audio": "2026-12-12T01:34:28.553Z"
       }
+    },
+    {
+      "pid": "PAL-0106",
+      "titulo": "NATAL COM JESUS: Ele nasceu em Belém, mas será que Ele já nasceu dentro do seu coração?",
+      "ativo": true,
+      "eventoId": "",
+      "situacaoAgenda": "online",
+      "plataformaOnline": "youtube",
+      "data": "2026-12-08",
+      "dataAproximada": false,
+      "youtubeId": "sreRajoQ50w",
+      "serie": "evangelho",
+      "centroId": "youtube",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-utiliza",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "publicacoes": {
+        "video": "2026-12-12T02:07:04.726Z"
+      }
     }
   ]
 }
