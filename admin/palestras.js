@@ -159,8 +159,8 @@ function atualizarUploadPdf(){
  if(url&&url.hostname==='drive.google.com'&&/^\/file\/d\/[^/]+\/view\/?$/i.test(url.pathname)&&/^PAL-\d+$/i.test(state.selecionado||''))nome=state.selecionado+'.pdf';
  $('pdfVinculadoNome').textContent=nome;
  const compartilhado=vinculo?state.dados.palestras.filter(p=>p.pid!==state.selecionado&&p.pdf===vinculo).map(p=>p.pid):[];
- $('pdfCompartilhadoEstado').textContent=compartilhado.length?'PDF também vinculado a '+compartilhado.join(', '):'';
- $('abrirPdfCompartilhado').disabled=ocupado||semMaterial;
+ if($('pdfCompartilhadoEstado'))$('pdfCompartilhadoEstado').textContent=compartilhado.length?'PDF também vinculado a '+compartilhado.join(', '):'';
+ if($('abrirPdfCompartilhado'))$('abrirPdfCompartilhado').disabled=ocupado||semMaterial;
  $('pdfVinculadoLink').hidden=!url;if(url)$('pdfVinculadoLink').href=url.href;else $('pdfVinculadoLink').removeAttribute('href');
  $('rotuloArquivoPdf').textContent=vinculo?'Substituir PDF (até 20 MiB)':'Arquivo PDF (até 20 MiB)';
  $('materialApresentacao').disabled=ocupado;
@@ -781,9 +781,13 @@ $('formEventoRetro').addEventListener('submit',criarEventoRetro);
 for(const id of ['retroCancelar','retroFechar'])$(id).addEventListener('click',()=>{if(!eventoRetroOcupado)$('modalEventoRetro').close();});
 $('modalEventoRetro').addEventListener('cancel',e=>{if(eventoRetroOcupado)e.preventDefault();});
 $('youtube').addEventListener('input',atualizarLinkYoutube);$('youtube').addEventListener('change',atualizarLinkYoutube);
-$('buscaPdfCompartilhado').addEventListener('input',atualizarListaPdfCompartilhado);
-$('abrirPdfCompartilhado').addEventListener('click',abrirPdfCompartilhado);
-for(const id of ['fecharPdfCompartilhado','cancelarPdfCompartilhado'])$(id).addEventListener('click',()=>$('modalPdfCompartilhado').close());
+function iniciarPdfCompartilhado(){
+ const ids=['buscaPdfCompartilhado','abrirPdfCompartilhado','fecharPdfCompartilhado','cancelarPdfCompartilhado','modalPdfCompartilhado','resultadosPdfCompartilhado','totalPdfCompartilhado'];
+ if(ids.some(id=>!$(id))){if($('abrirPdfCompartilhado'))$('abrirPdfCompartilhado').disabled=true;return;}
+ $('buscaPdfCompartilhado').addEventListener('input',atualizarListaPdfCompartilhado);
+ $('abrirPdfCompartilhado').addEventListener('click',abrirPdfCompartilhado);
+ for(const id of ['fecharPdfCompartilhado','cancelarPdfCompartilhado'])$(id).addEventListener('click',()=>$('modalPdfCompartilhado').close());
+}
 $('formP').addEventListener('submit',e=>{e.preventDefault();salvarEEnviar();});$('formP').addEventListener('input',e=>{if(e.target.id==='titulo')state.tituloEditado=true;if(!['arquivoMp3R2','arquivoPdfGithub','buscaPdfCompartilhado','origemPdfCompartilhado'].includes(e.target.id))state.formDirty=true;});$('formP').addEventListener('change',e=>{if(!['arquivoMp3R2','arquivoPdfGithub','buscaPdfCompartilhado','origemPdfCompartilhado'].includes(e.target.id))state.formDirty=true;});
  $('fecharStatusAudioR2').addEventListener('click',()=>{$('avisoAudioR2').hidden=true;});
  $('fecharStatusPdfGithub').addEventListener('click',()=>{$('avisoPdfGithub').hidden=true;});
@@ -815,5 +819,6 @@ $('aplicarUrlsP').addEventListener('click',()=>{const urls=$('urlsP').value.spli
  // URLs novas precisam de título; gerar rascunho a partir do identificador, para revisão manual obrigatória.
  for(const it of items){const id=idYoutube(it.youtube);it.titulo=id?'Palestra a revisar — '+id:'';}
  importar(items);});
-window.addEventListener('beforeunload',e=>{if(state.resolvendoEvento||state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAcervo','semGravacao','semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().then(carregar);consultarR2();
+window.addEventListener('beforeunload',e=>{if(state.resolvendoEvento||state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAcervo','semGravacao','semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().catch(()=>{}).then(carregar);consultarR2();
+iniciarPdfCompartilhado();
 
