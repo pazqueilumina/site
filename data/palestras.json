@@ -2708,30 +2708,6 @@
       "statusPdf": "sem-arquivo"
     },
     {
-      "pid": "PAL-0104",
-      "titulo": "O Sexto dos Últimos Dias de Jesus: Jesus Diante de Pilatos",
-      "ativo": true,
-      "eventoId": "evt-0012",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
-      "data": "2026-11-27",
-      "dataAproximada": false,
-      "youtubeId": "mFmnlpiIo-I",
-      "serie": "temas",
-      "centroId": "consolador-comunidade-espirita-crista",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0104.mp3",
-      "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "materialApresentacao": "possui",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "publicacoes": {
-        "video": "2026-12-11T22:13:19.684Z",
-        "audio": "2026-12-12T01:33:51.805Z"
-      }
-    },
-    {
       "pid": "PAL-0105",
       "titulo": "Programa pelos Caminhos de Jesus",
       "ativo": true,
@@ -2778,5 +2754,6 @@
         "video": "2026-12-12T02:07:04.726Z"
       }
     }
-  ]
+  ],
+  "maiorIdPalestra": 106
 }
