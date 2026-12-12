@@ -573,13 +573,12 @@ async function completarDuracoes(dados){
 async function sincronizarDuracoes(){
  if(state.dirty||state.formDirty||state.autoSaving||state.statusSaving)return;
  const sha=state.sha, dados=structuredClone(state.dados);
- await completarDuracoes(dados);
  if(state.sha!==sha||state.dirty||state.formDirty||state.autoSaving||state.statusSaving)return;
  if(!dados.palestras.some((p,i)=>p.duracao!==state.dados.palestras[i]?.duracao||(!p.duracao&&p.youtubeId)))return;
  state.statusSaving=true;render();
- try{const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha,dados,sincronizarDuracoes:true})});const o=await r.json();if(!r.ok||!o.sha||o.sha===sha)return;
+ try{const r=await fetchAdminP('/api/admin/palestras',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha,dados,sincronizarDuracoes:true})});const o=await r.json();if(!r.ok||!o.sha)throw new Error(o.erro||'HTTP '+r.status);if(o.sha===sha){if(o.avisoDuracoes)msg(o.avisoDuracoes,'alerta');return;}
  state.dados=o.dados;state.sha=o.sha;state.baseDados=structuredClone(o.dados);state.publicados=new Set(o.dados.palestras.map(p=>p.pid));msg('Durações das gravações atualizadas.','sucesso');acompanharPublicacao(o.commit);
- }catch(e){console.warn('Sincronização de durações:',e);}finally{state.statusSaving=false;render();}
+ }catch(e){msg('Sincronização de durações: '+e.message,'erro');}finally{state.statusSaving=false;render();}
 }
 async function publicar(semConfirmacao=false,interno=false){
  if(!interno&&(state.aba==='nova'||(state.aba==='editar'&&state.selecionado))&&($('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length))return salvarEEnviar();
