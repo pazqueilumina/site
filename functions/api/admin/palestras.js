@@ -1,6 +1,21 @@
 import { branchDaRequisicao } from '../../../server_lib/branch.js';
 import { lerArquivo, gravarArquivo, validarCadastro } from '../../../server_lib/palestras.js';
 import { registrarPublicacoesPalestras } from '../../../server_lib/publicacoes.js';
+async function duracoesYoutube(ids,key){
+ const result={};if(!key||!ids.length)return result;
+ for(let i=0;i<ids.length;i+=50){
+  const url=new URL('https://www.googleapis.com/youtube/v3/videos');
+  url.search=new URLSearchParams({part:'contentDetails',id:ids.slice(i,i+50).join(','),key});
+  try{const r=await fetch(url,{signal:AbortSignal.timeout(5000)});if(!r.ok)continue;
+   const data=await r.json();for(const item of data.items||[]){
+    const m=/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(item.contentDetails?.duration||'');
+    if(!m)continue;const s=(Number(m[1]||0)*24+Number(m[2]||0))*3600+Number(m[3]||0)*60+Number(m[4]||0);
+    if(s>0)result[item.id]=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+   }
+  }catch{}
+ }
+ return result;
+}
 function resp(obj,status=200){return new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
 export async function onRequestGet({request,env}){
  if(!env.GITHUB_TOKEN)return resp({erro:'Token do GitHub não configurado.'},503);
@@ -25,6 +40,10 @@ export async function onRequestPut({request,env}){
  for(const p of payload.dados.palestras)if(!anteriores.has(p.pid)&&Number(p.pid.slice(4))<=maior)return resp({erro:'ID anteriormente utilizado: '+p.pid+'. Recarregue o cadastro.'},409);
  payload.dados.maiorIdPalestra=Math.max(maior,...payload.dados.palestras.map(p=>Number(p.pid.slice(4))));
  for(const p of payload.dados.palestras){const anterior=anteriores.get(p.pid);if(!p.data&&(!anterior||anterior.data))return resp({erro:'Data da apresentação obrigatória em '+p.pid},400);}
+ const consultar=payload.dados.palestras.filter(p=>p.youtubeId&&(!p.duracao||anteriores.get(p.pid)?.youtubeId!==p.youtubeId));
+ const duracoes=await duracoesYoutube([...new Set(consultar.map(p=>p.youtubeId))],env.YOUTUBE_API_KEY);
+ for(const p of consultar)if(duracoes[p.youtubeId])p.duracao=duracoes[p.youtubeId];
+ if(payload.sincronizarDuracoes===true&&JSON.stringify(payload.dados.palestras)===JSON.stringify(atual.dados.palestras))return resp({ok:true,sha:atual.sha,dados:atual.dados});
  registrarPublicacoesPalestras(payload.dados,atual.dados);
  validarCadastro(payload.dados);
  const resultado=await gravarArquivo(env.GITHUB_TOKEN,payload.dados,atual.sha,branchDaRequisicao(request,env));return resp({ok:true,...resultado,dados:payload.dados,aviso:'Cadastro enviado ao GitHub. Aguarde o deploy do Cloudflare.'});
