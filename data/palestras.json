@@ -2295,11 +2295,14 @@
       "centroId": "consolador-comunidade-espirita-crista",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-informado",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0006-EURIPEDES-BARSANULFO.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "publicacoes": {
+        "pdf": "2026-12-12T01:56:31.217Z"
+      }
     },
     {
       "pid": "PAL-0085",
