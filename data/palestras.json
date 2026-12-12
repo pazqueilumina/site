@@ -2318,11 +2318,14 @@
       "centroId": "grupo-espirita-fonte-viva",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-informado",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0006-EURIPEDES-BARSANULFO.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "publicacoes": {
+        "pdf": "2026-12-12T01:57:15.281Z"
+      }
     },
     {
       "pid": "PAL-0086",
