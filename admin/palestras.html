@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/admin/palestras.css?v=pendencias-fluxo-20261211">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=pendencias-20261211"></script>
-  <script defer src="/admin/palestras.js?v=pdf-busca-modal-safe-20261212"></script>
+  <script defer src="/admin/palestras.js?v=excluir-acervo-20261212"></script>
 <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 <link rel="stylesheet" href="/admin/presenca.css?v=direita-20261130"><script defer src="/admin/presenca.js?v=1"></script><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20261208sun">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261208sun">
@@ -107,7 +107,7 @@
               <div id="avisoPdfGithub" class="upload-aviso" role="status" aria-live="polite"><p id="statusPdfGithub" class="upload-r2-status">Selecione um PDF e clique em Salvar.</p><button id="fecharStatusPdfGithub" type="button" class="fechar-mensagem" aria-label="Fechar aviso de PDF" title="Fechar aviso">×</button></div>
             </div>
             <div class="duas-colunas"><label>Material de apresentação<select id="materialApresentacao"><option value="nao-informado">Não informado</option><option value="possui">Possui apresentação</option><option value="nao-utiliza">Não utiliza apresentação</option></select></label><label>Série<select id="serie"><option value="temas">Reflexões</option><option value="doutrina">Doutrina e História</option><option value="evangelho">Histórias do Evangelho</option><option value="ministerio">O Ministério de Jesus</option><option value="parabolas">Parábolas</option><option value="ultimos-dias">Os Últimos Dias de Jesus</option></select></label></div>
-            <div class="acoes"><button id="salvarP" type="submit" class="botao principal">Salvar</button><button id="cancelarP" type="button" class="botao discreto">Descartar alterações</button></div>
+            <div class="acoes"><button id="salvarP" type="submit" class="botao principal">Salvar</button><button id="cancelarP" type="button" class="botao discreto">Descartar alterações</button><button id="excluirP" type="button" class="botao discreto" hidden>Excluir palestra</button></div>
             <p class="ajuda">Ao salvar, o cadastro e os arquivos selecionados são publicados automaticamente.</p>
           </form>
         </div>
@@ -145,6 +145,7 @@
  <div class="retro-acoes"><button type="button" id="retroCancelar" class="botao discreto">Cancelar</button><button type="submit" id="retroCriar" class="botao principal">Criar e Vincular Evento</button></div>
  </form></dialog>
  <style>
+ .editor input#audio{font-weight:400}.editor #excluirP{color:#a5221e;border-color:#e5c7c5}.editor #excluirP[hidden]{display:none}
  .rotulo-youtube{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:6px}.rotulo-youtube label{margin:0}.rotulo-youtube a{font-size:.85rem;font-weight:600;color:#a5221e;text-decoration:underline}.rotulo-youtube a[hidden]{display:none}.editor .campo-youtube{margin-bottom:17px}.editor .rotulo-youtube label{margin:0}.editor .campo-youtube>input{display:block;width:100%;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 12px;color:var(--ink);font-size:13px;background:white;box-sizing:border-box}.editor .campo-youtube>input:focus{outline:2px solid #afc6d5;outline-offset:1px;border-color:var(--navy2)}
  .retro-modal{box-sizing:border-box;width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid #d7dfe4;border-radius:15px;background:#fff;color:#17354e;box-shadow:0 18px 60px #0004}
  .retro-modal::backdrop{background:#142c4266}.retro-cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e1e6eb;padding-bottom:14px;margin-bottom:18px}.retro-cabecalho h2{font:600 23px Georgia,serif;margin:0}.retro-fechar{font-size:26px;border:0;background:none;color:#64748b;padding:0 5px}.retro-modal label{display:block;font-size:12px;font-weight:700;margin-bottom:15px;min-width:0}.retro-modal input,.retro-modal select{display:block;width:100%;height:43px;border:1px solid #d7dfe4;border-radius:8px;padding:0 10px;margin-top:7px;background:#fff;color:#17354e;font-size:14px;min-width:0}.retro-info{font-size:12px;color:#64748b;line-height:1.6}.retro-acoes{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #e1e6eb;padding-top:16px;margin-top:16px;flex-wrap:wrap}.retro-modal .mensagem{margin-top:12px}.retro-modal .ajuda{margin:0 0 14px}@media(max-width:500px){.retro-modal{padding:18px}.retro-cabecalho h2{font-size:20px}.retro-acoes .botao{flex:1}}
