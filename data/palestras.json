@@ -2395,11 +2395,11 @@
       "centroId": "grupo-espirita-fabiano",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-informado",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0042-875f2279efd518cd538fa60c.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente"
     },
     {
       "pid": "PAL-0090",
@@ -2669,7 +2669,10 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {"audio":"2026-12-12T01:33:10.239Z","video":"2026-12-11T21:30:47.946Z"}
+      "publicacoes": {
+        "audio": "2026-12-12T01:33:10.239Z",
+        "video": "2026-12-11T21:30:47.946Z"
+      }
     },
     {
       "pid": "PAL-0103",
@@ -2710,7 +2713,10 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {"audio":"2026-12-12T01:33:51.805Z","video":"2026-12-11T22:13:19.684Z"}
+      "publicacoes": {
+        "audio": "2026-12-12T01:33:51.805Z",
+        "video": "2026-12-11T22:13:19.684Z"
+      }
     },
     {
       "pid": "PAL-0105",
@@ -2731,7 +2737,10 @@
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
-      "publicacoes": {"audio":"2026-12-12T01:34:28.553Z","video":"2026-12-12T01:29:25.332Z"}
+      "publicacoes": {
+        "audio": "2026-12-12T01:34:28.553Z",
+        "video": "2026-12-12T01:29:25.332Z"
+      }
     }
   ]
 }
