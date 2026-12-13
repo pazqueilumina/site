@@ -515,6 +515,14 @@ const DADOS = {
       "link": "https://www.youtube.com/c/WebRadioCristoConsolador"
     },
     {
+      "id": "evt-070f69a2-b256-449c-a809-1fab4962b339",
+      "data": "2026-12-15",
+      "horario": "16:00",
+      "titulo": "O verdadeiro sentido do Natal",
+      "local": "Aliança do Divino Pastor",
+      "localId": "alianca-do-divino-pastor"
+    },
+    {
       "id": "evt-6e9557ee-e448-48f4-b63d-d70f1924d25a",
       "data": "2026-12-16",
       "horario": "17:00",
