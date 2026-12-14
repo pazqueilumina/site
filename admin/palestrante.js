@@ -14,7 +14,9 @@ function integrarDuracoesAcervo(registros,publicados){
   return {...p,duracao:q.duracao};
  });
 }
-const statusDuracao=p=>p.seconds!==null?hm(p.seconds):p.agendaOnly?'Sem vínculo com Acervo':p.youtubeId||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
+const naoGravada=p=>p.situacaoGravacao==='nao-gravada';
+const tempoGravado=p=>naoGravada(p)?null:duration(p.duracao);
+const statusDuracao=p=>naoGravada(p)?'Não foi gravada':p.seconds!==null?hm(p.seconds):p.agendaOnly?'Sem vínculo com Acervo':p.youtubeId||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
 const hm=seconds=>{if(seconds==null)return '—';const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+pad(m%60)+'min':nf(m)+'min';};
 const chartTime=seconds=>{const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+(m%60?pad(m%60):''):nf(m)+'min';};
 const agendaTime=hour=>{const m=/^(\d{2}):(\d{2})$/.exec(hour||'');return m?Number(m[1])+'h'+(m[2]==='00'?'':m[2]+'min'):hour;};
@@ -54,10 +56,10 @@ function consolidarAtividades(presentations,agenda,now){
  const candidates=(e,p)=>p.situacaoAgenda!=='online'&&!p.eventoId&&norm(e.titulo)===norm(p.titulo)&&e.data===p.data&&!!e.localId&&e.localId===p.centroId;
  for(const e of agenda){if(linked.has(e))continue;const matches=presentations.filter(p=>!used.has(p)&&candidates(e,p));if(matches.length===1&&agenda.filter(x=>candidates(x,matches[0])).length===1){linked.set(e,matches[0]);used.add(matches[0]);}}
  const tipo=t=>/^programa\b/.test(norm(t))?'programa':/^live\b/.test(norm(t))?'live':'palestra';
- const records=agenda.filter(past).map(e=>{const p=linked.get(e);return {...(p||{}),titulo:e.titulo,data:e.data,when:date(e.data),horario:e.horario,centroId:e.localId||p?.centroId||'',localAgenda:e.local,endereco:e.endereco,eventoId:e.id||'',seconds:p?duration(p.duracao):null,approx:false,agendaOnly:!p,agendaLinked:!!p,tipo:tipo(e.titulo),source:'agenda'};});
- for(const p of presentations){if(used.has(p)||!date(p.data)||p.data>now.date||(p.situacaoAgenda!=='online'&&months.has(p.data.slice(0,7))))continue;records.push({...p,when:date(p.data),seconds:duration(p.duracao),approx:!!p.dataAproximada,tipo:tipo(p.titulo),source:'acervo'});}
+ const records=agenda.filter(past).map(e=>{const p=linked.get(e);return {...(p||{}),titulo:e.titulo,data:e.data,when:date(e.data),horario:e.horario,centroId:e.localId||p?.centroId||'',localAgenda:e.local,endereco:e.endereco,eventoId:e.id||'',seconds:p?tempoGravado(p):null,approx:false,agendaOnly:!p,agendaLinked:!!p,tipo:tipo(e.titulo),source:'agenda'};});
+ for(const p of presentations){if(used.has(p)||!date(p.data)||p.data>now.date||(p.situacaoAgenda!=='online'&&months.has(p.data.slice(0,7))))continue;records.push({...p,when:date(p.data),seconds:tempoGravado(p),approx:!!p.dataAproximada,tipo:tipo(p.titulo),source:'acervo'});}
  const reverse=new Map([...linked].map(([e,p])=>[p,e]));
- const materials=presentations.flatMap(p=>{const e=reverse.get(p);if(e&&!past(e))return [];const d=e?e.data:p.data;if(!date(d)||d>now.date)return [];return [{...p,data:d,when:date(d),seconds:duration(p.duracao),approx:e?false:!!p.dataAproximada,localAgenda:e?.local,centroId:e?.localId||p.centroId||''}];});
+ const materials=presentations.flatMap(p=>{const e=reverse.get(p);if(e&&!past(e))return [];const d=e?e.data:p.data;if(!date(d)||d>now.date)return [];return [{...p,data:d,when:date(d),seconds:tempoGravado(p),approx:e?false:!!p.dataAproximada,localAgenda:e?.local,centroId:e?.localId||p.centroId||''}];});
  return {records,materials};
 }
 const filteredMaterials=()=>{const [a,b]=boundaries();return materials.filter(p=>p.when&&p.when>=a&&p.when<=b);};
@@ -514,7 +516,7 @@ function comparison(){
  if(first>now)caveats.push('O período selecionado ainda não começou.');
  if(!p)caveats.push('Não há palestras no período anterior; a variação percentual não é calculável.');
  if(p&&!timeComparable)caveats.push('Durações insuficientes para comparar o tempo total.');
- const missingDuration=[...current,...previous].filter(x=>x.seconds===null).length;
+ const missingDuration=[...current,...previous].filter(x=>x.seconds===null&&!naoGravada(x)).length;
  if(missingDuration)caveats.push(nf(missingDuration)+' atividade'+(missingDuration===1?' sem duração registrada':'s sem duração registrada')+'; o total considera apenas as gravações com duração no Acervo.');
  const approx=[...current,...previous].filter(x=>x.approx).length;
  if(approx)caveats.push(nf(approx)+' palestra'+(approx===1?' tem':'s têm')+' data estimada; os resultados podem mudar após confirmação.');

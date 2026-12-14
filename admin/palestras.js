@@ -172,11 +172,28 @@ function atualizarUploadPdf(){
  $('avisoPdfGithub').hidden=!selecionado;
  status.textContent=selecionado?'PDF selecionado. Clique em “Salvar” para enviar e publicar automaticamente.':'';
 }
+const semGravacaoConfirmada=p=>p.situacaoGravacao==='nao-gravada';
+function atualizarGravacao(){
+ const campo=$('situacaoGravacao');
+ const comMidia=!!($('youtube').value.trim()||$('audio').value.trim()||$('arquivoMp3R2').files.length);
+ if(comMidia)campo.value='gravada';
+ campo.disabled=comMidia;
+ const sem=campo.value==='nao-gravada';
+ $('youtube').disabled=sem;
+ $('audio').disabled=sem;
+ $('tituloUploadR2').parentElement.hidden=sem;
+ return sem;
+}
+for(const id of ['situacaoGravacao','youtube','audio','arquivoMp3R2']){
+ $(id).addEventListener('change',atualizarUploadR2);
+ $(id).addEventListener('input',atualizarGravacao);
+}
 function atualizarUploadR2(){
+ const sem=atualizarGravacao();
  const existe=state.aba==='editar'&&!!state.selecionado;
  const ocupado=state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving;
  const selecionado=$('arquivoMp3R2').files.length>0;
- $('arquivoMp3R2').disabled=!(state.aba==='nova'||existe)||ocupado;
+ $('arquivoMp3R2').disabled=sem||!(state.aba==='nova'||existe)||ocupado;
  if(state.r2Uploading||state.autoSaving)return;
  const status=$('statusAudioR2');
  if(!state.r2Ativo){
@@ -371,7 +388,7 @@ function preencher(p){
   }
   $('situacaoAgenda').value=p.eventoId?'vinculada':p.situacaoAgenda==='online'?'online':'pendente';$('plataformaOnline').value=p.plataformaOnline||'';$('eventoId').value=p.eventoId||'';atualizarVinculoAgenda();
  $('youtube').value=p.youtubeId?'https://www.youtube.com/watch?v='+p.youtubeId:'';atualizarLinkYoutube();
- $('audio').value=p.audio||'';$('pdf').value=p.pdf||'';$('materialApresentacao').value=p.materialApresentacao||'nao-informado';$('serie').value=p.serie||'temas';
+ $('audio').value=p.audio||'';$('situacaoGravacao').value=p.situacaoGravacao||'nao-informado';$('pdf').value=p.pdf||'';$('materialApresentacao').value=p.materialApresentacao||'nao-informado';$('serie').value=p.serie||'temas';
  const centro=$('centroId');if(p.centroId&&!Array.from(centro.options).some(o=>o.value===p.centroId)){
   const opt=document.createElement('option');opt.value=p.centroId;opt.textContent='Centro não encontrado: '+p.centroId;centro.append(opt);
  }centro.value=p.centroId||'';
@@ -432,8 +449,9 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
   const arquivo=old.apresentacaoOriginal||'';
  if(arquivo&&(/[\\/]/.test(arquivo)||!/\.(ppt|pptx|pdf)$/i.test(arquivo))){msg('Nome do arquivo importado inválido em '+pid+'. Corrija-o pelo CSV.','erro');return false;}
  const titulo=state.selecionado&&!state.tituloEditado&&old.titulo?old.titulo:tituloSemPontoFinal($('titulo').value);
- const p={...old,pid,titulo,ativo:old.ativo!==false,eventoId:eventoId||'',situacaoAgenda:eventoId?'vinculada':online?'online':'pendente',plataformaOnline:online?$('plataformaOnline').value:'',data:evento?evento.data:$('data').value,dataAproximada:evento?false:$('aproximada').value==='sim',youtubeId:id||'',serie:$('serie').value,centroId:evento?(evento.localId||(/^you\s*tube/i.test(evento.local)?'youtube':'')):online?($('plataformaOnline').value==='youtube'?'youtube':''):$('centroId').value,audio,audioPlataforma:audio.startsWith('https://audio.pazqueilumina.com.br/')?'Cloudflare R2':audio===(old.audio||'')?(old.audioPlataforma||''):'',pdf,materialApresentacao:$('materialApresentacao').value,apresentacaoOriginal:arquivo,
+ const p={...old,pid,titulo,ativo:old.ativo!==false,eventoId:eventoId||'',situacaoAgenda:eventoId?'vinculada':online?'online':'pendente',plataformaOnline:online?$('plataformaOnline').value:'',data:evento?evento.data:$('data').value,dataAproximada:evento?false:$('aproximada').value==='sim',youtubeId:id||'',situacaoGravacao:id||audio?'gravada':$('situacaoGravacao').value,serie:$('serie').value,centroId:evento?(evento.localId||(/^you\s*tube/i.test(evento.local)?'youtube':'')):online?($('plataformaOnline').value==='youtube'?'youtube':''):$('centroId').value,audio,audioPlataforma:audio.startsWith('https://audio.pazqueilumina.com.br/')?'Cloudflare R2':audio===(old.audio||'')?(old.audioPlataforma||''):'',pdf,materialApresentacao:$('materialApresentacao').value,apresentacaoOriginal:arquivo,
   statusAudio:audio?'existente':id?'pendente':'sem-fonte',statusPdf:pdf?'existente':arquivo?'pendente':'sem-arquivo'};
+ if(semGravacaoConfirmada(p))delete p.duracao;
  if((old.youtubeId||'')!==p.youtubeId||(old.audio||'')!==p.audio)delete p.duracao;
  delete p.horario;
   if(!p.titulo){msg('Título obrigatório.','erro');return false;}
@@ -444,7 +462,7 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
 function statusVinculo(p){return situacaoVinculoAgenda(p,state.agendaDisponivel?state.agenda:null,state.dados.palestras);}
 function palestrasVisiveis(){
  const term=$('buscaP').value.trim().toLocaleLowerCase('pt-BR'),filtro=$('filtroP').value;
- return state.dados.palestras.filter(p=>(!state.eventoParaVincular||(!p.eventoId&&p.ativo!==false))&&(!somenteAtivas||p.ativo!==false)&&(!somentePendencias||materialPodeSerPendente(p,state.agendaDisponivel?state.agenda:null))&&(!term||(p.pid+' '+p.titulo).toLocaleLowerCase('pt-BR').includes(term))&&(filtro==='todos'||(filtro==='dataAproximada'&&p.dataAproximada===true)||(filtro==='vinculoProblema'&&['vinculoInvalido','divergenciaData'].includes(statusVinculo(p)))||(['comAgenda','semAgenda','online','possivelAgenda','divergenciaData','vinculoInvalido'].includes(filtro)&&statusVinculo(p)===filtro)||(filtro==='comVideo'&&!!p.youtubeId)||(filtro==='comAudio'&&!!p.audio)||(filtro==='comPdf'&&!!p.pdf)||(filtro==='semVideo'&&!p.youtubeId)||(filtro==='semAudio'&&!p.audio)||(filtro==='semPdf'&&!p.pdf)||(filtro==='pdfPendente'&&pdfPendente(p))||(filtro==='naoUtiliza'&&!p.pdf&&p.materialApresentacao==='nao-utiliza')||(filtro==='materialNaoInformado'&&!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado'))||(filtro==='ativas'&&p.ativo!==false)||(filtro==='inativas'&&p.ativo===false)))
+ return state.dados.palestras.filter(p=>(!state.eventoParaVincular||(!p.eventoId&&p.ativo!==false))&&(!somenteAtivas||p.ativo!==false)&&(!somentePendencias||materialPodeSerPendente(p,state.agendaDisponivel?state.agenda:null))&&(!term||(p.pid+' '+p.titulo).toLocaleLowerCase('pt-BR').includes(term))&&(filtro==='todos'||(filtro==='dataAproximada'&&p.dataAproximada===true)||(filtro==='vinculoProblema'&&['vinculoInvalido','divergenciaData'].includes(statusVinculo(p)))||(['comAgenda','semAgenda','online','possivelAgenda','divergenciaData','vinculoInvalido'].includes(filtro)&&statusVinculo(p)===filtro)||(filtro==='comVideo'&&!!p.youtubeId)||(filtro==='comAudio'&&!!p.audio)||(filtro==='comPdf'&&!!p.pdf)||(filtro==='naoGravadas'&&semGravacaoConfirmada(p))||(filtro==='semVideo'&&!semGravacaoConfirmada(p)&&!p.youtubeId)||(filtro==='semAudio'&&!semGravacaoConfirmada(p)&&!p.audio)||(filtro==='semPdf'&&!p.pdf)||(filtro==='pdfPendente'&&pdfPendente(p))||(filtro==='naoUtiliza'&&!p.pdf&&p.materialApresentacao==='nao-utiliza')||(filtro==='materialNaoInformado'&&!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado'))||(filtro==='ativas'&&p.ativo!==false)||(filtro==='inativas'&&p.ativo===false)))
  .sort((a,b)=>{const comparacao=(dataEfetivaPalestra(a)||'9999').localeCompare(dataEfetivaPalestra(b)||'9999')||a.pid.localeCompare(b.pid);return state.ordemDesc?-comparacao:comparacao;});
 }
 function mesclarMudancas(local,base,remoto){
@@ -548,7 +566,7 @@ function render(){$('excluirP').hidden=state.aba!=='editar'||!state.selecionado|
   const b=document.createElement('button');b.type='button';b.className='evento-selecionar';b.setAttribute('aria-label','Editar '+p.titulo);
   const n=document.createElement('span');n.className='evento-data';const strong=document.createElement('strong');strong.textContent=String(numerosOrdem.get(p.pid)??(i+1)).padStart(3,'0');const small=document.createElement('span');small.textContent='ORDEM';n.append(strong,small);
   const body=document.createElement('span');body.className='evento-corpo';const t=document.createElement('strong');t.textContent=tituloFraseAdmin(p.titulo);const meta=document.createElement('span');meta.textContent=fmtDataAgenda(dataEfetivaPalestra(p))+(p.dataAproximada?' · Data aproximada':'');const vinculo=document.createElement('span');const st=statusVinculo(p);vinculo.className='vinculo-agenda-status '+st;vinculo.textContent='● '+({comAgenda:'Vinculada à Agenda',online:'Produção exclusiva on-line',semAgenda:'Sem correspondência na Agenda',possivelAgenda:'Possível correspondência na Agenda',divergenciaData:'Divergência de data',vinculoInvalido:'Vínculo inválido',indisponivel:'Agenda indisponível'}[st]);
-  const flags=document.createElement('small');flags.textContent=`Vídeo ${p.youtubeId?'✓':'—'}   MP3 ${p.audio?'✓':'—'}   `;const indicador=document.createElement('span');const [simbolo,descricao,classe]=p.pdf?['✓','PDF disponível','disponivel']:p.materialApresentacao==='possui'?['!','Possui apresentação, PDF pendente','pendente']:p.materialApresentacao==='nao-utiliza'?['—','Não utiliza apresentação','sem']:['?','Material não informado','desconhecido'];indicador.textContent='PDF '+simbolo;indicador.title=descricao;indicador.setAttribute('aria-label',descricao);indicador.className='pdf-indicador pdf-'+classe;flags.append(indicador);body.append(t,meta,vinculo,flags);b.append(n,body);b.addEventListener('click',()=>selecionar(p.pid));
+  const flags=document.createElement('small');flags.textContent=semGravacaoConfirmada(p)?'Não foi gravada · ':`Vídeo ${p.youtubeId?'✓':'—'}   MP3 ${p.audio?'✓':'—'}   `;const indicador=document.createElement('span');const [simbolo,descricao,classe]=p.pdf?['✓','PDF disponível','disponivel']:p.materialApresentacao==='possui'?['!','Possui apresentação, PDF pendente','pendente']:p.materialApresentacao==='nao-utiliza'?['—','Não utiliza apresentação','sem']:['?','Material não informado','desconhecido'];indicador.textContent='PDF '+simbolo;indicador.title=descricao;indicador.setAttribute('aria-label',descricao);indicador.className='pdf-indicador pdf-'+classe;flags.append(indicador);body.append(t,meta,vinculo,flags);b.append(n,body);b.addEventListener('click',()=>selecionar(p.pid));
   const status=document.createElement('button');status.type='button';status.className='status-palestra '+(p.ativo===false?'status-palestra--inativa':'status-palestra--ativa');
   status.textContent=p.ativo===false?'● Inativa':'● Ativa';status.title=p.ativo===false?'Clique para reativar a palestra':'Clique para desativar a palestra e seus materiais';
   status.setAttribute('aria-label',status.title+': '+p.titulo);status.disabled=state.resolvendoEvento||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading;
@@ -735,7 +753,7 @@ function importar(items){if(!confirmarDescarte())return;const working=structured
  if(!p&&!item.data){problems.push(`Linha ${item.linha}: data obrigatória para novo registro`);continue;}
  if(!p&&!item.titulo){problems.push(`Linha ${item.linha}: título obrigatório para novo registro`);continue;}
  const isNew=!p;if(isNew){p={pid:'PAL-'+String(++next).padStart(4,'0'),titulo:tituloSemPontoFinal(item.titulo),serie:'temas',data:'',dataAproximada:true,youtubeId:'',audio:'',pdf:'',apresentacaoOriginal:'',statusAudio:'sem-fonte',statusPdf:'sem-arquivo',ativo:true};working.push(p);}
- if(item.titulo)p.titulo=tituloSemPontoFinal(item.titulo);if(item.data)p.data=item.data;if(y){p.youtubeId=y;if(!p.audio)p.statusAudio='pendente';}
+ if(item.titulo)p.titulo=tituloSemPontoFinal(item.titulo);if(item.data)p.data=item.data;if(y){p.situacaoGravacao='gravada';p.youtubeId=y;if(!p.audio)p.statusAudio='pendente';}
  if(material)p.materialApresentacao=material;if(serie)p.serie=serie;
  if(linkpdf){p.pdf=linkpdf;p.statusPdf='existente';}
  if(item.arquivo){p.apresentacaoOriginal=item.arquivo;if(!p.pdf)p.statusPdf='pendente';}
@@ -861,6 +879,6 @@ $('aplicarUrlsP').addEventListener('click',()=>{const urls=$('urlsP').value.spli
  // URLs novas precisam de título; gerar rascunho a partir do identificador, para revisão manual obrigatória.
  for(const it of items){const id=idYoutube(it.youtube);it.titulo=id?'Palestra a revisar — '+id:'';}
  importar(items);});
-window.addEventListener('beforeunload',e=>{if(state.resolvendoEvento||state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAcervo','semGravacao','semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().catch(()=>{}).then(carregar);consultarR2();
+window.addEventListener('beforeunload',e=>{if(state.resolvendoEvento||state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAcervo','semGravacao','naoGravadas','semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().catch(()=>{}).then(carregar);consultarR2();
 iniciarPdfCompartilhado();
 

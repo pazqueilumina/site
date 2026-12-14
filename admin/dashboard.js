@@ -352,7 +352,8 @@ function situacaoAcervo(rows){return rows?[rows.length,rows.filter(p=>p.youtubeI
 function renderPending(palestras,agenda,emails,locais,acervo){
  const host=clear('pendencias'),rows=[];
  if(palestras){
-  const elegiveis=palestras.filter(p=>materialPodeSerPendente(p,agenda));const missingAudio=elegiveis.filter(p=>!p.audio).length,missingVideo=elegiveis.filter(p=>!p.youtubeId).length;
+  const elegiveis=palestras.filter(p=>materialPodeSerPendente(p,agenda));const gravacoes=elegiveis.filter(p=>p.situacaoGravacao!=='nao-gravada');
+  const missingAudio=gravacoes.filter(p=>!p.audio).length,missingVideo=gravacoes.filter(p=>!p.youtubeId).length;
   const [, , , , pendentes, , naoInformados]=situacaoAcervo(elegiveis);
   if(naoInformados)rows.push([naoInformados+' '+(naoInformados===1?'palestra com material não informado':'palestras com material não informado'),'warn','/admin/palestras.html?filtro=materialNaoInformado&pendencia=1']);
   if(pendentes)rows.push([pendentes+' '+(pendentes===1?'palestra com PDF pendente':'palestras com PDF pendente'),'warn','/admin/palestras.html?filtro=pdfPendente&pendencia=1']);
