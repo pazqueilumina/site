@@ -755,10 +755,10 @@
       "duracao": "01:15:35",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0043-archive-d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0103-f88567130bc0768aac0bdd0e.pdf",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
+      "statusPdf": "existente",
       "ativo": true,
       "eventoId": "evt-0d4eff5b-81ad-47ba-b45e-f596ea026463",
       "situacaoAgenda": "vinculada",
@@ -774,7 +774,10 @@
           "sha1": "d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca",
           "data": "2026-12-01T02:17:46.936Z"
         }
-      ]
+      ],
+      "publicacoes": {
+        "pdf": "2026-12-14T22:22:20.554Z"
+      }
     },
     {
       "pid": "PAL-0044",
@@ -2271,9 +2274,9 @@
       "pid": "PAL-0083",
       "plataformaOnline": "",
       "publicacoes": {
+        "video": "2026-12-11T02:42:44.964Z",
         "audio": "2026-12-11T02:54:38.464Z",
-        "pdf": "2026-12-14T22:19:30.580Z",
-        "video": "2026-12-11T02:42:44.964Z"
+        "pdf": "2026-12-14T22:19:30.580Z"
       },
       "serie": "temas",
       "situacaoAgenda": "vinculada",
