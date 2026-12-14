@@ -13,9 +13,9 @@ function respond(body,status=200) {
 const safeCount = n => Number.isFinite(Number(n)) ? Math.max(0,Number(n)) : 0;
 const safeText = (value,max=160) => String(value||'').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[e-mail]').slice(0,max);
 const VALID_TABLES = new Set(['reminder_deliveries','monthly_deliveries','weekly_deliveries','email_worker_runs','pqi_comm_state','pqi_comm_attempts','pqi_mailtrap_attempts','subscription_welcome_deliveries']);
-async function tableExists(db,name) {
-  if(!VALID_TABLES.has(name)) throw Error('Tabela não permitida');
-  return !!(await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").bind(name).first());
+async function monitorTables(db) {
+ const result=await db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
+ return new Set(result.results.map(r=>r.name).filter(name=>VALID_TABLES.has(name)));
 }
 async function deliveryStats(db,table,start,end,now) {
   if(!VALID_TABLES.has(table) || table==='email_worker_runs') throw Error('Tabela inválida');
@@ -45,18 +45,18 @@ async function deliveryStats(db,table,start,end,now) {
     }))
   };
 }
-async function unifiedHistory(db,start,end,recentStart,now){
- if(!await tableExists(db,'pqi_comm_state')||!await tableExists(db,'pqi_comm_attempts'))return null;
+async function unifiedHistory(db,tables,start,end,recentStart,now){
+ if(!tables.has('pqi_comm_state')||!tables.has('pqi_comm_attempts'))return null;
  const state=await db.prepare('SELECT data FROM pqi_comm_state WHERE id=1').first();
  let cut;try{cut=JSON.parse(state?.data||'{}').installedAt;}catch{return null;}
  if(!cut||!Number.isFinite(Date.parse(cut)))return null;
  const sources=[];
  for(const [table,kind] of [['reminder_deliveries',"CASE WHEN event_id LIKE 'evt-teste-%' THEN 'test:'||reminder_type ELSE reminder_type END"],['monthly_deliveries',"CASE WHEN month_key LIKE 'test-%' THEN 'test:monthly' ELSE 'monthly' END"],['weekly_deliveries',"CASE WHEN week_key LIKE 'test-%' THEN 'test:weekly' ELSE 'weekly' END"]]){
-  if(await tableExists(db,table))sources.push({sql:"SELECT "+kind+" AS kind,status,updated_at AS at,last_error AS error FROM "+table+" WHERE updated_at<?",args:[cut]});
+  if(tables.has(table))sources.push({sql:"SELECT "+kind+" AS kind,status,updated_at AS at,last_error AS error FROM "+table+" WHERE updated_at<?",args:[cut]});
  }
- if(await tableExists(db,'subscription_welcome_deliveries'))sources.push({sql:"SELECT 'welcome' AS kind,CASE WHEN sent_at IS NOT NULL THEN 'sent' WHEN last_error IS NOT NULL THEN 'failed' ELSE 'pending' END AS status,COALESCE(sent_at,created_at) AS at,last_error AS error FROM subscription_welcome_deliveries WHERE COALESCE(sent_at,created_at)<?",args:[cut]});
+ if(tables.has('subscription_welcome_deliveries'))sources.push({sql:"SELECT 'welcome' AS kind,CASE WHEN sent_at IS NOT NULL THEN 'sent' WHEN last_error IS NOT NULL THEN 'failed' ELSE 'pending' END AS status,COALESCE(sent_at,created_at) AS at,last_error AS error FROM subscription_welcome_deliveries WHERE COALESCE(sent_at,created_at)<?",args:[cut]});
  sources.push({sql:"SELECT kind,status,at,error FROM pqi_comm_attempts WHERE at>=?",args:[cut]});
- if(await tableExists(db,'pqi_mailtrap_attempts'))sources.push({sql:"SELECT kind,CASE WHEN status='uncertain' THEN 'failed' ELSE status END AS status,at,error FROM pqi_mailtrap_attempts WHERE at>=?",args:[cut]});
+ if(tables.has('pqi_mailtrap_attempts'))sources.push({sql:"SELECT kind,CASE WHEN status='uncertain' THEN 'failed' ELSE status END AS status,at,error FROM pqi_mailtrap_attempts WHERE at>=?",args:[cut]});
  const union=sources.map(s=>s.sql).join(' UNION ALL '),args=sources.flatMap(s=>s.args);
  async function stats(a,b){const r=await db.prepare("WITH history AS ("+union+") SELECT COALESCE(SUM(CASE WHEN status='sent' AND kind NOT LIKE 'test:%' THEN 1 ELSE 0 END),0) AS realSent,COALESCE(SUM(CASE WHEN status='sent' AND kind LIKE 'test:%' THEN 1 ELSE 0 END),0) AS testSent,COALESCE(SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END),0) AS failed FROM history WHERE at>=? AND at<?").bind(...args,a,b).first();const list=await db.prepare("WITH history AS ("+union+") SELECT kind,status,at,error FROM history WHERE at>=? AND at<? AND status='failed' ORDER BY at DESC LIMIT 12").bind(...args,a,b).all();const labels={monthly:'Agenda mensal',weekly:'Agenda semanal','24h':'Lembrete de 24 horas','1h':'Lembrete de 1 hora',signup:'Confirmação de inscrição',cancel:'Confirmação de cancelamento',welcome:'Boas-vindas'};return {realSent:safeCount(r.realSent),testSent:safeCount(r.testSent),failed:safeCount(r.failed),failures:list.results.map(x=>({label:(x.kind.startsWith('test:')?'Teste · ':'')+(labels[x.kind.replace(/^test:/,'')]||safeText(x.kind)),at:x.at,error:safeText(x.error),status:'failed'}))};}
  return {annual:await stats(start,end),recent:await stats(recentStart,now)};
@@ -77,19 +77,27 @@ export async function onRequestGet({env,request}) {
   const start=new Date(Date.UTC(year,0,1,3)).toISOString();
   const end=new Date(Date.UTC(year+1,0,1,3)).toISOString();
   const nowIso=now.toISOString(),recentStart=new Date(now.getTime()-30*86400000).toISOString();
+  let stage='estrutura do banco';
   try {
-    const [hasReminder,hasMonthly,hasWeekly,hasRuns]=await Promise.all([
-      tableExists(db,'reminder_deliveries'),tableExists(db,'monthly_deliveries'),tableExists(db,'weekly_deliveries'),tableExists(db,'email_worker_runs')
-    ]);
+    const tables=await monitorTables(db);
+    const [hasReminder,hasMonthly,hasWeekly,hasRuns]=['reminder_deliveries','monthly_deliveries','weekly_deliveries','email_worker_runs'].map(name=>tables.has(name));
+    const stats=async (name,from,to)=>{
+      try{return await deliveryStats(db,name,from,to,nowIso);}
+      catch(error){
+        const label={reminder_deliveries:'lembretes',monthly_deliveries:'agenda mensal',weekly_deliveries:'agenda semanal'}[name];
+        throw Object.assign(new Error('Falha nas entregas'),{cause:error,monitorStage:label});
+      }
+    };
     if(!hasReminder) return respond({status:'incomplete',message:'Tabela de lembretes não encontrada no D1 vinculado. Confira o banco selecionado.'});
     const [reminder,monthly,weekly,recentReminder,recentMonthly,recentWeekly]=await Promise.all([
-      deliveryStats(db,'reminder_deliveries',start,end,nowIso),
-      hasMonthly?deliveryStats(db,'monthly_deliveries',start,end,nowIso):Promise.resolve(null),
-      hasWeekly?deliveryStats(db,'weekly_deliveries',start,end,nowIso):Promise.resolve(null),
-      deliveryStats(db,'reminder_deliveries',recentStart,nowIso,nowIso),
-      hasMonthly?deliveryStats(db,'monthly_deliveries',recentStart,nowIso,nowIso):Promise.resolve(null),
-      hasWeekly?deliveryStats(db,'weekly_deliveries',recentStart,nowIso,nowIso):Promise.resolve(null)
+      stats('reminder_deliveries',start,end),
+      hasMonthly?stats('monthly_deliveries',start,end):Promise.resolve(null),
+      hasWeekly?stats('weekly_deliveries',start,end):Promise.resolve(null),
+      stats('reminder_deliveries',recentStart,nowIso),
+      hasMonthly?stats('monthly_deliveries',recentStart,nowIso):Promise.resolve(null),
+      hasWeekly?stats('weekly_deliveries',recentStart,nowIso):Promise.resolve(null)
     ]);
+    stage='execuções do agendador';
     let runs=[];
     if(hasRuns) {
       const result=await db.prepare(`SELECT job,last_run_at,last_success_at,last_error_at,last_error
@@ -104,7 +112,8 @@ export async function onRequestGet({env,request}) {
     const executionErrors=runs.filter(r=>!!r.error);
     const failures=[...reminder.failures,...(monthly?.failures||[]),...(weekly?.failures||[])].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,12);
     const recentFailures=[...recentReminder.failures,...(recentMonthly?.failures||[]),...(recentWeekly?.failures||[])].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,12);
-    const unified=await unifiedHistory(db,start,end,recentStart,nowIso);
+    stage='histórico consolidado';
+    const unified=await unifiedHistory(db,tables,start,end,recentStart,nowIso);
     return respond({
       status:'ok',year,periodStart:start,periodEnd:end,
       deliveries:{
@@ -127,6 +136,12 @@ export async function onRequestGet({env,request}) {
     });
   } catch(e) {
     // Não retornar SQL nem detalhes internos ao navegador.
-    return respond({status:'error',message:'Não foi possível consultar o histórico de e-mails no D1.'},503);
+    const step=e?.monitorStage||stage;
+    const detail=String(e?.cause?.message||e?.message||'');
+    const reason=/no such (column|table)/i.test(detail)?'estrutura incompatível':
+      /quota|limit exceeded/i.test(detail)?'limite do banco':
+      /timeout|timed out/i.test(detail)?'tempo esgotado':'consulta indisponível';
+    console.error('Monitor de e-mails',step,reason);
+    return respond({status:'error',message:'Falha no monitor de e-mails ('+step+'): '+reason+'.'},503);
   }
 }
