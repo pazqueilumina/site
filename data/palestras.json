@@ -2663,11 +2663,15 @@
       "centroId": "cruzada-dos-militares-espiritas",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-utiliza",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0077-Fixacao-Mental.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "situacaoGravacao": "nao-gravada",
+      "publicacoes": {
+        "pdf": "2026-12-14T22:34:04.728Z"
+      }
     },
     {
       "pid": "PAL-0102",
