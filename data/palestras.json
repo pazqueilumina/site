@@ -2272,7 +2272,7 @@
       "audio": "https://audio.pazqueilumina.com.br/PAL-0083.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
-      "materialApresentacao": "possui",
+      "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
