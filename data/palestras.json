@@ -2692,24 +2692,27 @@
       "duracao": "00:55:44"
     },
     {
-      "pid": "PAL-0103",
-      "titulo": "O Fenômeno da Morte",
+      "apresentacaoOriginal": "",
       "ativo": true,
-      "eventoId": "evt-0007",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
-      "data": "2026-11-04",
-      "dataAproximada": false,
-      "youtubeId": "",
-      "serie": "temas",
-      "centroId": "",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
+      "centroId": "",
+      "data": "2026-11-04",
+      "dataAproximada": false,
+      "eventoId": "evt-0007",
       "materialApresentacao": "possui",
-      "apresentacaoOriginal": "",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0103-f88567130bc0768aac0bdd0e.pdf",
+      "pid": "PAL-0103",
+      "plataformaOnline": "",
+      "publicacoes": {
+        "pdf": "2026-12-14T22:02:34.081Z"
+      },
+      "serie": "temas",
+      "situacaoAgenda": "vinculada",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "titulo": "O Fenômeno da Morte",
+      "youtubeId": ""
     },
     {
       "pid": "PAL-0105",
