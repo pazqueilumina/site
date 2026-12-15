@@ -19,9 +19,27 @@ const rangeEnd=()=>{const end=new Date();end.setHours(23,59,59,999);if(isCustom(
 const rangeDays=()=>{const start=rangeStart(),end=rangeEnd();if(end<start)return 0;const utc=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((utc(end)-utc(start))/86400000)+1;};
 const inRange=s=>{const d=isoToDate(s);return !!d&&d>=rangeStart()&&d<=rangeEnd();};
 let current={p:null,a:null,l:null,activities:null,audience:null,visitsTrend:null,emails:null,shorts:null};
-let audienceSerial=0,trendSerial=0,subscriberSerial=0;
+let falhasGerais=[];
 function notice(msg){$('avisoTexto').textContent=msg;$('aviso').hidden=false;}
-async function read(url){const r=await fetch(url,{credentials:'same-origin',cache:'no-store'});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.erro||(url.startsWith('/api/admin/email-status?')&&data.status==='error'&&data.message)||'HTTP '+r.status);return data;}
+const avisoSessao='Sessão expirada ou acesso indisponível. Entre novamente.';
+async function read(url,signal){
+ const r=await fetch(url,{credentials:'same-origin',cache:'no-store',signal});
+ if(r.status===401||r.status===403||r.headers.get('content-type')?.includes('text/html'))throw Error(avisoSessao);
+ const data=await r.json().catch(()=>null);
+ if(!r.ok)throw Error(data?.erro||(url.startsWith('/api/admin/email-status?')&&data?.message)||'HTTP '+r.status);
+ if(data?.status==='error'||data?.status==='erro')throw Error(data.message||data.erro||'Consulta indisponível.');
+ const formato={
+  '/api/admin/palestras':d=>Array.isArray(d.dados?.palestras),
+  '/api/admin/agenda':d=>Array.isArray(d.agenda),
+  '/api/admin/locais':d=>Array.isArray(d.locais),
+  '/api/admin/atividade':d=>Array.isArray(d.commits),
+  '/api/admin/email-status':d=>d.status==='ok'?!!d.deliveries:typeof d.status==='string',
+  '/data/shorts.json':d=>Array.isArray(d.shorts)
+ }[url.split('?')[0]];
+ if(!data||typeof data!=='object'||!(formato?formato(data):typeof data.status==='string'))
+  throw Error('Resposta inválida. Atualize a página e confira sua sessão.');
+ return data;
+}
 function drawChart(palestras){const host=clear('chartAcervo');if(!palestras){host.append(txt('p','Dados do acervo indisponíveis.','empty-text'));return;}
  const period=rangeDays(),start=rangeStart(),series=[];const buckets=isYear()?12:Math.min(Math.max(period,2),14);const total=palestras.length;
  if(!period){host.append(txt("p","O período selecionado ainda não começou.","empty-text"));return;}
@@ -122,17 +140,17 @@ function renderAudience(){
  set('sAcessos',loading?'Consultando Cloudflare…':pending?'Aguardando configuração':limited?'Período indisponível':'Consulta indisponível');
  host.append(txt('p',loading?'Consultando estatísticas de audiência…':data.mensagem||data.erro||'Estatísticas indisponíveis.','countries-message'));
 }
-async function loadAudience(){
- const serial=++audienceSerial,start=rangeStart(),end=rangeEnd();
+async function loadAudience(signal){
+ const start=rangeStart(),end=rangeEnd();
  if(end<start){current.audience={status:'limite_periodo',mensagem:'O período selecionado ainda não começou.'};renderAudience();return true;}
  const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  current.audience={status:'carregando'};renderAudience();
  try{
-  const data=await read('/api/admin/audiencia?inicio='+localDate(start)+'&fim='+localDate(end));
-  if(serial!==audienceSerial)return true;
+  const data=await read('/api/admin/audiencia?inicio='+localDate(start)+'&fim='+localDate(end),signal);
+  if(signal.aborted)return true;
   current.audience=data;renderAudience();return true;
  }catch(err){
-  if(serial!==audienceSerial)return false;
+  if(signal.aborted)return true;
   current.audience={status:'erro',erro:err.message};renderAudience();return false;
  }
 }
@@ -203,17 +221,17 @@ function renderVisitsTrend(){
  });
  host.append(svg);
 }
-async function loadVisitsTrend(){
- const serial=++trendSerial,start=rangeStart(),end=rangeEnd();
+async function loadVisitsTrend(signal){
+ const start=rangeStart(),end=rangeEnd();
  if(end<start){current.visitsTrend={status:'limite_periodo',mensagem:'O período selecionado ainda não começou.'};renderVisitsTrend();return true;}
  const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  current.visitsTrend={status:'carregando'};renderVisitsTrend();
  try{
-  const data=await read('/api/admin/evolucao-visitas?inicio='+localDate(start)+'&fim='+localDate(end));
-  if(serial!==trendSerial)return true;
+  const data=await read('/api/admin/evolucao-visitas?inicio='+localDate(start)+'&fim='+localDate(end),signal);
+  if(signal.aborted)return true;
   current.visitsTrend=data;renderVisitsTrend();return true;
  }catch(err){
-  if(serial!==trendSerial)return false;
+  if(signal.aborted)return true;
   current.visitsTrend={status:'erro',erro:err.message};renderVisitsTrend();return false;
  }
 }
@@ -425,18 +443,17 @@ function subscriberStatsUrl(){
  return '/api/admin/inscritos?stats=1'+selection
   +'&from='+encodeURIComponent(dateKey(rangeStart()))+'&to='+encodeURIComponent(dateKey(rangeEnd()));
 }
-async function loadSubscriberStats(){
- const serial=++subscriberSerial;
+async function loadSubscriberStats(signal){
  try{
-  const data=await read(subscriberStatsUrl());
-  if(serial!==subscriberSerial)return true;
-  if(data?.status!=='ok'||!data.monthly)throw Error(data?.message||'Dados mensais indisponíveis.');
+  const data=await read(subscriberStatsUrl(),signal);
+  if(signal.aborted)return true;
+  if(data?.status!=='ok'||!data.monthly||!data.summary)throw Error(data?.message||'Dados mensais indisponíveis.');
   current.subscribers=data;renderSubscriberSummary(data);
   const palestras=Array.isArray(current.p?.dados?.palestras)?current.p.dados.palestras.filter(p=>p.ativo!==false):null;
   const shorts=Array.isArray(current.shorts?.shorts)?current.shorts.shorts.filter(s=>s.ativo!==false):null;
   renderSummary(palestras,shorts);return true;
  }catch(error){
-  if(serial!==subscriberSerial)return true;
+  if(signal.aborted)return true;
   current.subscribers={status:'error',message:error.message};renderSubscriberSummary(current.subscribers);
   const palestras=Array.isArray(current.p?.dados?.palestras)?current.p.dados.palestras.filter(p=>p.ativo!==false):null;
   const shorts=Array.isArray(current.shorts?.shorts)?current.shorts.shorts.filter(s=>s.ativo!==false):null;
@@ -445,7 +462,7 @@ async function loadSubscriberStats(){
 }
 function renderEmailStatus(data){
  const toggle=$('emailFailed'),panel=$('emailFailuresPanel'),info=$('emailMonitorInfo');
- const healthy=data?.status==='ok';
+ const healthy=data?.status==='ok'&&!!data.deliveries;
  set('emailSent',healthy&&!data.historyUnavailable?nf(data.deliveries.realSent??data.deliveries.sent):'—');set('emailTestSent',healthy&&data.deliveries.testSent!=null?nf(data.deliveries.testSent):'—');
  set('emailExecutionErrors',healthy&&data.monitor?.installed?nf(data.monitor.executionErrors):'—');
  set('emailLastRun',healthy?emailDate(data.monitor?.lastRunAt):'—');
@@ -526,29 +543,60 @@ function refreshState(state){
  set('refreshLabel',state==='loading'?'Atualizando…':state==='success'?'Atualizado':state==='error'?'Atualização parcial':'Atualizar');
  set('refreshFeedback',state==='loading'?'Atualizando dados do dashboard.':state==='success'?'Dados atualizados com sucesso.':state==='error'?'Alguns dados não puderam ser atualizados.':'');
 }
+// Cada período substitui o anterior, inclusive durante uma atualização completa.
+let periodController,periodTask;
+function consultarPeriodo(delay=0){
+ periodController?.abort();
+ periodController=new AbortController();
+ const {signal}=periodController;
+ current.audience=current.visitsTrend=current.subscribers=null;
+ periodTask=(async()=>{
+  if(delay)await new Promise(resolve=>{
+   const timer=setTimeout(resolve,delay);
+   signal.addEventListener('abort',()=>{clearTimeout(timer);resolve();},{once:true});
+  });
+  if(signal.aborted)return [];
+  const [audience,trend,subscribers]=await Promise.all([
+   loadAudience(signal),loadVisitsTrend(signal),loadSubscriberStats(signal)
+  ]);
+  if(signal.aborted)return [];
+  const errors=[];
+  if(!audience)errors.push('Audiência: '+(current.audience?.erro||'consulta indisponível'));
+  if(!trend)errors.push('Evolução das visitas: '+(current.visitsTrend?.erro||'consulta indisponível'));
+  if(!subscribers)errors.push('Inscrições: '+(current.subscribers?.message||'consulta indisponível'));
+  return errors;
+ })().catch(err=>[err.message]);
+ return periodTask;
+}
+function avisarFalhas(errors){
+ notice(errors.some(m=>m.includes(avisoSessao))?avisoSessao:'Alguns dados não foram carregados: '+errors.join(' · '));
+ refreshState('error');
+}
 async function update(){
  const button=$('atualizar');if(button.disabled)return;
  if(refreshTimer){clearTimeout(refreshTimer);refreshTimer=null;}
  button.disabled=true;refreshState('loading');$('dashMainContent').classList.add('is-updating');
  const urls=['/api/admin/palestras','/api/admin/agenda','/api/admin/locais','/api/admin/atividade','/api/admin/email-status?year='+encodeURIComponent($('emailYear').value),'/data/shorts.json'];
  try{
-  const results=await Promise.allSettled(urls.map(read));
+  const base=Promise.allSettled(urls.map(url=>read(url)));
+  consultarPeriodo();
+  const results=await base;
   ['p','a','l','activities','emails','shorts'].forEach((key,i)=>{current[key]=results[i].status==='fulfilled'?results[i].value:null;});
   if(typeof DADOS!=='undefined')DADOS.shorts=results[5].status==='fulfilled'&&Array.isArray(results[5].value.shorts)?results[5].value.shorts.filter(s=>s.ativo!==false):[];
   const errors=results.map((r,i)=>r.status==='rejected'?['Acervo','Agenda','Locais','Atividades','E-mails','Shorts'][i]+': '+r.reason.message:null).filter(Boolean);
   render();
-  const [audienceOk,trendOk,subscriberOk]=await Promise.all([loadAudience(),loadVisitsTrend(),loadSubscriberStats()]);
-  if(!audienceOk)errors.push('Audiência: '+(current.audience?.erro||'consulta indisponível'));
-  if(!trendOk)errors.push('Evolução das visitas: '+(current.visitsTrend?.erro||'consulta indisponível'));
-   if(!subscriberOk)errors.push('Inscrições: '+(current.subscribers?.message||'consulta indisponível'));
-  if(errors.length){notice('Alguns dados não foram carregados: '+errors.join(' · '));refreshState('error');}
+  let task,periodErrors;
+  do{task=periodTask;periodErrors=await task;}while(task!==periodTask);
+  falhasGerais=errors.slice();
+  errors.push(...periodErrors);
+  if(errors.length)avisarFalhas(errors);
   else{
    $('aviso').hidden=true;
    set('lastUpdate',new Date().toLocaleString('pt-BR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}));
    refreshState('success');
    $('dashMainContent').classList.add('is-fresh');
   }
- }catch(err){notice('Não foi possível atualizar o painel: '+err.message);refreshState('error');}
+ }catch(err){falhasGerais=[err.message];avisarFalhas(falhasGerais);}
  finally{
   button.disabled=false;$('dashMainContent').classList.remove('is-updating');
   refreshTimer=setTimeout(()=>{refreshState('idle');$('dashMainContent').classList.remove('is-fresh');refreshTimer=null;},2400);
@@ -575,7 +623,15 @@ function adminPeriodUI(){
  $('customRangePanel').hidden=!isCustom();
 }
 function adminClosePicker(){$('adminPeriodPicker').hidden=true;$('adminPeriodLabel').setAttribute('aria-expanded','false');}
-function adminRefreshPeriod(){current.subscribers=null;render();loadAudience();loadVisitsTrend();loadSubscriberStats();}
+async function adminRefreshPeriod(){
+ const task=consultarPeriodo(250);
+ render();
+ const errors=await task;
+ if(task!==periodTask||$('atualizar').disabled)return;
+ const todas=falhasGerais.concat(errors);
+ if(todas.length)avisarFalhas(todas);
+ else{$('aviso').hidden=true;refreshState('idle');}
+}
 function adminSelectMode(mode){periodMode=mode;adminPickerYear=appliedYear;adminClosePicker();$('periodoErro').hidden=true;adminPeriodUI();adminRefreshPeriod();}
 function adminChangePeriod(step){
  if(isYear())appliedYear+=step;

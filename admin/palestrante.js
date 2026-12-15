@@ -1037,33 +1037,44 @@ function history(items){
  }
  if(items.length>120){const tr=el('tr'),td=el('td','Exibindo as 120 palestras mais recentes.');td.colSpan=5;tr.append(td);host.append(tr);}
 }
+let dadosCarregados=false;
 function render(){
- if(error)return;
+ if(!dadosCarregados)return;
  const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(items,'serie')));const peak=countBy(items.filter(p=>p.when),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' neste mês':'Sem palestras no período');
  chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
  centreRanking();donut(items);
  renderJourneys();renderModalidades(items);annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
- set('siteStatus','Dados atualizados');
+ set('siteStatus',error?'Dados da última atualização':'Dados atualizados');
 }
 async function load(){
  const button=$('atualizar');if(button.disabled)return;button.disabled=true;button.classList.add('is-loading');set('refreshLabel','Atualizando…');set('refreshFeedback','Atualizando dados do palestrante.');
  try{
-  const [p,l,a]=await Promise.all(['/api/admin/palestras','/api/admin/locais','/api/admin/agenda'].map(async url=>{const r=await fetch(url,{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}));
+  const [p,l,a]=await Promise.all(['/api/admin/palestras','/api/admin/locais','/api/admin/agenda'].map(async url=>{
+   const r=await fetch(url,{credentials:'same-origin',cache:'no-store'});
+   if(r.status===401||r.status===403||r.headers.get('content-type')?.includes('text/html'))throw Error('Sessão expirada ou acesso indisponível. Entre novamente.');
+   if(!r.ok)throw Error('HTTP '+r.status);
+   return r.json().catch(()=>{throw Error('Resposta inválida. Confira sua sessão.');});
+  }));
   if(!Array.isArray(p?.dados?.palestras)||!Array.isArray(l?.locais)||!Array.isArray(a?.agenda))throw Error('Formato de dados inesperado');
+  const ativos=p.dados.palestras.filter(p=>p.ativo!==false);
+  const incompletas=ativos.some(p=>p.youtubeId&&!naoGravada(p)&&duration(p.duracao)===null);
+  const publicados=incompletas ? await fetch('/data/palestras.json',{cache:'no-store'})
+   .then(r=>r.ok?r.json():null).then(d=>Array.isArray(d?.palestras)?d.palestras:[]).catch(()=>[]) : [];
+  const acervo=incompletas?integrarDuracoesAcervo(ativos,publicados):ativos;
   places=new Map(l.locais.map(x=>[x.id,x.nome]));
   placeDetails=new Map(l.locais.map(x=>[x.id,x]));
   agendaEvents=a.agenda.filter(x=>date(x.data)&&x.horario&&x.titulo&&x.local).sort((x,y)=>x.data.localeCompare(y.data)||x.horario.localeCompare(y.horario));
-  const publicados=await fetch('/data/palestras.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>Array.isArray(d?.palestras)?d.palestras:[]).catch(()=>[]);
-  const acervo=integrarDuracoesAcervo(p.dados.palestras.filter(p=>p.ativo!==false),publicados);
   const merged=consolidarAtividades(acervo,agendaEvents,journeyBrazilNow());
   records=merged.records;materials=merged.materials;
   // Preservar os tiles já carregados; coordenadas antigas são revalidadas pelo cadastro.
   journeyMapGeneration++;journeyMapRenderVersion++;
   journeyRoutingError='';journeyRouteFailures.clear();journeyMapPoints.clear();journeyMapIssues.clear();journeyMapSignature='';journeyMapTilesUnavailable=false;
   journeyMapBusy=false;
-  error=null;render();
+  error=null;dadosCarregados=true;render();
   $('aviso').hidden=true;set('lastUpdate',shortDate(new Date())+' '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));set('refreshLabel','Atualizado');set('refreshFeedback','Dados atualizados.');
- }catch(e){error=e;setNotice('Não foi possível carregar as palestras: '+e.message);set('siteStatus','Falha na conexão');set('refreshLabel','Falha ao atualizar');set('refreshFeedback','Falha ao atualizar os dados.');}
+ }catch(e){error=e;
+  setNotice('Falha ao atualizar. '+e.message+(dadosCarregados?' Indicadores calculados com os dados de '+$('lastUpdate').textContent+'.':''));
+  set('siteStatus',dadosCarregados?'Dados da última atualização':'Falha na conexão');set('refreshLabel','Falha ao atualizar');set('refreshFeedback','Falha ao atualizar os dados.');}
  finally{button.disabled=false;button.classList.remove('is-loading');setTimeout(()=>{if(!button.disabled)set('refreshLabel','Atualizar');},1800);}
 }
 const reportConfig=window.PazRelatorio?.config()||null;
