@@ -345,7 +345,7 @@ function renderizarSidebar() {
 
   document.getElementById("sidebar").innerHTML =
     '<a class="logo-bloco" href="index.html" aria-label="' + escapar(DADOS.site.nome) + ' — Início">' +
-    '<img class="logo-img" src="img/logo-menu.png" alt="' + escapar(DADOS.site.nome + " — " + DADOS.site.tagline) + '">' +
+    '<img class="logo-img" src="img/logo-menu-435.webp" width="435" height="565" alt="' + escapar(DADOS.site.nome + " — " + DADOS.site.tagline) + '">' +
     "</a>" +
     '<ul class="menu">' + itens + "</ul>" +
     '<div class="citacao-menu"><p>“' + escapar(DADOS.citacaoMenu.texto) +
@@ -354,23 +354,32 @@ function renderizarSidebar() {
 
 function renderizarTopbar() {
   document.getElementById("topbar").innerHTML =
-    '<button class="btn-menu-mobile" id="btnMenu" aria-label="Abrir menu">' + icone("menu") + "</button>" +
+    '<button class="btn-menu-mobile" id="btnMenu" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">' + icone("menu") + "</button>" +
     '<div class="busca">' + icone("busca") +
     '<input type="search" id="campoBusca" placeholder="Buscar apresentações, temas, autores, eventos..." aria-label="Buscar"></div>';
 
   const btn = document.getElementById("btnMenu");
   const sidebar = document.getElementById("sidebar");
   const overlay = document.getElementById("overlayMenu");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      sidebar.classList.toggle("aberta");
-      overlay.classList.toggle("visivel", sidebar.classList.contains("aberta"));
-    });
-    overlay.addEventListener("click", () => {
-      sidebar.classList.remove("aberta");
-      overlay.classList.remove("visivel");
-    });
+  const mobile = window.matchMedia("(max-width: 880px)");
+  function mostrarMenu(abrir) {
+    const aberto = mobile.matches && abrir;
+    const estavaAberto = sidebar.classList.contains("aberta");
+    sidebar.classList.toggle("aberta", aberto);
+    overlay.classList.toggle("visivel", aberto);
+    sidebar.inert = mobile.matches && !aberto;
+    btn.setAttribute("aria-expanded", String(aberto));
+    btn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    if (aberto) sidebar.querySelector(".menu a.ativo, .menu a[aria-current]")?.focus({preventScroll:true});
+    else if (estavaAberto && mobile.matches) btn.focus({preventScroll:true});
   }
+  mostrarMenu(false);
+  mobile.addEventListener("change", () => mostrarMenu(false));
+  btn.addEventListener("click", () => mostrarMenu(!sidebar.classList.contains("aberta")));
+  overlay.addEventListener("click", () => mostrarMenu(false));
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && sidebar.classList.contains("aberta")) mostrarMenu(false);
+  });
 }
 
 /* ---------------- COMPONENTES REUTILIZÁVEIS ---------------- */
@@ -558,7 +567,7 @@ function itemAgenda(evento, compacto) {
         iconeInicio + '<span class="agenda-local-texto">' + nomeLocal + '</span>' + icone(tipo ? 'video' : 'externo') + '</a>'
       : iconeInicio + '<span class="agenda-local-texto">' + nomeLocal + '</span>';
     return (
-      '<article class="item-agenda' + classeHoje + '">' +
+      '<article class="item-agenda' + classeHoje + '" data-evento="' + escapar(evento.id || "") + '">' +
       '<div class="agenda-data"><div class="agenda-dia">' + bloco.dia + '</div><div class="agenda-mes">' + bloco.mes + '</div><div class="agenda-hora">' + escapar(hora) + '</div></div>' +
       '<div class="agenda-info">' + etiquetaHoje + '<h3>' + escapar(nomePlataformaVisivel(tituloFraseApresentacao(evento.titulo))) + '</h3>' +
       '<div class="agenda-detalhes"><span class="agenda-campo">' + local + '</span></div></div></article>'
@@ -578,7 +587,7 @@ function itemAgenda(evento, compacto) {
       ? '<div class="agenda-linha"><a class="agenda-endereco" href="' + escapar(linkDireto) + '" target="_blank" rel="noopener noreferrer" title="Abrir evento">' + icone('video') + (online ? 'Assistir transmissão' : 'Abrir evento') + icone('externo') + '</a></div>'
       : '';
   return (
-    '<article class="item-agenda' + classeHoje + '">' +
+    '<article class="item-agenda' + classeHoje + '" data-evento="' + escapar(evento.id || "") + '">' +
     '<div class="agenda-data"><div class="agenda-dia">' + bloco.dia + '</div><div class="agenda-mes">' + bloco.mes + '</div><div class="agenda-hora">' + escapar(hora) + '</div></div>' +
     '<div class="agenda-info">' + etiquetaHoje + '<h3>' + escapar(nomePlataformaVisivel(tituloFraseApresentacao(evento.titulo))) + '</h3>' +
     '<div class="agenda-linha"><span class="agenda-centro">' + escapar(nomePlataformaVisivel(cadastroDoEventoAgenda(evento)?.nome || evento.local)) + '</span></div>' +
@@ -698,7 +707,7 @@ function renderizarInicio() {
     }
     if (!html) {
       html = '<div class="vazio" style="grid-column:1/-1">Nada encontrado para “' + escapar(termo) + '”.<br><br>' +
-        '<a class="botao-acao" href="agenda.html?q=' + encodeURIComponent(termo) + '">Procurar na Agenda</a></div>';
+        '<a class="botao-acao" href="agenda.html?buscaAgenda=' + encodeURIComponent(termo) + '">Procurar na Agenda</a></div>';
     }
     alvo.innerHTML = html;
   };
@@ -1158,6 +1167,7 @@ function renderizarAgenda() {
   }
   function atualizarUrl() {
     const url = new URL(location.href);
+    url.searchParams.delete('evento');
     const centroId = centroSelecionado();
     if (centroId) {
       url.searchParams.set('centro',centroId);
@@ -1181,11 +1191,22 @@ function renderizarAgenda() {
     const centroId = centroSelecionado();
     if (!centroId) return;
     url.searchParams.set('centro',centroId);
+    url.searchParams.delete('evento');
     url.searchParams.delete('buscaCentro');url.searchParams.delete('periodo');url.searchParams.delete('buscaAgenda');url.searchParams.delete('q');
     try{await navigator.clipboard.writeText(url.toString());const botao=document.getElementById('compartilharCentroAgenda');botao.textContent='Link copiado!';setTimeout(()=>{botao.textContent='Copiar link do Centro';},2000);}
     catch{window.prompt('Copie o link do Centro:',url.toString());}
   });
   pintar('');
+  const eventoId = parametros.get('evento');
+  if (eventoId) {
+    const item = Array.from(principal.querySelectorAll('[data-evento]'))
+      .find(el => el.dataset.evento === eventoId);
+    if (item) {
+      item.tabIndex = -1;
+      item.focus({preventScroll:true});
+      item.scrollIntoView({block:'center', behavior:'instant'});
+    }
+  }
   window.__filtroLista = pintar;
   ativarConviteInscricaoAgenda();
 }
@@ -1276,7 +1297,7 @@ function montarResultadosGlobais(termo) {
   });
   (DADOS.agenda || []).forEach((e) => {
     if (corresponde(e.titulo, e.local, e.endereco, e.horario, e.data))
-      itens.push({ tipo: "Agenda", titulo: formatarTituloSite(e.titulo), detalhe: [e.data, e.horario, e.local].filter(Boolean).join(" · "), url: "agenda.html?q=" + encodeURIComponent(termo) });
+      itens.push({ tipo: "Agenda", titulo: formatarTituloSite(e.titulo), detalhe: [e.data, e.horario, e.local].filter(Boolean).join(" · "), url: e.id ? "agenda.html?evento=" + encodeURIComponent(e.id) : "agenda.html?buscaAgenda=" + encodeURIComponent(e.titulo) });
   });
   if (DADOS.livro && corresponde(DADOS.livro.titulo, DADOS.livro.autor, (DADOS.livro.texto || []).join(" ")))
     itens.push({ tipo: "Livro", titulo: DADOS.livro.titulo, url: "livro.html" });
@@ -1416,27 +1437,30 @@ function configurarAnalytics() {
 /* ---------------- INICIALIZAÇÃO ---------------- */
 
 document.addEventListener("DOMContentLoaded", async () => {
-  // Sem o catálogo atualizado não exibir dados legados que poderiam incluir palestras desativadas.
-  DADOS.videos = [];
-  try {
-    const res = await fetch("/data/palestras.json", {cache:"no-cache"});
-    if (res.ok) {
-      const catalogo = await res.json();
-      if (Array.isArray(catalogo.palestras)) {
-        DADOS.videos = catalogo.palestras.filter(p => p.ativo !== false && p.youtubeId).map(p => {
-          const evento = p.eventoId ? (DADOS.agenda || []).find(e => e.id === p.eventoId) : null;
-          return {
-            id:p.youtubeId, pid:p.pid, t:p.titulo, d:evento?.data || p.data, s:p.serie || "temas",
-            dur:p.duracao || "", audio:p.audio || "", audioPlataforma:p.audioPlataforma || "",
-            slides:p.pdf || "", centroId:evento?.localId || p.centroId || "", centroNomeAgenda:evento?.local || ""
-          };
-        });
+  async function carregarPalestras() {
+    // Sem o catálogo atualizado não exibir dados legados que poderiam incluir palestras desativadas.
+    DADOS.videos = [];
+    try {
+      const res = await fetch("/data/palestras.json", {cache:"no-cache"});
+      if (res.ok) {
+        const catalogo = await res.json();
+        if (Array.isArray(catalogo.palestras)) {
+          DADOS.videos = catalogo.palestras.filter(p => p.ativo !== false && p.youtubeId).map(p => {
+            const evento = p.eventoId ? (DADOS.agenda || []).find(e => e.id === p.eventoId) : null;
+            return {
+              id:p.youtubeId, pid:p.pid, t:p.titulo, d:evento?.data || p.data, s:p.serie || "temas",
+              dur:p.duracao || "", audio:p.audio || "", audioPlataforma:p.audioPlataforma || "",
+              slides:p.pdf || "", centroId:evento?.localId || p.centroId || "", centroNomeAgenda:evento?.local || ""
+            };
+          });
+        }
       }
-    }
-  } catch(e) { console.warn("Cadastro público indisponível; acervo oculto até a atualização."); }
-  // Os Shorts têm cadastro próprio; não usar cópia antiga ao falhar a consulta.
-  DADOS.shorts = [];
-  { // Shorts também alimentam a busca global de todas as páginas.
+    } catch(e) { console.warn("Cadastro público indisponível; acervo oculto até a atualização."); }
+  }
+
+  async function carregarShorts() {
+    // Os Shorts também alimentam a busca global.
+    DADOS.shorts = [];
     try {
       const res = await fetch('/data/shorts.json', {cache:'no-cache'});
       if (!res.ok) throw new Error('HTTP '+res.status);
@@ -1448,10 +1472,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         .map(s => ({id:s.youtubeId,sid:s.sid,t:s.titulo}));
     } catch (e) { console.warn('Cadastro de Shorts indisponível:', e); }
   }
+
+  async function carregarLocais() {
+    try {
+      const res = await fetch('/data/locais.json', {cache:'no-cache'});
+      if (res.ok) {
+        const dados = await res.json();
+        if (Array.isArray(dados.locais)) CADASTRO_LOCAIS_AGENDA = dados.locais;
+      }
+    } catch (e) { console.warn('Cadastro público de locais indisponível; usando nomes da agenda.'); }
+  }
+
+  const pagina = document.body.dataset.page;
+  const consultas = [carregarPalestras(), carregarShorts()];
+  if (['agenda', 'inicio', 'apresentacoes'].includes(pagina)) consultas.push(carregarLocais());
+  await Promise.all(consultas);
   renderizarSidebar();
   renderizarTopbar();
 
-  const pagina = document.body.dataset.page;
   const renderizadores = {
     inicio: renderizarInicio,
     apresentacoes: renderizarApresentacoes,
@@ -1463,10 +1501,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     sobre: renderizarSobre,
     contato: renderizarContato
   };
-  if (pagina === 'agenda' || pagina === 'inicio' || pagina === 'apresentacoes') {
-    try { const r = await fetch('/data/locais.json', {cache:'no-cache'}); if (r.ok) { const d=await r.json(); if(Array.isArray(d.locais)) CADASTRO_LOCAIS_AGENDA=d.locais; } }
-    catch(e) { console.warn('Cadastro público de locais indisponível; usando nomes da agenda.'); }
-  }
   (renderizadores[pagina] || renderizarInicio)();
 
   configurarBuscaGlobalAcervo();

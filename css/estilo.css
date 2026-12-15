@@ -1730,3 +1730,8 @@ body[data-page="sobre"] .sobre-perfil .sobre-frase-final{clear:both;font-family:
 @media(max-width:1150px){body[data-page="sobre"] .sobre-perfil{padding:24px}body[data-page="sobre"] .sobre-grade{gap:18px}}
 @media(max-width:950px){body[data-page="sobre"] .sobre-grade{grid-template-columns:1fr;max-width:780px}}
 @media(max-width:480px){body[data-page="sobre"] .sobre-perfil{padding:20px}body[data-page="sobre"] .sobre-perfil .sobre-foto{width:36%;margin-left:14px}body[data-page="sobre"] .sobre-perfil .sobre-frase-final{font-size:16px}}
+
+.item-agenda[data-evento]:focus {
+  outline: 3px solid #DFC38A;
+  outline-offset: 3px;
+}
