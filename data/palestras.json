@@ -625,7 +625,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "situacaoGravacao": "gravada"
     },
     {
       "pid": "PAL-0063",
