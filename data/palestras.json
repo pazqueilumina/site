@@ -2449,25 +2449,28 @@
       "duracao": "01:03:25"
     },
     {
-      "pid": "PAL-0091",
-      "titulo": "A Lei do Progresso",
+      "apresentacaoOriginal": "",
       "ativo": true,
-      "eventoId": "evt-128bf89c-61e7-42cd-b6ee-7a7cd52259f7",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
-      "data": "2026-09-02",
-      "dataAproximada": false,
-      "youtubeId": "",
-      "serie": "temas",
-      "centroId": "associacao-espirita-uniao-fraterna",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-utiliza",
-      "apresentacaoOriginal": "",
+      "centroId": "associacao-espirita-uniao-fraterna",
+      "data": "2026-09-02",
+      "dataAproximada": false,
+      "eventoId": "evt-128bf89c-61e7-42cd-b6ee-7a7cd52259f7",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0091-d6d1624b47893587885b318f.pdf",
+      "pid": "PAL-0091",
+      "plataformaOnline": "",
+      "publicacoes": {
+        "pdf": "2026-12-16T18:12:36.882Z"
+      },
+      "serie": "temas",
+      "situacaoAgenda": "vinculada",
+      "situacaoGravacao": "nao-gravada",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo",
-      "situacaoGravacao": "nao-gravada"
+      "statusPdf": "existente",
+      "titulo": "A Lei do Progresso",
+      "youtubeId": ""
     },
     {
       "pid": "PAL-0092",
