@@ -2306,7 +2306,8 @@
       "statusPdf": "existente",
       "publicacoes": {
         "pdf": "2026-12-12T01:56:31.217Z"
-      }
+      },
+      "situacaoGravacao": "nao-gravada"
     },
     {
       "pid": "PAL-0085",
