@@ -2803,17 +2803,15 @@
       "situacaoGravacao": "gravada",
       "serie": "temas",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0107.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "duracao": "01:00:28",
-      "publicacoes": {
-        "video": "2026-12-16T02:39:24.472Z"
-      }
+      "publicacoes": {"audio":"2026-12-16T03:19:52.183Z","video":"2026-12-16T02:39:24.472Z"}
     },
     {
       "pid": "PAL-0108",
