@@ -2816,9 +2816,9 @@
       "pid": "PAL-0107",
       "plataformaOnline": "",
       "publicacoes": {
+        "video": "2026-12-16T02:39:24.472Z",
         "audio": "2026-12-16T03:19:52.183Z",
-        "pdf": "2026-12-16T18:14:00.143Z",
-        "video": "2026-12-16T02:39:24.472Z"
+        "pdf": "2026-12-16T18:14:00.143Z"
       },
       "serie": "temas",
       "situacaoAgenda": "vinculada",
@@ -2843,11 +2843,14 @@
       "centroId": "grupo-espirita-fonte-viva",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0107-058dbd677fc990cf85ee3b03.pdf",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "publicacoes": {
+        "pdf": "2026-12-16T18:15:02.616Z"
+      }
     }
   ],
   "maiorIdPalestra": 108
