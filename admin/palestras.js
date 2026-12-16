@@ -142,7 +142,7 @@ function usarPdfCompartilhado(pid){
  limparSelecaoPdf();$('pdf').value=origem.pdf;$('materialApresentacao').value='possui';state.formDirty=true;
  $('modalPdfCompartilhado').close();atualizarUploadPdf();msg('PDF de '+origem.pid+' selecionado. Clique em Salvar para publicar o vínculo.','sucesso');
 }
-function nomeArquivoAcervo(nome){return nome.replace(/^PAL-(\d+)/i,'ARQ-$1');}
+function nomeArquivoAcervo(nome){return nome.replace(/^PAL-(\d+)(?:-[a-f0-9]+)?\.(pdf|mp3)$/i,'ARQ-$1');}
 function abrirPalestraVinculada(pid){
  selecionar(pid);
  if(state.selecionado!==pid)return;
@@ -172,7 +172,7 @@ function atualizarUploadPdf(){
    compartilhado.forEach((pid,i)=>{
     if(i)compartilhados.append(', ');
     const b=document.createElement('button');b.type='button';b.className='link-palestra-vinculada';b.textContent=pid;
-    b.title='Editar '+(state.dados.palestras.find(p=>p.pid===pid)?.titulo||pid);
+    const palestra=state.dados.palestras.find(p=>p.pid===pid);if(palestra)b.textContent=pid+' — '+tituloFraseAdmin(palestra.titulo);b.title='Editar '+(palestra?.titulo||pid);
     b.disabled=ocupado;b.addEventListener('click',()=>abrirPalestraVinculada(pid));compartilhados.append(b);
    });
   }
@@ -270,7 +270,7 @@ async function enviarMp3R2(){
   // O arquivo já está no R2, mas o cadastro ainda depende de Salvar + Publicar alterações.
   $('audio').value=fim.url;state.formDirty=true;
   $('arquivoMp3R2').value='';
-  status.textContent=`MP3 ${nomeArquivoAcervo(pid)}.mp3 enviado ao R2. Vinculando ao cadastro…`;
+  status.textContent=`MP3 ${nomeArquivoAcervo(pid+'.mp3')} enviado ao R2. Vinculando ao cadastro…`;
   status.className='upload-r2-status sucesso';
   if(!state.autoSaving)msg('MP3 no R2. O vínculo ainda precisa ser publicado no GitHub.','sucesso');
   return true;
