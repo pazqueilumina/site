@@ -2784,7 +2784,32 @@
         "audio": "2026-12-12T02:23:38.363Z"
       },
       "duracao": "00:31:37"
+    },
+    {
+      "pid": "PAL-0107",
+      "titulo": "O Verdadeiro Sentido do Natal",
+      "ativo": true,
+      "eventoId": "evt-070f69a2-b256-449c-a809-1fab4962b339",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-15",
+      "dataAproximada": false,
+      "youtubeId": "ESmA_vzd_bg",
+      "situacaoGravacao": "gravada",
+      "serie": "temas",
+      "centroId": "alianca-do-divino-pastor",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "duracao": "01:00:28",
+      "publicacoes": {
+        "video": "2026-12-16T02:39:24.472Z"
+      }
     }
   ],
-  "maiorIdPalestra": 106
+  "maiorIdPalestra": 107
 }
