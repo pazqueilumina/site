@@ -2809,7 +2809,28 @@
       "publicacoes": {
         "video": "2026-12-16T02:39:24.472Z"
       }
+    },
+    {
+      "pid": "PAL-0108",
+      "titulo": "O Verdadeiro Sentido do Natal",
+      "ativo": true,
+      "eventoId": "evt-5b5b3b33-7d40-4219-80b5-bae5be5b074d",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-11",
+      "dataAproximada": false,
+      "youtubeId": "",
+      "situacaoGravacao": "nao-informado",
+      "serie": "temas",
+      "centroId": "grupo-espirita-fonte-viva",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo"
     }
   ],
-  "maiorIdPalestra": 107
+  "maiorIdPalestra": 108
 }
