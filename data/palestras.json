@@ -2463,7 +2463,8 @@
       "materialApresentacao": "nao-informado",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "sem-arquivo",
+      "situacaoGravacao": "nao-gravada"
     },
     {
       "pid": "PAL-0092",
