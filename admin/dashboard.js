@@ -254,7 +254,7 @@ function construirRecentes(palestras,shorts){
   const fallback=isoToDate(p.data),ordemAntiga=fallback?fallback.getTime():-Infinity;
   const legendaAntiga=fallback?'Data da palestra: '+fmtDate(p.data)+(p.dataAproximada?' (aprox.)':''):'Publicação sem data registrada';
   const tipos=[
-   {tipo:'Vídeo',chave:'video',campo:'youtubeId',url:p.youtubeId?'https://www.youtube.com/watch?v='+encodeURIComponent(p.youtubeId):''},
+   {tipo:'Vídeo',chave:'video',campo:p.youtubeId?'youtubeId':'videoUrl',url:PqiVideo.link(p)},
    {tipo:'Áudio (MP3)',chave:'audio',campo:'audio',url:p.audio},
    {tipo:'PDF',chave:'pdf',campo:'pdf',url:p.pdf},
    {tipo:'PPT/PPTX (referência)',chave:'original',campo:'apresentacaoOriginal',url:'/admin/palestras.html'}
@@ -366,12 +366,12 @@ function contarErrosEnderecos(locais){
   }).length;
  }catch{return 0;}
 }
-function situacaoAcervo(rows){return rows?[rows.length,rows.filter(p=>p.youtubeId).length,rows.filter(p=>p.audio).length,rows.filter(p=>p.pdf).length,rows.filter(p=>!p.pdf&&p.materialApresentacao==='possui').length,rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length,rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length]:Array(7).fill(null);}
+function situacaoAcervo(rows){return rows?[rows.length,rows.filter(PqiVideo.link).length,rows.filter(p=>p.audio).length,rows.filter(p=>p.pdf).length,rows.filter(p=>!p.pdf&&p.materialApresentacao==='possui').length,rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length,rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length]:Array(7).fill(null);}
 function renderPending(palestras,agenda,emails,locais,acervo){
  const host=clear('pendencias'),rows=[];
  if(palestras){
   const elegiveis=palestras.filter(p=>materialPodeSerPendente(p,agenda));const gravacoes=elegiveis.filter(p=>p.situacaoGravacao!=='nao-gravada');
-  const missingAudio=gravacoes.filter(p=>!p.audio).length,missingVideo=gravacoes.filter(p=>!p.youtubeId).length;
+  const missingAudio=gravacoes.filter(p=>!p.audio).length,missingVideo=gravacoes.filter(p=>!PqiVideo.link(p)).length;
   const [, , , , pendentes, , naoInformados]=situacaoAcervo(elegiveis);
   if(naoInformados)rows.push([naoInformados+' '+(naoInformados===1?'palestra com material não informado':'palestras com material não informado'),'warn','/admin/palestras.html?filtro=materialNaoInformado&pendencia=1']);
   if(pendentes)rows.push([pendentes+' '+(pendentes===1?'palestra com PDF pendente':'palestras com PDF pendente'),'warn','/admin/palestras.html?filtro=pdfPendente&pendencia=1']);

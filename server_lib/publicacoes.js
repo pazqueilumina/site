@@ -16,8 +16,9 @@ export function registrarPublicacoesPalestras(dados,anteriores,agora=new Date().
  for(const p of dados.palestras){
   const old=map.get(p.pid),datas={};
   for(const [tipo,campo] of Object.entries(campos)){
-   if(!p[campo])continue;
-   const anterior=stamp(old?.publicacoes?.[tipo]),mudou=!!old&&(old[campo]||'')!==p[campo];
+   const valor=r=>r[campo]||(tipo==='video'?r.videoUrl:'');
+   if(!valor(p))continue;
+   const anterior=stamp(old?.publicacoes?.[tipo]),mudou=!!old&&valor(old)!==valor(p);
    if(p.ativo!==false&&(!old||mudou||(old.ativo===false&&!anterior)))datas[tipo]=agora;
    else if(!mudou&&anterior)datas[tipo]=anterior;
   }

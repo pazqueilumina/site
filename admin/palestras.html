@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="/admin/palestras.css?v=pendencias-fluxo-20261211">
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=pendencias-20261211"></script>
-  <script defer src="/admin/palestras.js?v=gravacao-20261214"></script>
+  <script defer src="/js/video-acervo.js?v=2fe58fda191c"></script>
+  <script defer src="/admin/palestras.js?v=cf5f233f104b"></script>
 <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 <link rel="stylesheet" href="/admin/presenca.css?v=direita-20261130"><script defer src="/admin/presenca.js?v=1"></script><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20261208sun">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261208sun">
@@ -77,14 +78,14 @@
               <p id="dadosEvento"></p>
               <small id="avisoEvento">Para alterar a data, o horário ou o local, edite o evento na Agenda.</small>
             </div>
-            <div id="dadosSemAgenda"><label id="campoPlataforma" hidden>Plataforma<select id="plataformaOnline"><option value="">Não informada</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="outra">Outra</option></select></label>
+            <div id="dadosSemAgenda"><label id="campoPlataforma" hidden>Plataforma<select id="plataformaOnline"><option value="">Não informada</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="outra">Outra</option></select></label>
               <label id="campoCentroP">Centro Espírita ou plataforma (opcional)<select id="centroId"><option value="" selected>Selecione um Centro ou You Tube</option><option value="youtube">You Tube</option></select></label>
               <p class="ajuda">Sem evento na Agenda, informe o Centro ou cadastre-o em <a href="/admin/locais.html">Locais</a>.</p>
               <div class="duas-colunas"><label>Data da apresentação *<input id="data" type="date"></label><label>Data aproximada<select id="aproximada"><option value="sim">Sim</option><option value="nao">Não</option></select></label></div>
               <p class="ajuda ajuda-historica">Se a data exata não for conhecida, marque como aproximada.</p>
             </div>
             <label>Situação da gravação<select id="situacaoGravacao"><option value="nao-informado">Não informado</option><option value="gravada">Gravada</option><option value="nao-gravada">Não foi gravada</option></select></label>
-            <div class="campo-youtube"><div class="rotulo-youtube"><label for="youtube">URL do YouTube</label><a id="abrirYoutube" target="_blank" rel="noopener noreferrer" hidden>Abrir no YouTube ↗</a></div><input id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+            <div class="campo-youtube"><div class="rotulo-youtube"><label for="youtube">URL do vídeo</label><a id="abrirYoutube" target="_blank" rel="noopener noreferrer" hidden>Abrir vídeo ↗</a></div><input id="youtube" type="url" placeholder="YouTube, Instagram ou Facebook"></div>
             <label>Link do MP3 existente<input id="audio" placeholder="https://... ou /audio/..." maxlength="1500"></label>
             <div class="upload-r2" aria-labelledby="tituloUploadR2">
               <strong id="tituloUploadR2">Enviar MP3 do computador para o R2</strong>
@@ -114,10 +115,10 @@
         </div>
         <div id="painelImportar" class="importacao" role="tabpanel" aria-labelledby="abaImportar" hidden>
           <h2>Importar em lote</h2>
-          <p>Importe um CSV com as colunas <code>ID,Titulo,Data,YouTube,Apresentacao,MaterialApresentacao,Serie,LinkPDF</code>. CSVs antigos continuam aceitos; campos vazios não apagam dados. LinkPDF preserva vínculos existentes. Revise o resultado antes de publicar.</p>
+          <p>Importe um CSV com as colunas <code>ID,Titulo,Data,URL do vídeo,Apresentacao,MaterialApresentacao,Serie,LinkPDF</code>. CSVs antigos continuam aceitos; campos vazios não apagam dados. LinkPDF preserva vínculos existentes. Revise o resultado antes de publicar.</p>
           <label for="csvP" class="rotulo-importacao">Arquivo CSV</label><input type="file" id="csvP" accept=".csv,text/csv">
           <div class="acoes"><button id="colarP" type="button" class="botao secundario">Adicionar URLs em lote</button><button id="exportarP" type="button" class="botao discreto">Exportar CSV com IDs</button></div>
-          <label for="urlsP" class="rotulo-importacao" id="rotuloUrlsP" hidden>URLs do You Tube</label><textarea id="urlsP" rows="5" placeholder="Cole uma URL do You Tube por linha" hidden></textarea>
+          <label for="urlsP" class="rotulo-importacao" id="rotuloUrlsP" hidden>URLs de vídeo</label><textarea id="urlsP" rows="5" placeholder="Cole uma URL de vídeo por linha" hidden></textarea>
           <button id="aplicarUrlsP" class="botao principal" type="button" hidden>Preparar URLs</button>
           <p class="ajuda">A importação prepara os registros para revisão. Não envia arquivos de áudio ou apresentações e não publica automaticamente.</p>
           <div id="avisoImportacaoP" class="mensagem alerta" hidden>Há registros preparados para revisão. Confira-os no Acervo antes de confirmar a importação.</div>

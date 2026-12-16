@@ -16,7 +16,7 @@ function integrarDuracoesAcervo(registros,publicados){
 }
 const naoGravada=p=>p.situacaoGravacao==='nao-gravada';
 const tempoGravado=p=>naoGravada(p)?null:duration(p.duracao);
-const statusDuracao=p=>naoGravada(p)?'Não foi gravada':p.seconds!==null?hm(p.seconds):p.agendaOnly?'Sem vínculo com Acervo':p.youtubeId||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
+const statusDuracao=p=>naoGravada(p)?'Não foi gravada':p.seconds!==null?hm(p.seconds):p.agendaOnly?'Sem vínculo com Acervo':PqiVideo.link(p)||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
 const hm=seconds=>{if(seconds==null)return '—';const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+pad(m%60)+'min':nf(m)+'min';};
 const chartTime=seconds=>{const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+(m%60?pad(m%60):''):nf(m)+'min';};
 const agendaTime=hour=>{const m=/^(\d{2}):(\d{2})$/.exec(hour||'');return m?Number(m[1])+'h'+(m[2]==='00'?'':m[2]+'min'):hour;};
@@ -251,7 +251,7 @@ function centreRanking(){
    const heading=el('div',null,'speaker-centre-item-heading');
    heading.append(el('strong',tituloFraseApresentacao(p.titulo),'speaker-centre-item-name'),el('span',fmtDate(p.data),'speaker-centre-item-count'));
    const details=el('div',null,'speaker-centre-item-meta');
-   details.append(el('span',p.plataformaOnline==='youtube'||p.youtubeId?'YouTube':p.plataformaOnline||'On-line'));
+   details.append(el('span',PqiVideo.of(p)?.name||({youtube:'YouTube',instagram:'Instagram',facebook:'Facebook'})[p.plataformaOnline]||'On-line'));
    if(p.seconds!==null)details.append(el('span',hm(p.seconds)));
    item.append(heading,details);group.append(item);
   }
@@ -1032,7 +1032,7 @@ function history(items){
  const host=clear('historico');if(!items.length){const tr=el('tr'),td=el('td','Nenhuma palestra encontrada neste período.');td.colSpan=5;tr.append(td);host.append(tr);return;}
  for(const p of [...items].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,120)){
   const tr=el('tr'),td=el('td');td.append(document.createTextNode(fmtDate(p.data)));if(p.agendaOnly)td.append(el('div','Sem apresentação vinculada','approx'));if(p.tipo!=='palestra')td.append(el('div',p.tipo==='live'?'Live':'Programa','approx'));tr.append(td);
-  const title=el('td'),displayTitle=tituloFraseApresentacao(p.titulo);if(p.youtubeId){const a=el('a',displayTitle);a.href='https://www.youtube.com/watch?v='+encodeURIComponent(p.youtubeId);a.target='_blank';a.rel='noopener noreferrer';title.append(a);}else title.append(el('strong',displayTitle));
+  const title=el('td'),displayTitle=tituloFraseApresentacao(p.titulo);if(PqiVideo.link(p)){const a=el('a',displayTitle);a.href=PqiVideo.link(p);a.target='_blank';a.rel='noopener noreferrer';title.append(a);}else title.append(el('strong',displayTitle));
   tr.append(title,el('td',centreName(p)),el('td',topicNames[p.serie]||p.serie||'Sem etiqueta'),el('td',statusDuracao(p)));host.append(tr);
  }
  if(items.length>120){const tr=el('tr'),td=el('td','Exibindo as 120 palestras mais recentes.');td.colSpan=5;tr.append(td);host.append(tr);}

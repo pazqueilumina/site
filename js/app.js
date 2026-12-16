@@ -205,8 +205,8 @@ function prepararApresentacoes() {
       corTema: aparencia.cor,
       data: v.d,
       duracao: formatarDuracaoApresentacao(v.dur),
-      thumb: "https://i.ytimg.com/vi/" + v.id + "/hq720.jpg",
-      youtube: "https://www.youtube.com/watch?v=" + v.id,
+      thumb: v.id ? "https://i.ytimg.com/vi/" + v.id + "/hq720.jpg" : "",
+      youtube: v.videoUrl || "https://www.youtube.com/watch?v=" + v.id,
       audio: v.audio || null,
       audioPlataforma: v.audioPlataforma || null,
       slides: v.slides || null,
@@ -1306,7 +1306,7 @@ function montarResultadosGlobais(termo) {
 
   const ordem = ["Vídeo", "Áudio", "PDF", "Short", "Agenda", "Livro", "Sobre"];
   const nomes = { Vídeo: "Vídeos das palestras", Áudio: "Áudios", PDF: "Slides em PDF", Short: "Vídeos curtos", Agenda: "Agenda", Livro: "Livro", Sobre: "Sobre" };
-  const icones = { Áudio: "audio", PDF: "slides", Agenda: "agenda", Livro: "livro", Sobre: "info" };
+  const icones = { Vídeo: "play", Áudio: "audio", PDF: "slides", Agenda: "agenda", Livro: "livro", Sobre: "info" };
   const iconesAcao = { Vídeo: "play", Short: "play", Áudio: "audio", PDF: "download", Agenda: "agenda", Livro: "livro", Sobre: "info" };
   const acoes = { Vídeo: "Assistir vídeo", Short: "Assistir vídeo", Áudio: "Ouvir áudio", PDF: "Baixar slides (PDF)", Agenda: "Ver evento", Livro: "Ver livro", Sobre: "Saiba mais" };
   const estilos = `<style>
@@ -1345,7 +1345,7 @@ function montarResultadosGlobais(termo) {
       '</h2><span class="busca-contagem">' + grupo.length + ' resultado(s)</span></div>' +
       '<div class="' + (comImagem ? 'busca-grade-video' : 'busca-lista') + '">' + grupo.map((x) => {
         const externo = !["Agenda", "Livro", "Sobre"].includes(tipo);
-        const midia = comImagem
+        const midia = comImagem && x.thumb
           ? '<img class="busca-thumb" src="' + escapar(x.thumb || "") + '" alt="" loading="lazy" onload="__thumbCarregou(this)" onerror="__thumbErro(this)">'
           : '<span class="busca-simbolo">' + icone(icones[tipo]) + '</span>';
         const detalhe = x.detalhe || (x.data ? fmtData(x.data) : (comImagem ? 'Vídeo do canal' : nomes[tipo]));
@@ -1445,10 +1445,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (res.ok) {
         const catalogo = await res.json();
         if (Array.isArray(catalogo.palestras)) {
-          DADOS.videos = catalogo.palestras.filter(p => p.ativo !== false && p.youtubeId).map(p => {
+          DADOS.videos = catalogo.palestras.filter(p => p.ativo !== false && PqiVideo.link(p)).map(p => {
             const evento = p.eventoId ? (DADOS.agenda || []).find(e => e.id === p.eventoId) : null;
             return {
-              id:p.youtubeId, pid:p.pid, t:p.titulo, d:evento?.data || p.data, s:p.serie || "temas",
+              id:p.youtubeId, videoUrl:PqiVideo.link(p), pid:p.pid, t:p.titulo, d:evento?.data || p.data, s:p.serie || "temas",
               dur:p.duracao || "", audio:p.audio || "", audioPlataforma:p.audioPlataforma || "",
               slides:p.pdf || "", centroId:evento?.localId || p.centroId || "", centroNomeAgenda:evento?.local || ""
             };

@@ -103,7 +103,7 @@ function linkItem(item) {
   const registro = estado.catalogo && estado.catalogo.get(item.id);
   if (!registro) return '';
   if (item.short && registro.youtubeId) return 'https://www.youtube.com/shorts/' + encodeURIComponent(registro.youtubeId);
-  if (item.video && registro.youtubeId) return 'https://www.youtube.com/watch?v=' + encodeURIComponent(registro.youtubeId);
+  if (item.video && PqiVideo.link(registro)) return PqiVideo.link(registro);
   if (item.audio && /^https:\/\//.test(registro.audio || '')) return registro.audio;
   if (item.pdf && /^(?:https:\/\/|\/pdf\/)/.test(registro.pdf || '')) return registro.pdf;
   return '';

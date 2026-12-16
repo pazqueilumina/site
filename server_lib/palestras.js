@@ -1,3 +1,4 @@
+import '../js/video-acervo.js';
 const OWNER = 'pazqueilumina';
 const REPO = 'site';
 const FILE = 'data/palestras.json';
@@ -39,12 +40,18 @@ export function validarCadastro(dados) {
   if(p.ativo!==undefined&&typeof p.ativo!=='boolean')throw new Error('Status da palestra inválido em '+p.pid);
   if(typeof p.titulo!=='string'||!p.titulo.trim()||p.titulo.length>300)throw new Error('Título inválido em '+p.pid);
   if(p.situacaoGravacao!==undefined&&!['nao-informado','gravada','nao-gravada'].includes(p.situacaoGravacao))throw new Error('Situação da gravação inválida em '+p.pid);
-  if(p.situacaoGravacao==='nao-gravada'&&(p.youtubeId||p.audio||p.duracao))throw new Error('Revise a gravação antes de adicionar vídeo, MP3 ou duração em '+p.pid);
+  if(p.situacaoGravacao==='nao-gravada'&&(p.youtubeId||p.videoUrl||p.audio||p.duracao))throw new Error('Revise a gravação antes de adicionar vídeo, MP3 ou duração em '+p.pid);
   if(p.youtubeId){if(!/^[a-zA-Z0-9_-]{11}$/.test(p.youtubeId)||videos.has(p.youtubeId))throw new Error('YouTube inválido ou repetido em '+p.pid);videos.add(p.youtubeId);}
+  if(p.videoUrl!==undefined){
+   const video=globalThis.PqiVideo.parse(p.videoUrl);
+   if(!video?.url||video.id||p.youtubeId||videos.has(video.key))throw new Error('Vídeo inválido ou repetido em '+p.pid);
+   p.videoUrl=video.url;
+   videos.add(video.key);
+  }
   if(p.data&&!/^\d{4}-\d{2}-\d{2}$/.test(p.data))throw new Error('Data inválida em '+p.pid);
   if(p.situacaoAgenda!==undefined&&!['pendente','vinculada','online'].includes(p.situacaoAgenda))throw new Error('Situação na Agenda inválida em '+p.pid);
   if(p.situacaoAgenda==='online'&&p.eventoId||p.situacaoAgenda==='vinculada'&&!p.eventoId||p.situacaoAgenda==='pendente'&&p.eventoId)throw new Error('Situação incompatível com o vínculo em '+p.pid);
-  if(p.plataformaOnline!==undefined&&!['','youtube','instagram','outra'].includes(p.plataformaOnline))throw new Error('Plataforma inválida em '+p.pid);
+  if(p.plataformaOnline!==undefined&&!['','youtube','instagram','facebook','outra'].includes(p.plataformaOnline))throw new Error('Plataforma inválida em '+p.pid);
   if(p.situacaoAgenda!==undefined&&!p.data)throw new Error('Data da apresentação obrigatória em '+p.pid);
   if(p.duracao!==undefined&&p.duracao!==''){
    try{p.duracao=normalizarDuracao(p.duracao);}catch{throw new Error('Duração inválida em '+p.pid);}
