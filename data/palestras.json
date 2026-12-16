@@ -2589,18 +2589,16 @@
       "youtubeId": "mFmnlpiIo-I",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0097.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:04:58",
-      "publicacoes": {
-        "video": "2026-12-16T02:32:58.159Z"
-      }
+      "publicacoes": {"audio":"2026-12-16T02:50:10.091Z","video":"2026-12-16T02:32:58.159Z"}
     },
     {
       "pid": "PAL-0098",
