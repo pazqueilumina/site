@@ -2462,7 +2462,7 @@
       "audio": "",
       "audioPlataforma": "",
       "pdf": "",
-      "materialApresentacao": "nao-informado",
+      "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo",
@@ -2811,7 +2811,10 @@
       "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "duracao": "01:00:28",
-      "publicacoes": {"audio":"2026-12-16T03:19:52.183Z","video":"2026-12-16T02:39:24.472Z"}
+      "publicacoes": {
+        "video": "2026-12-16T02:39:24.472Z",
+        "audio": "2026-12-16T03:19:52.183Z"
+      }
     },
     {
       "pid": "PAL-0108",
