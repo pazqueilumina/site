@@ -2551,11 +2551,15 @@
       "centroId": "grupo-espirita-fonte-viva",
       "audio": "",
       "audioPlataforma": "",
-      "pdf": "",
-      "materialApresentacao": "nao-utiliza",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0077-Fixacao-Mental.pdf",
+      "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "existente",
+      "situacaoGravacao": "nao-gravada",
+      "publicacoes": {
+        "pdf": "2026-12-16T03:16:06.756Z"
+      }
     },
     {
       "pid": "PAL-0096",
@@ -2598,7 +2602,10 @@
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:04:58",
-      "publicacoes": {"audio":"2026-12-16T02:50:10.091Z","video":"2026-12-16T02:32:58.159Z"}
+      "publicacoes": {
+        "video": "2026-12-16T02:32:58.159Z",
+        "audio": "2026-12-16T02:50:10.091Z"
+      }
     },
     {
       "pid": "PAL-0098",
