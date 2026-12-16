@@ -142,6 +142,14 @@ function usarPdfCompartilhado(pid){
  limparSelecaoPdf();$('pdf').value=origem.pdf;$('materialApresentacao').value='possui';state.formDirty=true;
  $('modalPdfCompartilhado').close();atualizarUploadPdf();msg('PDF de '+origem.pid+' selecionado. Clique em Salvar para publicar o vínculo.','sucesso');
 }
+function nomeArquivoAcervo(nome){return nome.replace(/^PAL-(\d+)/i,'ARQ-$1');}
+function abrirPalestraVinculada(pid){
+ selecionar(pid);
+ if(state.selecionado!==pid)return;
+ $('buscaP').value=pid;$('filtroP').value='todos';
+ somenteAtivas=false;somentePendencias=false;$('avisoFiltroPendencia').hidden=true;
+ render();
+}
 function atualizarUploadPdf(){
  const existe=state.aba==='editar'&&!!state.selecionado;
  const ocupado=state.pdfUploading||state.r2Uploading||state.autoSaving||state.statusSaving;
@@ -154,9 +162,21 @@ function atualizarUploadPdf(){
  $('pdfVinculadoDetalhes').hidden=!vinculo;
  let nome=vinculo; if(url){nome=url.pathname.split('/').filter(Boolean).pop()||url.hostname;try{nome=decodeURIComponent(nome);}catch{}}
  if(url&&url.hostname==='drive.google.com'&&/^\/file\/d\/[^/]+\/view\/?$/i.test(url.pathname)&&/^PAL-\d+$/i.test(state.selecionado||''))nome=state.selecionado+'.pdf';
- $('pdfVinculadoNome').textContent=nome;
+ $('pdfVinculadoNome').textContent=nomeArquivoAcervo(nome);$('pdfVinculadoNome').title=nome;
  const compartilhado=vinculo?state.dados.palestras.filter(p=>p.pid!==state.selecionado&&p.pdf===vinculo).map(p=>p.pid):[];
- if($('pdfCompartilhadoEstado'))$('pdfCompartilhadoEstado').textContent=compartilhado.length?'PDF também vinculado a '+compartilhado.join(', '):'';
+ const compartilhados=$('pdfCompartilhadoEstado');
+ if(compartilhados){
+  compartilhados.replaceChildren();
+  if(compartilhado.length){
+   compartilhados.append('PDF também vinculado a ');
+   compartilhado.forEach((pid,i)=>{
+    if(i)compartilhados.append(', ');
+    const b=document.createElement('button');b.type='button';b.className='link-palestra-vinculada';b.textContent=pid;
+    b.title='Editar '+(state.dados.palestras.find(p=>p.pid===pid)?.titulo||pid);
+    b.disabled=ocupado;b.addEventListener('click',()=>abrirPalestraVinculada(pid));compartilhados.append(b);
+   });
+  }
+ }
  if($('abrirPdfCompartilhado'))$('abrirPdfCompartilhado').disabled=ocupado||semMaterial;
  $('pdfVinculadoLink').hidden=!url;if(url)$('pdfVinculadoLink').href=url.href;else $('pdfVinculadoLink').removeAttribute('href');
  $('rotuloArquivoPdf').textContent=vinculo?'Substituir PDF (até 20 MiB)':'Arquivo PDF (até 20 MiB)';
@@ -187,6 +207,9 @@ for(const id of ['situacaoGravacao','youtube','audio','arquivoMp3R2']){
 }
 function atualizarUploadR2(){
  const sem=atualizarGravacao();
+ const audio=$('audio').value.trim(),detalhe=$('audioVinculadoNome');
+ let nome='';try{nome=decodeURIComponent(new URL(audio,location.origin).pathname.split('/').pop()||'');}catch{}
+ detalhe.hidden=!audio;detalhe.textContent=audio?'Arquivo MP3: '+nomeArquivoAcervo(nome):'';detalhe.title=nome;
  const existe=state.aba==='editar'&&!!state.selecionado;
  const ocupado=state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving;
  const selecionado=$('arquivoMp3R2').files.length>0;
@@ -247,7 +270,7 @@ async function enviarMp3R2(){
   // O arquivo já está no R2, mas o cadastro ainda depende de Salvar + Publicar alterações.
   $('audio').value=fim.url;state.formDirty=true;
   $('arquivoMp3R2').value='';
-  status.textContent=`MP3 ${pid}.mp3 enviado ao R2. Vinculando ao cadastro…`;
+  status.textContent=`MP3 ${nomeArquivoAcervo(pid)}.mp3 enviado ao R2. Vinculando ao cadastro…`;
   status.className='upload-r2-status sucesso';
   if(!state.autoSaving)msg('MP3 no R2. O vínculo ainda precisa ser publicado no GitHub.','sucesso');
   return true;
@@ -551,17 +574,14 @@ async function alterarSemGravacao(e,marcar){
 }
 function render(){$('excluirP').hidden=state.aba!=='editar'||!state.selecionado||!state.publicados.has(state.selecionado);$('formP').inert=!!(state.resolvendoEvento||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading);atualizarUploadR2();atualizarUploadPdf();$('salvarP').disabled=state.resolvendoEvento||state.autoSaving||state.statusSaving||state.r2Uploading||state.pdfUploading;$('salvarP').textContent=importacaoPendente?'Salvar revisão':'Salvar';const rows=state.dados.palestras; $('totalP').textContent=rows.length;$('videosP').textContent=rows.filter(PqiVideo.link).length;$('audiosP').textContent=rows.filter(p=>p.audio).length;$('pdfsP').textContent=rows.filter(p=>p.pdf).length;$('pdfsPendentesP').textContent=rows.filter(pdfPendente).length;$('pdfsNaoUtilizaP').textContent=rows.filter(p=>!p.pdf&&p.materialApresentacao==='nao-utiliza').length;$('pdfsNaoInformadoP').textContent=rows.filter(p=>!p.pdf&&(!p.materialApresentacao||p.materialApresentacao==='nao-informado')).length;
  $('confirmarImportacaoP').disabled=!state.sha||!importacaoPendente||!state.dirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving;$('avisoImportacaoP').hidden=!importacaoPendente;
- // ORDEM é a posição cronológica no acervo completo, independentemente de busca, filtro e inversão.
- const ordemCronologica=[...rows].sort((a,b)=>(dataEfetivaPalestra(a)||'9999').localeCompare(dataEfetivaPalestra(b)||'9999')||a.pid.localeCompare(b.pid));
- const numerosOrdem=new Map(ordemCronologica.map((p,i)=>[p.pid,i+1]));
  if(['semAcervo','semGravacao'].includes($('filtroP').value)){renderEventosPendentes($('filtroP').value);return;}
  const filtered=palestrasVisiveis();
  $('exportarFiltradoP').disabled=!filtered.length;$('exportarPdfP').disabled=!filtered.length;
  const list=$('listaP');list.replaceChildren();if(!filtered.length){const e=document.createElement('p');e.className='vazio';e.textContent='Nenhuma palestra encontrada.';list.append(e);return;}
- filtered.forEach((p,i)=>{
+ filtered.forEach(p=>{
   const row=document.createElement('div');row.className='evento evento-registro'+(state.selecionado===p.pid?' ativo':'')+(p.ativo===false?' evento-registro--inativa':'');
   const b=document.createElement('button');b.type='button';b.className='evento-selecionar';b.setAttribute('aria-label','Editar '+p.titulo);
-  const n=document.createElement('span');n.className='evento-data';const strong=document.createElement('strong');strong.textContent=String(numerosOrdem.get(p.pid)??(i+1)).padStart(3,'0');const small=document.createElement('span');small.textContent='ORDEM';n.append(strong,small);
+  const n=document.createElement('span');n.className='evento-data';const strong=document.createElement('strong');strong.textContent=p.pid;const small=document.createElement('span');small.textContent='ID';n.append(strong,small);
   const body=document.createElement('span');body.className='evento-corpo';const t=document.createElement('strong');t.textContent=tituloFraseAdmin(p.titulo);const meta=document.createElement('span');meta.textContent=fmtDataAgenda(dataEfetivaPalestra(p))+(p.dataAproximada?' · Data aproximada':'');const vinculo=document.createElement('span');const st=statusVinculo(p);vinculo.className='vinculo-agenda-status '+st;vinculo.textContent='● '+({comAgenda:'Vinculada à Agenda',online:'Produção exclusiva on-line',semAgenda:'Sem correspondência na Agenda',possivelAgenda:'Possível correspondência na Agenda',divergenciaData:'Divergência de data',vinculoInvalido:'Vínculo inválido',indisponivel:'Agenda indisponível'}[st]);
   const flags=document.createElement('small');flags.textContent=semGravacaoConfirmada(p)?'Não foi gravada · ':`Vídeo ${PqiVideo.link(p)?'✓':'—'}   MP3 ${p.audio?'✓':'—'}   `;const indicador=document.createElement('span');const [simbolo,descricao,classe]=p.pdf?['✓','PDF disponível','disponivel']:p.materialApresentacao==='possui'?['!','Possui apresentação, PDF pendente','pendente']:p.materialApresentacao==='nao-utiliza'?['—','Não utiliza apresentação','sem']:['?','Material não informado','desconhecido'];indicador.textContent='PDF '+simbolo;indicador.title=descricao;indicador.setAttribute('aria-label',descricao);indicador.className='pdf-indicador pdf-'+classe;flags.append(indicador);body.append(t,meta,vinculo,flags);b.append(n,body);b.addEventListener('click',()=>selecionar(p.pid));
   const status=document.createElement('button');status.type='button';status.className='status-palestra '+(p.ativo===false?'status-palestra--inativa':'status-palestra--ativa');
