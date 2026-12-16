@@ -2563,7 +2563,7 @@
     },
     {
       "pid": "PAL-0096",
-      "titulo": "Live no Instagram",
+      "titulo": "Live do livro Jesus no Lar - Capítulo 2 - A Escola das Almas",
       "ativo": true,
       "eventoId": "evt-0013",
       "situacaoAgenda": "vinculada",
@@ -2579,7 +2579,12 @@
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusPdf": "sem-arquivo",
+      "situacaoGravacao": "gravada",
+      "videoUrl": "https://www.instagram.com/reel/DdKoloBDRHS/",
+      "publicacoes": {
+        "video": "2026-12-16T16:30:38.011Z"
+      }
     },
     {
       "pid": "PAL-0097",
