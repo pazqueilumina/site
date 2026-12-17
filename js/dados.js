@@ -551,7 +551,7 @@ const DADOS = {
     {
       "id": "evt-0022",
       "data": "2026-12-19",
-      "horario": "20:00",
+      "horario": "18:00",
       "titulo": "O verdadeiro sentido do Natal",
       "local": "Centro Espírita Cristófilos",
       "endereco": "Rua Martins Ferreira, 57",
