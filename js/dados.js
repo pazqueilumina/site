@@ -544,9 +544,9 @@ const DADOS = {
       "id": "evt-0021",
       "data": "2026-12-18",
       "horario": "20:00",
-      "titulo": "Programa Pelos Caminhos de Jesus",
+      "titulo": "A PEDRA REMOVIDA - O sepultamento do corpo e a ressurreição de Jesus à luz do Espiritismo",
       "local": "YouTube",
-      "link": "https://www.youtube.com/c/WebRadioCristoConsolador"
+      "link": "https://www.youtube.com/watch?v=g1DFJYuTP74"
     },
     {
       "id": "evt-0022",
