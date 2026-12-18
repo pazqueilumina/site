@@ -2851,7 +2851,31 @@
       "publicacoes": {
         "pdf": "2026-12-16T18:15:02.616Z"
       }
+    },
+    {
+      "pid": "PAL-0109",
+      "titulo": "O Verdadeiro Significado do Natal",
+      "ativo": true,
+      "eventoId": "evt-0020",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-16",
+      "dataAproximada": false,
+      "situacaoGravacao": "nao-gravada",
+      "serie": "temas",
+      "centroId": "associacao-espirita-uniao-fraterna",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "https://pazqueilumina.com.br/pdf/PAL-0107-058dbd677fc990cf85ee3b03.pdf",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "existente",
+      "youtubeId": "",
+      "publicacoes": {
+        "pdf": "2026-12-18T01:50:46.009Z"
+      }
     }
   ],
-  "maiorIdPalestra": 108
+  "maiorIdPalestra": 109
 }
