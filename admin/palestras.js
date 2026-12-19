@@ -810,7 +810,7 @@ function exportarPdf(){
 function exportarFiltrado(){baixarCSV(palestrasVisiveis(),'palestras-'+$('filtroP').value+'.csv');}
 $('fecharMensagemP').addEventListener('click',()=>{ $('mensagemP').hidden=true; });
 $('situacaoAgenda').addEventListener('change',()=>{if($('situacaoAgenda').value!=='vinculada')$('eventoId').value='';atualizarVinculoAgenda();});
-$('eventoId').addEventListener('change',()=>{$('situacaoAgenda').value=$('eventoId').value?'vinculada':'pendente';atualizarVinculoAgenda();const e=eventoDaAgenda($('eventoId').value);if(e&&!state.selecionado){$('titulo').value=formatarTituloSite(e.titulo);state.tituloEditado=true;}});
+$('eventoId').addEventListener('change',()=>{$('situacaoAgenda').value=$('eventoId').value?'vinculada':'pendente';atualizarVinculoAgenda();const e=eventoDaAgenda($('eventoId').value);if(e&&!state.selecionado){$('titulo').value=formatarTituloSite(e.titulo);state.tituloEditado=true;if(!$('youtube').value.trim()){const video=PqiVideo.parse(e.link||'');if(video?.url){$('youtube').value=video.url;atualizarLinkYoutube();}}}});
 let eventoRetroId='',eventoRetroOcupado=false;
 function abrirEventoRetro(){
  const d=$('modalEventoRetro');if(d.open)return;
