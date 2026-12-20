@@ -2652,18 +2652,16 @@
       "youtubeId": "cNqrPSPbmdo",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0099.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:03:39",
-      "publicacoes": {
-        "video": "2026-12-20T07:14:13.892Z"
-      }
+      "publicacoes": {"audio":"2026-12-20T07:18:22.784Z","video":"2026-12-20T07:14:13.892Z"}
     },
     {
       "pid": "PAL-0100",
