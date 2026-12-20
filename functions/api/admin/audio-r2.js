@@ -90,6 +90,36 @@ export async function onRequestPost({ request, env }) {
   try { branch = ambiente(request, env); r2 = bucket(env); payload = await lerJson(request); }
   catch (e) { return json({ erro: e.message }, 400); }
   const { acao, pid, uploadId } = payload || {};
+  if (acao === 'listar-orfaos' || acao === 'excluir-orfaos') {
+    if (!env.GITHUB_TOKEN) return json({ erro: 'Token do GitHub não configurado.' }, 503);
+    try {
+      const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
+      const vinculados = new Set(atual.dados.palestras.map(p => {
+        try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin ? decodeURIComponent(u.pathname.slice(1)) : ''; } catch { return ''; }
+      }));
+      const prefix = branch === 'teste-admin' ? 'teste-admin/' : '';
+      const elegivel = o => o && /^PAL-\d{4,}\.mp3$/.test(o.key.slice(prefix.length)) && o.key.startsWith(prefix) && !vinculados.has(o.key) && Date.now() - new Date(o.uploaded).getTime() > 86400000;
+      if (acao === 'listar-orfaos') {
+        const arquivos = []; let cursor;
+        do {
+          const pagina = await r2.list({ prefix: prefix + 'PAL-', cursor });
+          for (const o of pagina.objects) if (elegivel(o)) arquivos.push({key:o.key, tamanho:o.size, etag:o.etag});
+          cursor = pagina.truncated ? pagina.cursor : undefined;
+        } while (cursor);
+        return json({ok:true, arquivos});
+      }
+      if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 100) return json({erro:'Seleção inválida (máximo 100 arquivos).'},400);
+      const excluidos = [], ignorados = [];
+      for (const item of payload.arquivos) {
+        if (!item || typeof item.key !== 'string' || !item.key.startsWith(prefix+'PAL-') || !/^PAL-\d{4,}\.mp3$/.test(item.key.slice(prefix.length))) continue;
+        const o = await r2.head(item.key);
+        const recente = await lerArquivo(env.GITHUB_TOKEN, branch);
+        if (!elegivel(o) || o.etag !== item.etag || recente.dados.palestras.some(p => {try {const u=new URL(p.audio);return u.origin===new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1))===item.key;}catch{return false;}})) { ignorados.push(item.key); continue; }
+        await r2.delete(item.key); excluidos.push(item.key);
+      }
+      return json({ok:true, excluidos, ignorados});
+    } catch(e) { return json({erro:e.message},502); }
+  }
   if (!validoPid(pid)) return json({ erro: 'ID da palestra inválido.' }, 400);
   const key = chave(pid, branch);
 
