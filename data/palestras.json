@@ -2629,18 +2629,16 @@
       "youtubeId": "mFmnlpiIo-I",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0098.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:04:58",
-      "publicacoes": {
-        "video": "2026-12-20T07:11:39.898Z"
-      }
+      "publicacoes": {"audio":"2026-12-20T07:17:30.484Z","video":"2026-12-20T07:11:39.898Z"}
     },
     {
       "pid": "PAL-0099",
