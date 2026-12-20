@@ -458,7 +458,7 @@ function descartarFormulario(){
 function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||state.pdfUploading||state.statusSaving||(state.autoSaving&&!interno)){msg('Aguarde o envio do arquivo terminar.','alerta');return false;}if(!$('formP').reportValidity())return false;
  const video=PqiVideo.parse($('youtube').value);if(!video){msg('Informe um link de vídeo do YouTube, Instagram ou Facebook.','erro');return false;}
  const duplicate=video.key&&state.dados.palestras.find(p=>PqiVideo.of(p)?.key===video.key&&p.pid!==state.selecionado);
- if(duplicate){msg('Este vídeo já pertence a '+duplicate.pid+'. Abra o registro existente.','erro');return false;}
+ if(duplicate){msg('Este vídeo já pertence a ','erro');const link=document.createElement('button');link.type='button';link.textContent=duplicate.pid;link.style.cssText='font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer';link.addEventListener('click',()=>{abrirPalestraVinculada(duplicate.pid);if(state.selecionado===duplicate.pid)$('mensagemP').hidden=true;});$('mensagemTexto').append(link,document.createTextNode('. Abra o registro existente.'));return false;}
  const audio=$('audio').value.trim(),pdf=$('pdf').value.trim();
  if([audio,pdf].some(v=>v&&!/^(https:\/\/|\/)/.test(v))){msg('Links de áudio e PDF devem começar com https:// ou /.','erro');return false;}
  const eventoId=$('eventoId').value,evento=eventoDaAgenda(eventoId),online=$('situacaoAgenda').value==='online';
