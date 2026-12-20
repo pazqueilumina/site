@@ -106,12 +106,14 @@ export async function onRequestPost({ request, env }) {
       if (!atual.dados.palestras.some(p => p.pid === pid)) {
         return json({ erro: 'Publique primeiro o cadastro desta palestra na branch de testes.' }, 409);
       }
-      if (await r2.head(key)) return json({ erro: `O arquivo ${key} já existe no R2. A substituição automática está bloqueada.` }, 409);
+      const anterior = await r2.head(key);
+      if (anterior && payload.substituir !== true) return json({ erro: `O arquivo ${key} já existe. Confirme a substituição.` }, 409);
+      if (anterior && atual.dados.palestras.some(p => p.pid !== pid && (p.audio || '').split('?')[0] === URL_PUBLICA + key)) return json({ erro: 'MP3 compartilhado com outra palestra. Substituição bloqueada.' }, 409);
       const up = await r2.createMultipartUpload(key, {
         httpMetadata: { contentType: 'audio/mpeg' },
         customMetadata: { palestra: pid, ambiente: branch },
       });
-      return json({ ok: true, uploadId: up.uploadId, tamanhoParte: TAMANHO_PARTE, partes: Math.ceil(tamanho / TAMANHO_PARTE) });
+      return json({ ok: true, uploadId: up.uploadId, tamanhoParte: TAMANHO_PARTE, partes: Math.ceil(tamanho / TAMANHO_PARTE), etagAnterior: anterior?.etag || null });
     } catch (e) {
       return json({ erro: 'Não foi possível iniciar o envio: ' + e.message }, 502);
     }
@@ -133,14 +135,19 @@ export async function onRequestPost({ request, env }) {
     catch (e) { return json({ erro: e.message }, 400); }
     try {
       // Não substituir um arquivo preexistente, inclusive após o início do upload.
-      if (await r2.head(key)) return json({ erro: `O arquivo ${key} já existe. Upload não concluído.` }, 409);
+      const anterior = await r2.head(key);
+      if (anterior && (payload.substituir !== true || anterior.etag !== payload.etagAnterior)) return json({ erro: 'O MP3 existente mudou durante o envio. Tente novamente.' }, 409);
+      if (anterior) {
+        const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
+        if (atual.dados.palestras.some(p => p.pid !== pid && (p.audio || '').split('?')[0] === URL_PUBLICA + key)) return json({ erro: 'MP3 compartilhado. Substituição bloqueada.' }, 409);
+      }
       await up.complete(partes);
       const objeto = await r2.head(key);
       if (!objeto || objeto.size !== tamanho) {
         // Não excluir automaticamente: uma falha de verificação requer inspeção manual.
         return json({ erro: 'Envio finalizado, mas tamanho não confirmado. Confira o arquivo no R2.' }, 502);
       }
-      return json({ ok: true, pid, url: URL_PUBLICA + key, tamanho: objeto.size });
+      return json({ ok: true, pid, url: URL_PUBLICA + key + '?v=' + encodeURIComponent(objeto.etag), tamanho: objeto.size });
     } catch (e) { return json({ erro: 'Não foi possível concluir o MP3: ' + e.message }, 502); }
   }
   return json({ erro: 'Ação desconhecida.' }, 400);
