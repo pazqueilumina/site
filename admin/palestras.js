@@ -243,13 +243,13 @@ async function enviarMp3R2(){
  if(!arquivo)return;
  if(!/\.mp3$/i.test(arquivo.name)){msg('Selecione um arquivo com extensão .mp3.','erro');return;}
  if(!arquivo.size||arquivo.size>300*1024*1024){msg('O MP3 precisa ter entre 1 byte e 300 MB.','erro');return;}
- if($('audio').value.trim()&&!confirm('Esta palestra já possui um link de áudio. O novo arquivo não apagará o áudio antigo, mas o link será substituído quando você publicar o cadastro. Continuar?'))return;
+ if(!confirm('Enviar este MP3 para '+pid+'? Se já existir um arquivo com este código no R2, ele será substituído ao concluir o envio.'))return false;
  state.r2Uploading=true;let uploadId='',completando=false;
  const progresso=$('progressoAudioR2'),status=$('statusAudioR2');
  $('avisoAudioR2').hidden=false;progresso.hidden=false;progresso.value=0;status.className='upload-r2-status';
  status.textContent='Preparando envio seguro…';render();
  try{
-  const inicio=await enviarJsonR2({acao:'iniciar',pid,nome:arquivo.name,tamanho:arquivo.size});
+  const inicio=await enviarJsonR2({acao:'iniciar',pid,nome:arquivo.name,tamanho:arquivo.size,substituir:true});
   uploadId=inicio.uploadId;
   const tamanhoParte=inicio.tamanhoParte;
   if(!uploadId||!Number.isInteger(tamanhoParte)||tamanhoParte<=0)throw new Error('Resposta de inicialização inválida.');
@@ -265,7 +265,7 @@ async function enviarMp3R2(){
    progresso.value=Math.round(100*fimByte/arquivo.size);
   }
   completando=true;status.textContent='Finalizando o arquivo no R2…';
-  const fim=await enviarJsonR2({acao:'concluir',pid,uploadId,tamanho:arquivo.size,partes});
+  const fim=await enviarJsonR2({acao:'concluir',pid,uploadId,tamanho:arquivo.size,partes,substituir:true,etagAnterior:inicio.etagAnterior});
   if(!fim.url)throw new Error('O R2 não devolveu o endereço do arquivo.');
   // O arquivo já está no R2, mas o cadastro ainda depende de Salvar + Publicar alterações.
   $('audio').value=fim.url;state.formDirty=true;
@@ -459,13 +459,14 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
  const video=PqiVideo.parse($('youtube').value);if(!video){msg('Informe um link de vídeo do YouTube, Instagram ou Facebook.','erro');return false;}
  const duplicate=video.key&&state.dados.palestras.find(p=>PqiVideo.of(p)?.key===video.key&&p.pid!==state.selecionado);
  if(duplicate){msg('Este vídeo já pertence a ','erro');const link=document.createElement('button');link.type='button';link.textContent=duplicate.pid;link.style.cssText='font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer';link.addEventListener('click',()=>{abrirPalestraVinculada(duplicate.pid);if(state.selecionado===duplicate.pid)$('mensagemP').hidden=true;});$('mensagemTexto').append(link,document.createTextNode('. Abra o registro existente.'));return false;}
- const audio=$('audio').value.trim(),pdf=$('pdf').value.trim();
+ let audio=$('audio').value.trim();const pdf=$('pdf').value.trim();
  if([audio,pdf].some(v=>v&&!/^(https:\/\/|\/)/.test(v))){msg('Links de áudio e PDF devem começar com https:// ou /.','erro');return false;}
  const eventoId=$('eventoId').value,evento=eventoDaAgenda(eventoId),online=$('situacaoAgenda').value==='online';
  if(!(evento?.data||$('data').value)){msg('Informe a data da apresentação.','erro');return false;}
   if(eventoId&&!evento){msg('O evento vinculado não foi encontrado na Agenda. Selecione outro ou remova o vínculo.','erro');return false;}
   if(eventoId&&state.dados.palestras.some(p=>p.ativo!==false&&p.eventoId===eventoId&&p.pid!==state.selecionado)){msg('Este evento já está vinculado a outra palestra ativa.','erro');return false;}
   const pid=state.selecionado||novoId();const old=state.dados.palestras.find(p=>p.pid===pid)||{};
+  if(old.audio&&audio===old.audio&&PqiVideo.of(old)?.key!==video.key){if(!confirm('O vídeo foi alterado. Remover o vínculo do MP3 anterior? O arquivo será preservado até ser substituído.'))return false;audio='';$('audio').value='';}
   const arquivo=old.apresentacaoOriginal||'';
  if(arquivo&&(/[\\/]/.test(arquivo)||!/\.(ppt|pptx|pdf)$/i.test(arquivo))){msg('Nome do arquivo importado inválido em '+pid+'. Corrija-o pelo CSV.','erro');return false;}
  const titulo=state.selecionado&&!state.tituloEditado&&old.titulo?old.titulo:tituloSemPontoFinal($('titulo').value);
