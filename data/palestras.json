@@ -2888,18 +2888,16 @@
       "situacaoGravacao": "gravada",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0110.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "youtubeId": "g1DFJYuTP74",
       "duracao": "01:00:12",
-      "publicacoes": {
-        "video": "2026-12-19T04:38:12.964Z"
-      }
+      "publicacoes": {"audio":"2026-12-20T06:42:41.124Z","video":"2026-12-19T04:38:12.964Z"}
     }
   ],
   "maiorIdPalestra": 110
