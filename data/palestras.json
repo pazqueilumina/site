@@ -2594,29 +2594,28 @@
     },
     {
       "pid": "PAL-0097",
-      "titulo": "Programa pelos Caminhos de Jesus",
+      "titulo": "Atrás de Jesus na Via Dolorosa: A Pedagogia da Cruz",
       "ativo": true,
       "eventoId": "evt-0016",
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "data": "2026-12-04",
       "dataAproximada": false,
-      "youtubeId": "mFmnlpiIo-I",
+      "youtubeId": "6vEcf1d44vI",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0097.mp3",
-      "audioPlataforma": "Cloudflare R2",
+      "audio": "",
+      "audioPlataforma": "",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "existente",
+      "statusAudio": "pendente",
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
-      "duracao": "01:04:58",
       "publicacoes": {
-        "video": "2026-12-16T02:32:58.159Z",
-        "audio": "2026-12-16T02:50:10.091Z"
-      }
+        "video": "2026-12-20T06:57:57.203Z"
+      },
+      "duracao": "01:01:54"
     },
     {
       "pid": "PAL-0098",
@@ -2897,7 +2896,10 @@
       "statusPdf": "sem-arquivo",
       "youtubeId": "g1DFJYuTP74",
       "duracao": "01:00:12",
-      "publicacoes": {"audio":"2026-12-20T06:42:41.124Z","video":"2026-12-19T04:38:12.964Z"}
+      "publicacoes": {
+        "video": "2026-12-19T04:38:12.964Z",
+        "audio": "2026-12-20T06:42:41.124Z"
+      }
     }
   ],
   "maiorIdPalestra": 110
