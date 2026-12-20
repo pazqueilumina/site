@@ -2644,23 +2644,28 @@
     },
     {
       "pid": "PAL-0099",
-      "titulo": "Programa pelos Caminhos de Jesus",
+      "titulo": "Dois Tribunais, Uma Noite: A firmeza de Jesus diante do Sinédrio e o medo de Pedro no pátio",
       "ativo": true,
       "eventoId": "evt-0011",
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "data": "2026-11-20",
       "dataAproximada": false,
-      "youtubeId": "",
-      "serie": "temas",
+      "youtubeId": "cNqrPSPbmdo",
+      "serie": "ultimos-dias",
       "centroId": "youtube",
       "audio": "",
       "audioPlataforma": "",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "situacaoGravacao": "gravada",
+      "duracao": "01:03:39",
+      "publicacoes": {
+        "video": "2026-12-20T07:14:13.892Z"
+      }
     },
     {
       "pid": "PAL-0100",
