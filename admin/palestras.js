@@ -899,3 +899,20 @@ $('aplicarUrlsP').addEventListener('click',()=>{const urls=$('urlsP').value.spli
 window.addEventListener('beforeunload',e=>{if(state.resolvendoEvento||state.dirty||state.formDirty||state.r2Uploading||state.pdfUploading||state.autoSaving||state.statusSaving||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){e.preventDefault();e.returnValue='';}});const paramsP=new URLSearchParams(location.search);let somenteAtivas=paramsP.get('ativas')==='1'||['pdfPendente','materialNaoInformado'].includes(paramsP.get('filtro'));let somentePendencias=paramsP.get('pendencia')==='1';document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{$('buscaP').value='';$('filtroP').value=b.dataset.filtro;$('filtroP').dispatchEvent(new Event('change'));$('tituloAcervo').scrollIntoView({block:'nearest',behavior:'smooth'});}));const filtroInicial=paramsP.get('filtro');if(somentePendencias)$('avisoFiltroPendencia').hidden=false;if(['semAcervo','semGravacao','naoGravadas','semAudio','semVideo','semPdf','pdfPendente','materialNaoInformado','comAgenda','semAgenda','online','possivelAgenda','dataAproximada','vinculoProblema','divergenciaData','vinculoInvalido'].includes(filtroInicial))$('filtroP').value=filtroInicial;carregarCentros().catch(()=>{}).then(carregar);consultarR2();
 iniciarPdfCompartilhado();
 
+
+document.getElementById('limparMp3Orfaos')?.addEventListener('click',async()=>{
+ const botao=$('limparMp3Orfaos');
+ if(state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading){msg('Salve ou descarte as alterações antes de verificar os MP3.','alerta');return;}
+ botao.disabled=true;
+ try{
+  await exigirSessaoAdmin();
+  const {arquivos}=await enviarJsonR2({acao:'listar-orfaos'});
+  if(!arquivos.length){alert('Nenhum MP3 órfão elegível para limpeza. Arquivos enviados nas últimas 24 horas são preservados.');return;}
+  const lote=arquivos.slice(0,100);
+  if(!confirm('MP3 sem vínculo encontrados: '+arquivos.length+'\n\n'+lote.map(o=>o.key+' — '+(o.tamanho/1048576).toFixed(1)+' MB').join('\n')+'\n\nExcluir definitivamente estes '+lote.length+' arquivos?'))return;
+  const resultado=await enviarJsonR2({acao:'excluir-orfaos',arquivos:lote});
+  msg('MP3 órfãos excluídos: '+resultado.excluidos.length+'. Preservados após nova verificação: '+resultado.ignorados.length+'.','sucesso');
+  alert('Excluídos: '+resultado.excluidos.length+'; preservados: '+resultado.ignorados.length+'.');
+ }catch(e){msg('Falha na limpeza: '+e.message,'erro');alert('Falha na limpeza: '+e.message);}
+ finally{botao.disabled=false;}
+});
