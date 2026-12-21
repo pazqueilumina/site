@@ -794,9 +794,9 @@ const DADOS = {
     },
     {
       "id": "evt-ce53f506-0bf7-442a-9e1f-456aa5c7e7fa",
-      "data": "2027-10-21",
+      "data": "2027-11-11",
       "horario": "15:00",
-      "titulo": "Parentela Corporal e Parentela Espiritual",
+      "titulo": "Lei do Trabalho",
       "local": "Centro Espírita Deus, Luz e Verdade",
       "localId": "centro-espirita-deus-luz-e-verdade"
     },
