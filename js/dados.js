@@ -682,6 +682,13 @@ const DADOS = {
       "localId": "centro-espirita-deus-luz-e-verdade"
     },
     {
+      "id": "evt-ad528cdd-914d-4130-bf28-c2e0ea31612a",
+      "data": "2027-04-21",
+      "horario": "21:15",
+      "titulo": "Live no Youtube para o CE Ivon Costa - Juiz de Fora, MG",
+      "local": "YouTube"
+    },
+    {
       "id": "evt-10013252",
       "data": "2027-04-26",
       "horario": "20:00",
