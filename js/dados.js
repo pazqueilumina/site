@@ -793,6 +793,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-ce53f506-0bf7-442a-9e1f-456aa5c7e7fa",
+      "data": "2027-10-21",
+      "horario": "15:00",
+      "titulo": "Parentela Corporal e Parentela Espiritual",
+      "local": "Centro Espírita Deus, Luz e Verdade",
+      "localId": "centro-espirita-deus-luz-e-verdade"
+    },
+    {
       "id": "evt-10013265",
       "data": "2027-11-16",
       "horario": "20:00",
