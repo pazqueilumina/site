@@ -613,7 +613,7 @@ const DADOS = {
     {
       "id": "evt-10013246",
       "data": "2027-01-26",
-      "horario": "20:00",
+      "horario": "14:30",
       "titulo": "Tema a definir",
       "local": "Consolador - Comunidade Espírita Cristã",
       "localId": "consolador-comunidade-espirita-crista"
