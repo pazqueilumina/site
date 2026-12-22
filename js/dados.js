@@ -649,6 +649,14 @@ const DADOS = {
       "localId": "consolador-comunidade-espirita-crista"
     },
     {
+      "id": "evt-1c9c1ab2-ff71-4363-877a-b02a84f560f8",
+      "data": "2027-03-08",
+      "horario": "20:00",
+      "titulo": "Homenagem à Yvonne do Amaral Pereira",
+      "local": "Grupo Espírita Fabiano",
+      "localId": "grupo-espirita-fabiano"
+    },
+    {
       "id": "evt-10013249",
       "data": "2027-03-10",
       "horario": "20:00",
