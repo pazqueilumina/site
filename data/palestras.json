@@ -2638,7 +2638,10 @@
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:04:58",
-      "publicacoes": {"audio":"2026-12-20T07:17:30.484Z","video":"2026-12-20T07:11:39.898Z"}
+      "publicacoes": {
+        "video": "2026-12-20T07:11:39.898Z",
+        "audio": "2026-12-20T07:17:30.484Z"
+      }
     },
     {
       "pid": "PAL-0099",
@@ -2661,7 +2664,10 @@
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:03:39",
-      "publicacoes": {"audio":"2026-12-20T07:18:22.784Z","video":"2026-12-20T07:14:13.892Z"}
+      "publicacoes": {
+        "video": "2026-12-20T07:14:13.892Z",
+        "audio": "2026-12-20T07:18:22.784Z"
+      }
     },
     {
       "pid": "PAL-0100",
@@ -2906,7 +2912,32 @@
         "video": "2026-12-19T04:38:12.964Z",
         "audio": "2026-12-20T06:42:41.124Z"
       }
+    },
+    {
+      "pid": "PAL-0111",
+      "titulo": "Homenagem à Yvonne do Amaral Pereira",
+      "ativo": true,
+      "eventoId": "evt-3115b996-3078-4896-8bf0-aeb33ff866a4",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-21",
+      "dataAproximada": false,
+      "situacaoGravacao": "gravada",
+      "serie": "temas",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "youtubeId": "GgqASyDynvY",
+      "duracao": "00:54:16",
+      "publicacoes": {
+        "video": "2026-12-22T02:24:50.136Z"
+      }
     }
   ],
-  "maiorIdPalestra": 110
+  "maiorIdPalestra": 111
 }
