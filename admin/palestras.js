@@ -936,3 +936,16 @@ document.getElementById('localizarMp3R2')?.addEventListener('click',async()=>{
 });
 
 $('audio').addEventListener('input',atualizarUploadR2);
+
+$('corrigirTrocaMp3')?.addEventListener('click',async()=>{
+ const pid=state.selecionado,botao=$('corrigirTrocaMp3');
+ if(!pid||state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){msg('Salve ou descarte as alterações primeiro.','alerta');return;}
+ const outro=prompt('Código da outra palestra com MP3 invertido (ex.: PAL-0098):');
+ if(!outro)return;
+ const id=outro.trim().toUpperCase();
+ if(!/^PAL-\d{4,}$/.test(id)||id===pid){msg('Código inválido.','erro');return;}
+ if(!confirm('Trocar fisicamente os MP3 de '+pid+' e '+id+' e corrigir ambos os vínculos? Confirme somente se já ouviu os dois áudios. Serão mantidas cópias de recuperação.'))return;
+ botao.disabled=true;state.r2Uploading=true;
+ try{const r=await enviarJsonR2({acao:'corrigir-troca',pid,outro:id,confirmar:true});alert('Troca concluída. Commit: '+r.commit+'. Recarregue após o deploy.');location.reload();}
+ catch(e){msg(e.message,'erro');}finally{state.r2Uploading=false;botao.disabled=false;}
+});
