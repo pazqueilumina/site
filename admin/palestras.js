@@ -208,6 +208,8 @@ for(const id of ['situacaoGravacao','youtube','audio','arquivoMp3R2']){
 function atualizarUploadR2(){
  const sem=atualizarGravacao();
  const audio=$('audio').value.trim(),detalhe=$('audioVinculadoNome');
+ const ouvir=$('ouvirMp3');
+ if(ouvir){let url=null;try{if(audio){const u=new URL(audio,location.origin);if(u.protocol==='https:'||(u.origin===location.origin&&u.protocol==='http:'))url=u.href;}}catch{} ouvir.hidden=!url;if(url)ouvir.href=url;else ouvir.removeAttribute('href');}
  let nome='';try{nome=decodeURIComponent(new URL(audio,location.origin).pathname.split('/').pop()||'');}catch{}
  detalhe.hidden=!audio;detalhe.textContent=audio?'Arquivo MP3: '+nomeArquivoAcervo(nome):'';detalhe.title=nome;
  const existe=state.aba==='editar'&&!!state.selecionado;
@@ -932,3 +934,5 @@ document.getElementById('localizarMp3R2')?.addEventListener('click',async()=>{
   msg('MP3 localizado. Clique em Salvar para confirmar o vínculo.','alerta');
  }catch(e){msg(e.message,'erro');}finally{botao.disabled=false;}
 });
+
+$('audio').addEventListener('input',atualizarUploadR2);
