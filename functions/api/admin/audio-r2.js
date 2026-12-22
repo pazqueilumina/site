@@ -136,7 +136,9 @@ export async function onRequestPost({ request, env }) {
       const o=await r2.get(origem,{onlyIf:{etagMatches:etag}});
       if(!o?.body)throw new Error('Arquivo de origem alterado: '+origem);
       const meta={...o.customMetadata};if(novoPid)meta.palestra=novoPid;
-      const salvo=await r2.put(destino,o.body,{httpMetadata:o.httpMetadata,customMetadata:meta,...(condicao?{onlyIf:condicao}:{})});
+      const fluxo=new FixedLengthStream(o.size);
+      const envio=o.body.pipeTo(fluxo.writable);
+      const [salvo]=await Promise.all([r2.put(destino,fluxo.readable,{httpMetadata:o.httpMetadata,customMetadata:meta,...(condicao?{onlyIf:condicao}:{})}),envio]);
       if(!salvo||salvo.size!==o.size)throw new Error('Cópia não confirmada: '+destino);
       return salvo;
     }
