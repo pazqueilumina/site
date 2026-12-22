@@ -942,8 +942,9 @@ $('corrigirTrocaMp3')?.addEventListener('click',async()=>{
  if(!pid||state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){msg('Salve ou descarte as alterações primeiro.','alerta');return;}
  const outro=prompt('Código da outra palestra com MP3 invertido (ex.: PAL-0098):');
  if(!outro)return;
- const id=outro.trim().toUpperCase();
- if(!/^PAL-\d{4,}$/.test(id)||id===pid){msg('Código inválido.','erro');return;}
+ const entrada=outro.trim().toUpperCase();
+ const id=/^(?:(?:PAL|ARQ)-)?\d+(?:\.MP3)?$/.test(entrada)?'PAL-'+entrada.replace(/^(PAL|ARQ)-/,'').replace(/\.MP3$/,'').padStart(4,'0'):entrada;
+ if(!/^PAL-\d{4,}$/.test(id)||id===pid){alert('Informe o código da OUTRA palestra, diferente de '+pid+'. Exemplo: '+(pid==='PAL-0097'?'PAL-0098':'PAL-0097')+'.');return;}
  if(!confirm('Trocar fisicamente os MP3 de '+pid+' e '+id+' e corrigir ambos os vínculos? Confirme somente se já ouviu os dois áudios. Serão mantidas cópias de recuperação.'))return;
  botao.disabled=true;state.r2Uploading=true;const rotulo=botao.textContent;botao.textContent='Trocando MP3…';
  try{const r=await enviarJsonR2({acao:'corrigir-troca',pid,outro:id,confirmar:true});if(!r.ok||!r.commit)throw new Error('A API não confirmou a troca.');state.r2Uploading=false;alert('Troca concluída. Commit: '+r.commit+'. Aguarde o deploy antes de atualizar.');msg('Troca concluída. Aguarde o deploy.','alerta');}
