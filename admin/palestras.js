@@ -940,12 +940,20 @@ $('audio').addEventListener('input',atualizarUploadR2);
 $('corrigirTrocaMp3')?.addEventListener('click',async()=>{
  const pid=state.selecionado,botao=$('corrigirTrocaMp3');
  if(!pid||state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading||$('arquivoMp3R2').files.length||$('arquivoPdfGithub').files.length){msg('Salve ou descarte as alterações primeiro.','alerta');return;}
- const outro=prompt('Código da outra palestra com MP3 invertido (ex.: PAL-0098):');
- if(!outro)return;
- const entrada=outro.trim().toUpperCase();
- const id=/^(?:(?:PAL|ARQ)-)?\d+(?:\.MP3)?$/.test(entrada)?'PAL-'+entrada.replace(/^(PAL|ARQ)-/,'').replace(/\.MP3$/,'').padStart(4,'0'):entrada;
- if(!/^PAL-\d{4,}$/.test(id)||id===pid){alert('Informe o código da OUTRA palestra, diferente de '+pid+'. Exemplo: '+(pid==='PAL-0097'?'PAL-0098':'PAL-0097')+'.');return;}
- if(!confirm('Trocar fisicamente os MP3 de '+pid+' e '+id+' e corrigir ambos os vínculos? Confirme somente se já ouviu os dois áudios. Serão mantidas cópias de recuperação.'))return;
+ const desejado=prompt('Código do MP3 desejado para '+pid+':',pid.replace('PAL-','ARQ-'));
+ if(!desejado)return;
+ const entrada=desejado.trim().toUpperCase();
+ const codigo=/^(?:(?:PAL|PAU|ARQ)-?\s*)?\d+(?:\.MP3)?$/.test(entrada)?'PAL-'+entrada.replace(/^(PAL|PAU|ARQ)-?\s*/,'').replace(/\.MP3$/,'').padStart(4,'0'):'';
+ if(codigo!==pid){alert('Para corrigir os nomes físicos, informe o código do MP3 correspondente à palestra atual: '+pid+'.');return;}
+ const chaveAudio=p=>{try{const u=new URL(p.audio);return u.origin==='https://audio.pazqueilumina.com.br'?decodeURIComponent(u.pathname):'';}catch{return '';}};
+ const atual=state.dados.palestras.find(p=>p.pid===pid);
+ const caminho=chaveAudio(atual||{});
+ const prefixo=caminho.startsWith('/teste-admin/')?'/teste-admin/':'/';
+ if(caminho===prefixo+pid+'.mp3'){alert('O MP3 já possui o código correto.');return;}
+ const id=caminho.match(/\/(PAL-\d{4,})\.mp3$/)?.[1];
+ const outra=state.dados.palestras.find(p=>p.pid===id);
+ if(!id||!outra||chaveAudio(outra)!==prefixo+pid+'.mp3'){alert('Não foi encontrada uma inversão recíproca. Nenhum arquivo foi alterado.');return;}
+ if(!confirm('Corrigir os arquivos de '+pid+' e '+id+'? Cada palestra manterá seu áudio atual, com o nome físico correto. Serão mantidas cópias de recuperação.'))return;
  botao.disabled=true;state.r2Uploading=true;const rotulo=botao.textContent;botao.textContent='Trocando MP3…';
  try{const r=await enviarJsonR2({acao:'corrigir-troca',pid,outro:id,confirmar:true});if(!r.ok||!r.commit)throw new Error('A API não confirmou a troca.');state.r2Uploading=false;alert('Troca concluída. Commit: '+r.commit+'. Aguarde o deploy antes de atualizar.');msg('Troca concluída. Aguarde o deploy.','alerta');}
  catch(e){alert('Não foi possível confirmar a troca: '+e.message);msg(e.message,'erro');}finally{state.r2Uploading=false;botao.disabled=false;botao.textContent=rotulo;}
