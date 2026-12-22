@@ -123,6 +123,20 @@ export async function onRequestPost({ request, env }) {
   if (!validoPid(pid)) return json({ erro: 'ID da palestra inválido.' }, 400);
   const key = chave(pid, branch);
 
+  if (acao === 'localizar') {
+    if (!env.GITHUB_TOKEN) return json({erro:'Token do GitHub não configurado.'},503);
+    try {
+      const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
+      if (!atual.dados.palestras.some(p => p.pid === pid)) return json({erro:'Salve primeiro a palestra.'},409);
+      const objeto = await r2.head(key);
+      if (!objeto) return json({ok:true,encontrado:false});
+      const vinculados = atual.dados.palestras.filter(p => {
+        try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1)) === key; } catch { return false; }
+      }).map(p => ({pid:p.pid,titulo:p.titulo}));
+      return json({ok:true,encontrado:true,url:URL_PUBLICA+key+'?v='+encodeURIComponent(objeto.etag),tamanho:objeto.size,vinculados});
+    } catch(e) { return json({erro:e.message},502); }
+  }
+
   if (acao === 'iniciar') {
     const { nome, tamanho } = payload;
     if (typeof nome !== 'string' || nome.length > 255 || !/\.mp3$/i.test(nome) ||
