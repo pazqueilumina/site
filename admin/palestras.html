@@ -11,7 +11,7 @@
   <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/vinculos-agenda.js?v=pendencias-20261211"></script>
   <script defer src="/js/video-acervo.js?v=2fe58fda191c"></script>
-  <script defer src="/admin/palestras.js?v=ouvir-mp3-20261222"></script>
+  <script defer src="/admin/palestras.js?v=troca-mp3-20261222"></script>
 <link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 <link rel="stylesheet" href="/admin/presenca.css?v=direita-20261130"><script defer src="/admin/presenca.js?v=1"></script><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20261208sun">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261208sun">
@@ -86,7 +86,7 @@
             </div>
             <label>Situação da gravação<select id="situacaoGravacao"><option value="nao-informado">Não informado</option><option value="gravada">Gravada</option><option value="nao-gravada">Não foi gravada</option></select></label>
             <div class="campo-youtube"><div class="rotulo-youtube"><label for="youtube">URL do vídeo</label><a id="abrirYoutube" target="_blank" rel="noopener noreferrer" hidden>Abrir vídeo ↗</a></div><input id="youtube" type="url" placeholder="YouTube, Instagram ou Facebook"></div>
-            <label><span style="display:flex;justify-content:space-between;align-items:center;gap:8px">Link do MP3 existente<a id="ouvirMp3" target="_blank" rel="noopener noreferrer" hidden>▶ Ouvir MP3 ↗</a></span><input id="audio" placeholder="https://... ou /audio/..." maxlength="1500"></label><button id="localizarMp3R2" class="botao secundario" type="button">Localizar no R2</button><p id="audioVinculadoNome" class="ajuda" hidden></p>
+            <label><span style="display:flex;justify-content:space-between;align-items:center;gap:8px">Link do MP3 existente<a id="ouvirMp3" target="_blank" rel="noopener noreferrer" hidden>▶ Ouvir MP3 ↗</a></span><input id="audio" placeholder="https://... ou /audio/..." maxlength="1500"></label><button id="localizarMp3R2" class="botao secundario" type="button">Localizar no R2</button> <button id="corrigirTrocaMp3" class="botao secundario" type="button">Corrigir troca de MP3</button><p id="audioVinculadoNome" class="ajuda" hidden></p>
             <div class="upload-r2" aria-labelledby="tituloUploadR2">
               <strong id="tituloUploadR2">Enviar MP3 do computador para o R2</strong>
               
