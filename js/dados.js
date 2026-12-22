@@ -559,16 +559,6 @@ const DADOS = {
       "localId": "centro-espirita-cristofilos"
     },
     {
-      "id": "evt-0023",
-      "data": "2026-12-23",
-      "horario": "20:00",
-      "titulo": "Homenagem a Yvonne do Amaral Pereira",
-      "local": "Consolador - Comunidade Espírita Cristã",
-      "endereco": "Rua Cinco de Julho, 276, Copacabana, Rio de Janeiro",
-      "bairro": "Copacabana",
-      "localId": "consolador-comunidade-espirita-crista"
-    },
-    {
       "id": "evt-0024",
       "data": "2026-12-25",
       "horario": "20:00",
