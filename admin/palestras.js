@@ -945,7 +945,7 @@ $('corrigirTrocaMp3')?.addEventListener('click',async()=>{
  const id=outro.trim().toUpperCase();
  if(!/^PAL-\d{4,}$/.test(id)||id===pid){msg('Código inválido.','erro');return;}
  if(!confirm('Trocar fisicamente os MP3 de '+pid+' e '+id+' e corrigir ambos os vínculos? Confirme somente se já ouviu os dois áudios. Serão mantidas cópias de recuperação.'))return;
- botao.disabled=true;state.r2Uploading=true;
- try{const r=await enviarJsonR2({acao:'corrigir-troca',pid,outro:id,confirmar:true});alert('Troca concluída. Commit: '+r.commit+'. Recarregue após o deploy.');location.reload();}
- catch(e){msg(e.message,'erro');}finally{state.r2Uploading=false;botao.disabled=false;}
+ botao.disabled=true;state.r2Uploading=true;const rotulo=botao.textContent;botao.textContent='Trocando MP3…';
+ try{const r=await enviarJsonR2({acao:'corrigir-troca',pid,outro:id,confirmar:true});if(!r.ok||!r.commit)throw new Error('A API não confirmou a troca.');state.r2Uploading=false;alert('Troca concluída. Commit: '+r.commit+'. Aguarde o deploy antes de atualizar.');msg('Troca concluída. Aguarde o deploy.','alerta');}
+ catch(e){alert('Não foi possível confirmar a troca: '+e.message);msg(e.message,'erro');}finally{state.r2Uploading=false;botao.disabled=false;botao.textContent=rotulo;}
 });
