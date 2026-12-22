@@ -614,7 +614,7 @@ const DADOS = {
       "id": "evt-10013246",
       "data": "2027-01-26",
       "horario": "14:30",
-      "titulo": "Tema a definir",
+      "titulo": "O Cristo que precisamos descobrir",
       "local": "Consolador - Comunidade Espírita Cristã",
       "localId": "consolador-comunidade-espirita-crista"
     },
