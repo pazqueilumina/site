@@ -559,6 +559,15 @@ const DADOS = {
       "localId": "centro-espirita-cristofilos"
     },
     {
+      "id": "evt-3115b996-3078-4896-8bf0-aeb33ff866a4",
+      "data": "2026-12-21",
+      "horario": "20:00",
+      "titulo": "Homenagem à Yvonne do Amaral Pereira",
+      "local": "Consolador - Comunidade Espírita Cristã",
+      "link": "https://www.youtube.com/watch?v=GgqASyDynvY&t=2854s",
+      "localId": "consolador-comunidade-espirita-crista"
+    },
+    {
       "id": "evt-0024",
       "data": "2026-12-25",
       "horario": "20:00",
