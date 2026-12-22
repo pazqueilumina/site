@@ -916,3 +916,19 @@ document.getElementById('limparMp3Orfaos')?.addEventListener('click',async()=>{
  }catch(e){msg('Falha na limpeza: '+e.message,'erro');alert('Falha na limpeza: '+e.message);}
  finally{botao.disabled=false;}
 });
+
+document.getElementById('localizarMp3R2')?.addEventListener('click',async()=>{
+ const pid=state.selecionado, botao=$('localizarMp3R2');
+ if(!pid||!state.publicados.has(pid)){msg('Salve primeiro a palestra.','alerta');return;}
+ if(state.autoSaving||state.r2Uploading||state.pdfUploading)return;
+ botao.disabled=true;
+ try{
+  const r=await enviarJsonR2({acao:'localizar',pid});
+  if(state.selecionado!==pid)return;
+  if(!r.encontrado){msg('Nenhum MP3 encontrado no R2 para '+pid+'.','alerta');return;}
+  const outros=r.vinculados.filter(p=>p.pid!==pid);
+  if(!confirm('MP3 encontrado: '+pid+'.mp3 ('+(r.tamanho/1048576).toFixed(1)+' MB).'+(outros.length?' Já vinculado a: '+outros.map(p=>p.pid+' — '+p.titulo).join('; ')+'.':'')+' Confirme que o áudio corresponde ao vídeo atual antes de vincular. Continuar?'))return;
+  $('audio').value=r.url;$('audio').dispatchEvent(new Event('input',{bubbles:true}));state.formDirty=true;
+  msg('MP3 localizado. Clique em Salvar para confirmar o vínculo.','alerta');
+ }catch(e){msg(e.message,'erro');}finally{botao.disabled=false;}
+});
