@@ -590,7 +590,7 @@ const DADOS = {
       "id": "evt-10013245",
       "data": "2027-01-04",
       "horario": "20:00",
-      "titulo": "Tema a definir",
+      "titulo": "Ano Novo, Vida Nova, o que precisamos transformar em nóe.",
       "local": "Consolador - Comunidade Espírita Cristã",
       "localId": "consolador-comunidade-espirita-crista"
     },
