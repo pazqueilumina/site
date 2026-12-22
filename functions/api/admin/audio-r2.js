@@ -1,5 +1,5 @@
 import { branchDaRequisicao } from '../../../server_lib/branch.js';
-import { lerArquivo } from '../../../server_lib/palestras.js';
+import { lerArquivo, gravarArquivo } from '../../../server_lib/palestras.js';
 
 // Upload em partes de 8 MiB: cada requisição fica bem abaixo do limite de corpo
 // de uma Cloudflare Pages Function, inclusive no plano gratuito.
@@ -122,6 +122,51 @@ export async function onRequestPost({ request, env }) {
   }
   if (!validoPid(pid)) return json({ erro: 'ID da palestra inválido.' }, 400);
   const key = chave(pid, branch);
+
+  if (acao === 'corrigir-troca') {
+    const outro = payload.outro;
+    if (!validoPid(outro) || outro === pid || payload.confirmar !== true || !env.GITHUB_TOKEN) return json({erro:'Confirmação ou IDs inválidos.'},400);
+    const k2 = chave(outro,branch);
+    const chaveAudio = p => {try {const u=new URL(p.audio);return u.origin===new URL(URL_PUBLICA).origin?decodeURIComponent(u.pathname.slice(1)):'';}catch{return '';}};
+    const lock = 'trocas-mp3/'+branch+'/'+[pid,outro].sort().join('-')+'/lock';
+    let bloqueado=false, alterou=false, gravou=false;
+    const pasta=lock.slice(0,-4)+crypto.randomUUID()+'/';
+    const b1=pasta+pid+'.mp3', b2=pasta+outro+'.mp3';
+    async function copiar(origem,destino,etag,condicao,novoPid){
+      const o=await r2.get(origem,{onlyIf:{etagMatches:etag}});
+      if(!o?.body)throw new Error('Arquivo de origem alterado: '+origem);
+      const meta={...o.customMetadata};if(novoPid)meta.palestra=novoPid;
+      const salvo=await r2.put(destino,o.body,{httpMetadata:o.httpMetadata,customMetadata:meta,...(condicao?{onlyIf:condicao}:{})});
+      if(!salvo||salvo.size!==o.size)throw new Error('Cópia não confirmada: '+destino);
+      return salvo;
+    }
+    let original1,original2,backup1,backup2,novo1,novo2;
+    try{
+      const l=await r2.put(lock,pasta,{onlyIf:{etagDoesNotMatch:'*'}});
+      if(!l)return json({erro:'Já existe uma troca em andamento ou pendente de recuperação.'},409);
+      bloqueado=true;
+      const atual=await lerArquivo(env.GITHUB_TOKEN,branch);
+      const p=atual.dados.palestras.find(p=>p.pid===pid),q=atual.dados.palestras.find(p=>p.pid===outro);
+      if(!p||!q||chaveAudio(p)!==k2||chaveAudio(q)!==key||atual.dados.palestras.some(x=>x!==p&&x!==q&&[key,k2].includes(chaveAudio(x))))throw new Error('A troca exige dois vínculos invertidos e exclusivos.');
+      original1=await r2.head(key);original2=await r2.head(k2);
+      if(!original1||!original2)throw new Error('Um dos MP3 não existe.');
+      backup1=await copiar(key,b1,original1.etag);backup2=await copiar(k2,b2,original2.etag);
+      novo1=await copiar(b2,key,backup2.etag,{etagMatches:original1.etag},pid);alterou=true;
+      novo2=await copiar(b1,k2,backup1.etag,{etagMatches:original2.etag},outro);
+      p.audio=URL_PUBLICA+key+'?v='+encodeURIComponent(novo1.etag);
+      q.audio=URL_PUBLICA+k2+'?v='+encodeURIComponent(novo2.etag);
+      const resultado=await gravarArquivo(env.GITHUB_TOKEN,atual.dados,atual.sha,branch);gravou=true;
+      await r2.delete(lock);bloqueado=false;
+      return json({ok:true,commit:resultado.commit,backup:pasta});
+    }catch(e){
+      if(alterou&&!gravou){
+        // Não restaurar automaticamente: um commit pode ter sido aceito mesmo se a resposta falhou.
+        return json({erro:'Troca interrompida. Não repita a operação. Cópias preservadas em '+pasta+'. '+e.message},502);
+      }
+      if(bloqueado&&!alterou)await r2.delete(lock).catch(()=>{});
+      return json({erro:e.message},502);
+    }
+  }
 
   if (acao === 'localizar') {
     if (!env.GITHUB_TOKEN) return json({erro:'Token do GitHub não configurado.'},503);
