@@ -96,10 +96,15 @@ async function migrarVinculo(r2,env,branch,pid) {
   const p=atual.dados.palestras.find(x=>x.pid===pid);
   if(!p)throw new Error('Palestra não encontrada.');
   const origem=chaveVinculo(p);
-  if(origem.startsWith(prefix)&&/^ARQ-\d{4,}\.mp3$/.test(origem.slice(prefix.length)))return {ok:true,ignorado:true};
-  if(!origem.startsWith(prefix)||!/^PAL-\d{4,}\.mp3$/.test(origem.slice(prefix.length)))throw new Error('Vínculo legado não elegível.');
-  if(['PAL-0097','PAL-0098'].includes(pid))throw new Error('Áudios 0097 e 0098 precisam de verificação de procedência antes da migração.');
-  const destino=prefix+origem.slice(prefix.length).replace('PAL-','ARQ-');
+  if(origem.startsWith(prefix)&&/^ARQ-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(origem.slice(prefix.length)))return {ok:true,ignorado:true};
+  const id=origem.startsWith(prefix)&&/^PAL-(\d{4,})(?:-archive-[a-f0-9]{40})?\.mp3$/.exec(origem.slice(prefix.length));
+  if(!id)throw new Error('Vínculo legado não elegível.');
+  if(['PAL-0097','PAL-0098'].includes(pid)){
+    const par=atual.dados.palestras.find(x=>x.pid===(pid==='PAL-0097'?'PAL-0098':'PAL-0097'));
+    const [a,b]=await Promise.all([r2.head(origem),par&&chaveVinculo(par)?r2.head(chaveVinculo(par)):null]);
+    throw new Error('Áudios 0097 e 0098 requerem verificação da procedência antes da migração. '+(!a||!b?'Um objeto está ausente.':a.etag===b.etag?'ETags físicos iguais; provável duplicidade.':'ETags físicos distintos; conteúdo ainda não confirmado.'));
+  }
+  const destino=prefix+'ARQ-'+id[1]+'.mp3';
   if(atual.dados.palestras.some(x=>x!==p&&[origem,destino].includes(chaveVinculo(x))))throw new Error('Vínculo compartilhado ou destino ocupado.');
   const lock='migracao-arq/'+branch+'/'+destino.replaceAll('/','_')+'.lock';
   const l=await r2.put(lock,pid,{onlyIf:{etagDoesNotMatch:'*'}});
@@ -155,7 +160,7 @@ export async function onRequestPost({ request, env }) {
         try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin ? decodeURIComponent(u.pathname.slice(1)) : ''; } catch { return ''; }
       }));
       const prefix = branch === 'teste-admin' ? 'teste-admin/' : '';
-      const elegivel = o => o && /^ARQ-\d{4,}\.mp3$/.test(o.key.slice(prefix.length)) && o.key.startsWith(prefix) && !vinculados.has(o.key) && Date.now() - new Date(o.uploaded).getTime() > 86400000;
+      const elegivel = o => o && /^ARQ-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(o.key.slice(prefix.length)) && o.key.startsWith(prefix) && !vinculados.has(o.key) && Date.now() - new Date(o.uploaded).getTime() > 86400000;
       if (acao === 'listar-orfaos') {
         const arquivos = []; let cursor;
         do {
@@ -163,12 +168,14 @@ export async function onRequestPost({ request, env }) {
           for (const o of pagina.objects) if (elegivel(o)) arquivos.push({key:o.key, tamanho:o.size, etag:o.etag});
           cursor = pagina.truncated ? pagina.cursor : undefined;
         } while (cursor);
-        return json({ok:true, arquivos});
+        const protegidos=[];cursor=undefined;
+        do {const pagina=await r2.list({prefix:prefix+'PAL-',cursor});for(const o of pagina.objects)if(/^PAL-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(o.key.slice(prefix.length))&&!vinculados.has(o.key))protegidos.push({key:o.key,tamanho:o.size});cursor=pagina.truncated?pagina.cursor:undefined;}while(cursor);
+        return json({ok:true, arquivos, protegidos});
       }
       if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 100) return json({erro:'Seleção inválida (máximo 100 arquivos).'},400);
       const excluidos = [], ignorados = [];
       for (const item of payload.arquivos) {
-        if (!item || typeof item.key !== 'string' || !item.key.startsWith(prefix+'ARQ-') || !/^ARQ-\d{4,}\.mp3$/.test(item.key.slice(prefix.length))) continue;
+        if (!item || typeof item.key !== 'string' || !item.key.startsWith(prefix+'ARQ-') || !/^ARQ-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(item.key.slice(prefix.length))) continue;
         const o = await r2.head(item.key);
         const recente = await lerArquivo(env.GITHUB_TOKEN, branch);
         if (!elegivel(o) || o.etag !== item.etag || recente.dados.palestras.some(p => {try {const u=new URL(p.audio);return u.origin===new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1))===item.key;}catch{return false;}})) { ignorados.push(item.key); continue; }
@@ -238,7 +245,7 @@ export async function onRequestPost({ request, env }) {
       if (!atual.dados.palestras.some(p => p.pid === pid)) return json({erro:'Salve primeiro a palestra.'},409);
       const p=atual.dados.palestras.find(p=>p.pid===pid);
       const atualKey=chaveVinculo(p);const prefix=branch==='teste-admin'?'teste-admin/':'';
-      let localizado=atualKey.startsWith(prefix)&&/^(PAL|ARQ)-\d{4,}\.mp3$/.test(atualKey.slice(prefix.length))?atualKey:key;
+      let localizado=atualKey.startsWith(prefix)&&/^(PAL|ARQ)-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(atualKey.slice(prefix.length))?atualKey:key;
       let objeto=await r2.head(localizado);
       if(!objeto&&localizado===key){localizado=prefix+pid+'.mp3';objeto=await r2.head(localizado);}
       if (!objeto) return json({ok:true,encontrado:false});

@@ -911,7 +911,8 @@ document.getElementById('limparMp3Orfaos')?.addEventListener('click',async()=>{
  botao.disabled=true;
  try{
   await exigirSessaoAdmin();
-  const {arquivos}=await enviarJsonR2({acao:'listar-orfaos'});
+  const {arquivos,protegidos=[]}=await enviarJsonR2({acao:'listar-orfaos'});
+  if(protegidos.length)alert('MP3 PAL legados sem vínculo (preservados): '+protegidos.length+'\n'+protegidos.map(o=>o.key).join('\n'));
   if(!arquivos.length){alert('Nenhum MP3 órfão elegível para limpeza. Arquivos enviados nas últimas 24 horas são preservados.');return;}
   const lote=arquivos.slice(0,100);
   if(!confirm('MP3 sem vínculo encontrados: '+arquivos.length+'\n\n'+lote.map(o=>o.key+' — '+(o.tamanho/1048576).toFixed(1)+' MB').join('\n')+'\n\nExcluir definitivamente estes '+lote.length+' arquivos?'))return;
@@ -964,7 +965,7 @@ $('corrigirTrocaMp3')?.addEventListener('click',async()=>{
 
 $('migrarArqMp3')?.addEventListener('click',async()=>{
  if(state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading){msg('Salve ou descarte as alterações antes de migrar.','alerta');return;}
- const lista=state.dados.palestras.filter(p=>{try{return new URL(p.audio).origin==='https://audio.pazqueilumina.com.br'&&/\/PAL-\d{4,}\.mp3$/.test(new URL(p.audio).pathname);}catch{return false;}});
+ const lista=state.dados.palestras.filter(p=>{try{return new URL(p.audio).origin==='https://audio.pazqueilumina.com.br'&&/\/PAL-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(new URL(p.audio).pathname);}catch{return false;}});
  if(!lista.length){msg('Nenhum vínculo legado encontrado.','sucesso');return;}
  if(!confirm('Migrar '+lista.length+' vínculos para ARQ, preservando os originais e verificando as cópias?'))return;
  const b=$('migrarArqMp3'),erros=[];let total=0,commit='';

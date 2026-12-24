@@ -32,7 +32,7 @@ async function bounded(r,size){
 const PART=8*MiB;
 const root=(pid,tipo,f)=>'_migration/'+pid+'/'+tipo+'/'+f.sha+'/';
 const partKey=(prefix,i)=>prefix+'part-'+i;
-const destination=(pid,tipo,f)=>tipo==='audio'?'https://audio.pazqueilumina.com.br/'+pid+'-archive-'+f.sha+'.mp3':'/pdf/'+pid+'-archive-'+f.sha.slice(0,12)+'.pdf';
+const destination=(pid,tipo,f)=>tipo==='audio'?'https://audio.pazqueilumina.com.br/'+pid.replace(/^PAL-/, 'ARQ-')+'-archive-'+f.sha+'.mp3':'/pdf/'+pid.replace(/^PAL-/, 'ARQ-')+'-archive-'+f.sha.slice(0,12)+'.pdf';
 async function metadata(ident,tipo){return arquivo(await (await archiveFetch('https://archive.org/metadata/'+encodeURIComponent(ident))).json(),tipo);}
 async function readPart(bucket,prefix,i,size){const o=await bucket.get(partKey(prefix,i));if(!o||o.size!==size)throw Error('Parte '+(i+1)+' ausente ou incompleta.');return bounded(new Response(o.body),size);}
 function partSize(f,i){return Math.min(PART,f.size-i*PART);}
@@ -40,7 +40,7 @@ async function status(bucket,prefix,f){const list=await bucket.list({prefix:pref
 async function verifiedAudio(bucket,key,f,ident){const o=await bucket.head(key);if(!o)return false;if(o.size!==f.size||o.customMetadata?.archiveSha1!==f.sha||o.customMetadata?.archiveItem!==ident)throw Error('MP3 existente não corresponde à origem. Não substituído.');return true;}
 async function verifiedPdf(env,branch,path,sha,size){const r=await fetch(REPO+path+'?ref='+encodeURIComponent(branch),{headers:ghHeaders(env.GITHUB_TOKEN),cache:'no-store'});if(r.status===404)return false;if(!r.ok)throw Error('GitHub: HTTP '+r.status);const x=await r.json();if(x.sha!==sha||x.size!==size)throw Error('PDF existente não corresponde à origem. Não substituído.');return true;}
 async function finishAudio(bucket,prefix,pid,f,ident){
- const key=pid+'-archive-'+f.sha+'.mp3';if(await verifiedAudio(bucket,key,f,ident))return;
+ const key=pid.replace(/^PAL-/, 'ARQ-')+'-archive-'+f.sha+'.mp3';if(await verifiedAudio(bucket,key,f,ident))return;
  const up=await bucket.createMultipartUpload(key,{httpMetadata:{contentType:'audio/mpeg'},customMetadata:{palestra:pid,ambiente:'main',archiveSha1:f.sha,archiveItem:ident}});
  const digest=new crypto.DigestStream('SHA-1'),writer=digest.getWriter(),parts=[];
  try{
@@ -88,7 +88,7 @@ export async function onRequestPost({request,env}){
    const v=await m.json();if(v.origem!==esperado)throw Error('Origem modificada. Inicie novamente.');f=v.f;
   }
   const prefix=root(pid,tipo,f),total=Math.ceil(f.size/PART);
-  const key=pid+'-archive-'+f.sha+'.mp3';
+  const key=pid.replace(/^PAL-/, 'ARQ-')+'-archive-'+f.sha+'.mp3';
   const ready=tipo==='audio'&&await verifiedAudio(bucket,key,f,ident);
   if(acao==='iniciar')return json({ok:true,size:f.size,partSize:PART,total,parts:ready?Array.from({length:total},(_,i)=>i):await status(bucket,prefix,f),ready});
   if(acao==='parte'){
