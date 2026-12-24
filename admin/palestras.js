@@ -142,7 +142,7 @@ function usarPdfCompartilhado(pid){
  limparSelecaoPdf();$('pdf').value=origem.pdf;$('materialApresentacao').value='possui';state.formDirty=true;
  $('modalPdfCompartilhado').close();atualizarUploadPdf();msg('PDF de '+origem.pid+' selecionado. Clique em Salvar para publicar o vínculo.','sucesso');
 }
-function nomeArquivoAcervo(nome){return nome.replace(/^PAL-(\d+)(?:-[a-f0-9]+)?\.(pdf|mp3)$/i,'ARQ-$1');}
+function nomeArquivoAcervo(nome){return nome;}
 function abrirPalestraVinculada(pid){
  selecionar(pid);
  if(state.selecionado!==pid)return;
@@ -205,9 +205,12 @@ for(const id of ['situacaoGravacao','youtube','audio','arquivoMp3R2']){
  $(id).addEventListener('change',atualizarUploadR2);
  $(id).addEventListener('input',atualizarGravacao);
 }
+function urlAudioLimpa(valor){try{const u=new URL(valor);if(u.origin!=='https://audio.pazqueilumina.com.br'||!u.searchParams.has('v'))return valor;u.searchParams.delete('v');return u.href;}catch{return valor;}}
+function definirAudio(valor){const campo=$('audio');campo.value=urlAudioLimpa(valor);campo.dataset.original=valor;campo.dataset.limpa=campo.value;}
+function audioCompleto(){const campo=$('audio');return campo.value.trim()===campo.dataset.limpa?campo.dataset.original||campo.value.trim():campo.value.trim();}
 function atualizarUploadR2(){
  const sem=atualizarGravacao();
- const audio=$('audio').value.trim(),detalhe=$('audioVinculadoNome');
+ const audio=audioCompleto(),detalhe=$('audioVinculadoNome');
  const ouvir=$('ouvirMp3');
  if(ouvir){let url=null;try{if(audio){const u=new URL(audio,location.origin);if(u.protocol==='https:'||(u.origin===location.origin&&u.protocol==='http:'))url=u.href;}}catch{} ouvir.hidden=!url;if(url)ouvir.href=url;else ouvir.removeAttribute('href');}
  let nome='';try{nome=decodeURIComponent(new URL(audio,location.origin).pathname.split('/').pop()||'');}catch{}
@@ -270,9 +273,9 @@ async function enviarMp3R2(){
   const fim=await enviarJsonR2({acao:'concluir',pid,uploadId,tamanho:arquivo.size,partes,substituir:true,etagAnterior:inicio.etagAnterior});
   if(!fim.url)throw new Error('O R2 não devolveu o endereço do arquivo.');
   // O arquivo já está no R2, mas o cadastro ainda depende de Salvar + Publicar alterações.
-  $('audio').value=fim.url;state.formDirty=true;
+  definirAudio(fim.url);state.formDirty=true;
   $('arquivoMp3R2').value='';
-  status.textContent=`MP3 ${nomeArquivoAcervo(pid+'.mp3')} enviado ao R2. Vinculando ao cadastro…`;
+  status.textContent=`MP3 ${new URL(fim.url).pathname.split('/').pop()} enviado ao R2. Vinculando ao cadastro…`;
   status.className='upload-r2-status sucesso';
   if(!state.autoSaving)msg('MP3 no R2. O vínculo ainda precisa ser publicado no GitHub.','sucesso');
   return true;
@@ -410,7 +413,7 @@ function preencher(p){
   }
   $('situacaoAgenda').value=p.eventoId?'vinculada':p.situacaoAgenda==='online'?'online':'pendente';$('plataformaOnline').value=p.plataformaOnline||'';$('eventoId').value=p.eventoId||'';atualizarVinculoAgenda();
  $('youtube').value=PqiVideo.link(p);atualizarLinkYoutube();
- $('audio').value=p.audio||'';$('situacaoGravacao').value=p.situacaoGravacao||'nao-informado';$('pdf').value=p.pdf||'';$('materialApresentacao').value=p.materialApresentacao||'nao-informado';$('serie').value=p.serie||'temas';
+ definirAudio(p.audio||'');$('situacaoGravacao').value=p.situacaoGravacao||'nao-informado';$('pdf').value=p.pdf||'';$('materialApresentacao').value=p.materialApresentacao||'nao-informado';$('serie').value=p.serie||'temas';
  const centro=$('centroId');if(p.centroId&&!Array.from(centro.options).some(o=>o.value===p.centroId)){
   const opt=document.createElement('option');opt.value=p.centroId;opt.textContent='Centro não encontrado: '+p.centroId;centro.append(opt);
  }centro.value=p.centroId||'';
@@ -461,14 +464,14 @@ function salvar(preservarArquivos=false,interno=false){if(state.r2Uploading||sta
  const video=PqiVideo.parse($('youtube').value);if(!video){msg('Informe um link de vídeo do YouTube, Instagram ou Facebook.','erro');return false;}
  const duplicate=video.key&&state.dados.palestras.find(p=>PqiVideo.of(p)?.key===video.key&&p.pid!==state.selecionado);
  if(duplicate){msg('Este vídeo já pertence a ','erro');const link=document.createElement('button');link.type='button';link.textContent=duplicate.pid;link.style.cssText='font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer';link.addEventListener('click',()=>{abrirPalestraVinculada(duplicate.pid);if(state.selecionado===duplicate.pid)$('mensagemP').hidden=true;});$('mensagemTexto').append(link,document.createTextNode('. Abra o registro existente.'));return false;}
- let audio=$('audio').value.trim();const pdf=$('pdf').value.trim();
+ let audio=audioCompleto();const pdf=$('pdf').value.trim();
  if([audio,pdf].some(v=>v&&!/^(https:\/\/|\/)/.test(v))){msg('Links de áudio e PDF devem começar com https:// ou /.','erro');return false;}
  const eventoId=$('eventoId').value,evento=eventoDaAgenda(eventoId),online=$('situacaoAgenda').value==='online';
  if(!(evento?.data||$('data').value)){msg('Informe a data da apresentação.','erro');return false;}
   if(eventoId&&!evento){msg('O evento vinculado não foi encontrado na Agenda. Selecione outro ou remova o vínculo.','erro');return false;}
   if(eventoId&&state.dados.palestras.some(p=>p.ativo!==false&&p.eventoId===eventoId&&p.pid!==state.selecionado)){msg('Este evento já está vinculado a outra palestra ativa.','erro');return false;}
   const pid=state.selecionado||novoId();const old=state.dados.palestras.find(p=>p.pid===pid)||{};
-  if(old.audio&&audio===old.audio&&PqiVideo.of(old)?.key!==video.key){if(!confirm('O vídeo foi alterado. Remover o vínculo do MP3 anterior? O arquivo será preservado até ser substituído.'))return false;audio='';$('audio').value='';}
+  if(old.audio&&audio===old.audio&&PqiVideo.of(old)?.key!==video.key){if(!confirm('O vídeo foi alterado. Remover o vínculo do MP3 anterior? O arquivo será preservado até ser substituído.'))return false;audio='';definirAudio('');}
   const arquivo=old.apresentacaoOriginal||'';
  if(arquivo&&(/[\\/]/.test(arquivo)||!/\.(ppt|pptx|pdf)$/i.test(arquivo))){msg('Nome do arquivo importado inválido em '+pid+'. Corrija-o pelo CSV.','erro');return false;}
  const titulo=state.selecionado&&!state.tituloEditado&&old.titulo?old.titulo:tituloSemPontoFinal($('titulo').value);
@@ -929,8 +932,8 @@ document.getElementById('localizarMp3R2')?.addEventListener('click',async()=>{
   if(state.selecionado!==pid)return;
   if(!r.encontrado){msg('Nenhum MP3 encontrado no R2 para '+pid+'.','alerta');return;}
   const outros=r.vinculados.filter(p=>p.pid!==pid);
-  if(!confirm('MP3 encontrado: '+pid+'.mp3 ('+(r.tamanho/1048576).toFixed(1)+' MB).'+(outros.length?' Já vinculado a: '+outros.map(p=>p.pid+' — '+p.titulo).join('; ')+'.':'')+' Confirme que o áudio corresponde ao vídeo atual antes de vincular. Continuar?'))return;
-  $('audio').value=r.url;$('audio').dispatchEvent(new Event('input',{bubbles:true}));state.formDirty=true;
+  if(!confirm('MP3 encontrado: '+new URL(r.url).pathname.split('/').pop()+' ('+(r.tamanho/1048576).toFixed(1)+' MB).'+(outros.length?' Já vinculado a: '+outros.map(p=>p.pid+' — '+p.titulo).join('; ')+'.':'')+' Confirme que o áudio corresponde ao vídeo atual antes de vincular. Continuar?'))return;
+  definirAudio(r.url);$('audio').dispatchEvent(new Event('input',{bubbles:true}));state.formDirty=true;
   msg('MP3 localizado. Clique em Salvar para confirmar o vínculo.','alerta');
  }catch(e){msg(e.message,'erro');}finally{botao.disabled=false;}
 });
@@ -949,12 +952,24 @@ $('corrigirTrocaMp3')?.addEventListener('click',async()=>{
  const atual=state.dados.palestras.find(p=>p.pid===pid);
  const caminho=chaveAudio(atual||{});
  const prefixo=caminho.startsWith('/teste-admin/')?'/teste-admin/':'/';
- if(caminho===prefixo+pid+'.mp3'){alert('O MP3 já possui o código correto.');return;}
- const id=caminho.match(/\/(PAL-\d{4,})\.mp3$/)?.[1];
+ if([prefixo+pid+'.mp3',prefixo+pid.replace('PAL-','ARQ-')+'.mp3'].includes(caminho)){alert('O MP3 já possui o código correto.');return;}
+ const id=caminho.match(/\/((?:PAL|ARQ)-\d{4,})\.mp3$/)?.[1]?.replace('ARQ-','PAL-');
  const outra=state.dados.palestras.find(p=>p.pid===id);
- if(!id||!outra||chaveAudio(outra)!==prefixo+pid+'.mp3'){alert('Não foi encontrada uma inversão recíproca. Nenhum arquivo foi alterado.');return;}
+ if(!id||!outra||![prefixo+pid+'.mp3',prefixo+pid.replace('PAL-','ARQ-')+'.mp3'].includes(chaveAudio(outra))){alert('Não foi encontrada uma inversão recíproca. Nenhum arquivo foi alterado.');return;}
  if(!confirm('Corrigir os arquivos de '+pid+' e '+id+'? Cada palestra manterá seu áudio atual, com o nome físico correto. Serão mantidas cópias de recuperação.'))return;
  botao.disabled=true;state.r2Uploading=true;const rotulo=botao.textContent;botao.textContent='Trocando MP3…';
  try{const r=await enviarJsonR2({acao:'corrigir-troca',pid,outro:id,confirmar:true});if(!r.ok||!r.commit)throw new Error('A API não confirmou a troca.');state.r2Uploading=false;alert('Troca concluída. Commit: '+r.commit+'. Aguarde o deploy antes de atualizar.');msg('Troca concluída. Aguarde o deploy.','alerta');}
  catch(e){alert('Não foi possível confirmar a troca: '+e.message);msg(e.message,'erro');}finally{state.r2Uploading=false;botao.disabled=false;botao.textContent=rotulo;}
+});
+
+$('migrarArqMp3')?.addEventListener('click',async()=>{
+ if(state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading){msg('Salve ou descarte as alterações antes de migrar.','alerta');return;}
+ const lista=state.dados.palestras.filter(p=>{try{return new URL(p.audio).origin==='https://audio.pazqueilumina.com.br'&&/\/PAL-\d{4,}\.mp3$/.test(new URL(p.audio).pathname);}catch{return false;}});
+ if(!lista.length){msg('Nenhum vínculo legado encontrado.','sucesso');return;}
+ if(!confirm('Migrar '+lista.length+' vínculos para ARQ, preservando os originais e verificando as cópias?'))return;
+ const b=$('migrarArqMp3'),erros=[];let total=0,commit='';
+ state.r2Uploading=true;b.disabled=true;
+ try{await exigirSessaoAdmin();for(const p of lista){b.textContent='Migrando '+(total+erros.length+1)+'/'+lista.length;try{const r=await enviarJsonR2({acao:'migrar-arq',pid:p.pid,confirmar:true});if(r.commit)commit=r.commit;total++;}catch(e){erros.push(p.pid+': '+e.message);}}
+ if(commit)acompanharPublicacao(commit);alert('Processados: '+total+'; pendentes: '+erros.length+'\n'+erros.join('\n'));await carregar();msg('Migração encerrada. Cadastro recarregado.','sucesso');}
+ catch(e){msg(e.message,'erro');}finally{state.r2Uploading=false;b.disabled=false;b.textContent='Migrar MP3 para ARQ';}
 });

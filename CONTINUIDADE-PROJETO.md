@@ -1772,3 +1772,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 
 ### 11/12/2026 — Recuperação de três URLs de palestras
 - Atualização autorizada por André. Rollback: `c792cfbf48d8c631ca918aa937a92ed451a94b01` (restaurar somente youtubeId e statusAudio dos três registros). Links recuperados dos respectivos eventos em js/dados.js: PAL-0090 3NcYFOePZrg, PAL-0093 9LMLXRNPbeg, PAL-0094 vgrA8fcP80I. IDs não duplicados no catálogo; statusAudio pendente. Nenhum áudio gerado ou enviado. Demais registros preservados. Publicação automática Pages a verificar.
+
+
+### 24/12/2026 — Separação de identificadores PAL e ARQ
+- Autorizado por André; ponto de retorno c329be10f26c085626224dca9fd9a6451063a16f. Cadastro: 110 palestras, 60 vínculos MP3 PAL. Migração de PDFs em Git por cópia de 32 blobs idênticos (42 vínculos), mantendo originais; nomes ARQ com sufixo de versão somente em colisão. Novos PDFs do painel usam ARQ, com versão por hash em substituições. Upload MP3 passa a usar ARQ; localização considera vínculo real, ARQ e legado; troca suporta inversões recíprocas dos dois padrões. Limpeza normal preserva todos os PAL legados. Campo administrativo oculta apenas o parâmetro v das URLs R2, mantendo valor completo para reprodução e gravação.
+- Migração MP3 em lote no painel autenticado, um objeto por requisição, cópia condicional e conferência SHA-256 por blocos antes de gravar o catálogo; originais preservados. Não executada no R2 por falta de acesso autenticado direto nesta sessão. 0097 e 0098 têm URLs próprias porém v idêntico; bloqueadas na migração até verificar procedência; não repetir troca. Implementação e testes de sintaxe JS locais; teste integral no Cloudflare e confirmação de deploy pendentes. Nenhum Worker ou credencial novo.

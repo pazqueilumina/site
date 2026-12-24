@@ -35,7 +35,7 @@ function nomeSeguro(pid, original) {
     .replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '').slice(0, 75).replace(/-+$/g, '');
   if (!base) return null;
-  return pid + '-' + base + '.pdf';
+  return pid.replace(/^PAL-/, 'ARQ-') + '.pdf';
 }
 
 function base64(bytes) {
@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
   if (!/^PAL-\d{4,}$/.test(pid || '') || pid.length > 32) {
     return json({ erro: 'ID da palestra inválido.' }, 400);
   }
-  const nome = nomeSeguro(pid, original);
+  let nome = nomeSeguro(pid, original);
   if (!nome) return json({ erro: 'Nome de arquivo PDF inválido.' }, 400);
 
   const declared = Number(request.headers.get('Content-Length') || 0);
@@ -90,12 +90,15 @@ export async function onRequestPost({ request, env }) {
       return json({ erro: 'Primeiro salve e publique a palestra no GitHub para enviar seu PDF.' }, 409);
     }
 
-    const caminho = 'pdf/' + nome;
-    const api = REPO + caminho.split('/').map(encodeURIComponent).join('/');
+    let caminho = 'pdf/' + nome;
+    let api = REPO + caminho.split('/').map(encodeURIComponent).join('/');
     const opts = { headers: headers(env.GITHUB_TOKEN), cache: 'no-store' };
-    const existente = await fetch(api + '?ref=' + encodeURIComponent(branch), opts);
+    let existente = await fetch(api + '?ref=' + encodeURIComponent(branch), opts);
     if (existente.ok) {
-      return json({ erro: 'Já existe um PDF com esse nome para a palestra. Renomeie o arquivo antes de enviar; não substituímos PDFs automaticamente.' }, 409);
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+      nome=nome.replace(/\.pdf$/, '-'+hash.slice(0,24)+'.pdf');caminho='pdf/'+nome;api=REPO+caminho.split('/').map(encodeURIComponent).join('/');
+      existente=await fetch(api+'?ref='+encodeURIComponent(branch),opts);
+      if(existente.ok)return json({erro:'Esta versão do PDF já existe; nenhum arquivo foi substituído.'},409);
     }
     if (existente.status !== 404) {
       return json({ erro: 'Falha ao verificar o nome no GitHub (HTTP ' + existente.status + ').' }, 502);

@@ -26,7 +26,7 @@ function ambiente(request, env) {
 
 function chave(pid, branch) {
   // A prévia NUNCA grava na raiz do bucket, usada para os áudios definitivos.
-  return `${branch === 'teste-admin' ? 'teste-admin/' : ''}${pid}.mp3`;
+  return `${branch === 'teste-admin' ? 'teste-admin/' : ''}${pid.replace(/^PAL-/, "ARQ-")}.mp3`;
 }
 
 function validoPid(pid) {
@@ -74,6 +74,59 @@ function validarPartes(partes, tamanho) {
   });
 }
 
+
+function chaveVinculo(p) {
+  try { const u=new URL(p.audio); return u.origin===new URL(URL_PUBLICA).origin?decodeURIComponent(u.pathname.slice(1)):''; } catch { return ''; }
+}
+async function verificarCopia(r2, origem, destino, a, b) {
+  if(!a||!b||a.size!==b.size||!a.size)throw new Error('Tamanho da cópia não confere.');
+  // Compare the actual bytes in bounded chunks, including multipart objects.
+  for(let offset=0;offset<a.size;offset+=TAMANHO_PARTE){
+    const length=Math.min(TAMANHO_PARTE,a.size-offset);
+    const [x,y]=await Promise.all([r2.get(origem,{range:{offset,length},onlyIf:{etagMatches:a.etag}}),r2.get(destino,{range:{offset,length},onlyIf:{etagMatches:b.etag}})]);
+    if(!x?.body||!y?.body)throw new Error('Objeto mudou durante a verificação.');
+    const [u,v]=await Promise.all([x.arrayBuffer(),y.arrayBuffer()]);
+    const [hu,hv]=await Promise.all([crypto.subtle.digest('SHA-256',u),crypto.subtle.digest('SHA-256',v)]);
+    if(u.byteLength!==length||v.byteLength!==length||new Uint8Array(hu).some((n,i)=>n!==new Uint8Array(hv)[i]))throw new Error('Conteúdo da cópia diverge.');
+  }
+}
+async function migrarVinculo(r2,env,branch,pid) {
+  const prefix=branch==='teste-admin'?'teste-admin/':'';
+  const atual=await lerArquivo(env.GITHUB_TOKEN,branch);
+  const p=atual.dados.palestras.find(x=>x.pid===pid);
+  if(!p)throw new Error('Palestra não encontrada.');
+  const origem=chaveVinculo(p);
+  if(origem.startsWith(prefix)&&/^ARQ-\d{4,}\.mp3$/.test(origem.slice(prefix.length)))return {ok:true,ignorado:true};
+  if(!origem.startsWith(prefix)||!/^PAL-\d{4,}\.mp3$/.test(origem.slice(prefix.length)))throw new Error('Vínculo legado não elegível.');
+  if(['PAL-0097','PAL-0098'].includes(pid))throw new Error('Áudios 0097 e 0098 precisam de verificação de procedência antes da migração.');
+  const destino=prefix+origem.slice(prefix.length).replace('PAL-','ARQ-');
+  if(atual.dados.palestras.some(x=>x!==p&&[origem,destino].includes(chaveVinculo(x))))throw new Error('Vínculo compartilhado ou destino ocupado.');
+  const lock='migracao-arq/'+branch+'/'+destino.replaceAll('/','_')+'.lock';
+  const l=await r2.put(lock,pid,{onlyIf:{etagDoesNotMatch:'*'}});
+  if(!l)throw new Error('Migração concorrente.');
+  try {
+    const a=await r2.head(origem);
+    if(!a||!a.size)throw new Error('Original não encontrado.');
+    let b=await r2.head(destino);
+    if(!b){
+      const o=await r2.get(origem,{onlyIf:{etagMatches:a.etag}});
+      if(!o?.body)throw new Error('Original alterado.');
+      const fluxo=new FixedLengthStream(o.size);
+      const envio=o.body.pipeTo(fluxo.writable);
+      [b]=await Promise.all([r2.put(destino,fluxo.readable,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:o.httpMetadata,customMetadata:{...o.customMetadata,origemLegada:origem,palestra:pid}}),envio]);
+      if(!b)throw new Error('Destino criado simultaneamente.');
+    }
+    await verificarCopia(r2,origem,destino,a,b);
+    const recente=await lerArquivo(env.GITHUB_TOKEN,branch);
+    const q=recente.dados.palestras.find(x=>x.pid===pid);
+    if(!q||chaveVinculo(q)!==origem||recente.dados.palestras.some(x=>x!==q&&[origem,destino].includes(chaveVinculo(x))))throw new Error('Cadastro mudou; original e cópia preservados.');
+    q.audioLegado=origem;
+    q.audio=URL_PUBLICA+destino+'?v='+encodeURIComponent(b.etag);
+    const resultado=await gravarArquivo(env.GITHUB_TOKEN,recente.dados,recente.sha,branch);
+    return {ok:true,commit:resultado.commit,url:q.audio};
+  } finally {await r2.delete(lock).catch(()=>{});}
+}
+
 export async function onRequestGet({ request, env }) {
   try {
     const branch = ambiente(request, env);
@@ -90,6 +143,10 @@ export async function onRequestPost({ request, env }) {
   try { branch = ambiente(request, env); r2 = bucket(env); payload = await lerJson(request); }
   catch (e) { return json({ erro: e.message }, 400); }
   const { acao, pid, uploadId } = payload || {};
+  if (acao === 'migrar-arq') {
+    if(!validoPid(pid)||payload.confirmar!==true||!env.GITHUB_TOKEN)return json({erro:'ID ou confirmação inválida.'},400);
+    try{return json(await migrarVinculo(r2,env,branch,pid));}catch(e){return json({erro:e.message},409);}
+  }
   if (acao === 'listar-orfaos' || acao === 'excluir-orfaos') {
     if (!env.GITHUB_TOKEN) return json({ erro: 'Token do GitHub não configurado.' }, 503);
     try {
@@ -98,11 +155,11 @@ export async function onRequestPost({ request, env }) {
         try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin ? decodeURIComponent(u.pathname.slice(1)) : ''; } catch { return ''; }
       }));
       const prefix = branch === 'teste-admin' ? 'teste-admin/' : '';
-      const elegivel = o => o && /^PAL-\d{4,}\.mp3$/.test(o.key.slice(prefix.length)) && o.key.startsWith(prefix) && !vinculados.has(o.key) && Date.now() - new Date(o.uploaded).getTime() > 86400000;
+      const elegivel = o => o && /^ARQ-\d{4,}\.mp3$/.test(o.key.slice(prefix.length)) && o.key.startsWith(prefix) && !vinculados.has(o.key) && Date.now() - new Date(o.uploaded).getTime() > 86400000;
       if (acao === 'listar-orfaos') {
         const arquivos = []; let cursor;
         do {
-          const pagina = await r2.list({ prefix: prefix + 'PAL-', cursor });
+          const pagina = await r2.list({ prefix: prefix + 'ARQ-', cursor });
           for (const o of pagina.objects) if (elegivel(o)) arquivos.push({key:o.key, tamanho:o.size, etag:o.etag});
           cursor = pagina.truncated ? pagina.cursor : undefined;
         } while (cursor);
@@ -111,7 +168,7 @@ export async function onRequestPost({ request, env }) {
       if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 100) return json({erro:'Seleção inválida (máximo 100 arquivos).'},400);
       const excluidos = [], ignorados = [];
       for (const item of payload.arquivos) {
-        if (!item || typeof item.key !== 'string' || !item.key.startsWith(prefix+'PAL-') || !/^PAL-\d{4,}\.mp3$/.test(item.key.slice(prefix.length))) continue;
+        if (!item || typeof item.key !== 'string' || !item.key.startsWith(prefix+'ARQ-') || !/^ARQ-\d{4,}\.mp3$/.test(item.key.slice(prefix.length))) continue;
         const o = await r2.head(item.key);
         const recente = await lerArquivo(env.GITHUB_TOKEN, branch);
         if (!elegivel(o) || o.etag !== item.etag || recente.dados.palestras.some(p => {try {const u=new URL(p.audio);return u.origin===new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1))===item.key;}catch{return false;}})) { ignorados.push(item.key); continue; }
@@ -126,7 +183,7 @@ export async function onRequestPost({ request, env }) {
   if (acao === 'corrigir-troca') {
     const outro = payload.outro;
     if (!validoPid(outro) || outro === pid || payload.confirmar !== true || !env.GITHUB_TOKEN) return json({erro:'Confirmação ou IDs inválidos.'},400);
-    const k2 = chave(outro,branch);
+    let k1 = key, k2 = chave(outro,branch);
     const chaveAudio = p => {try {const u=new URL(p.audio);return u.origin===new URL(URL_PUBLICA).origin?decodeURIComponent(u.pathname.slice(1)):'';}catch{return '';}};
     const lock = 'trocas-mp3/'+branch+'/'+[pid,outro].sort().join('-')+'/lock';
     let bloqueado=false, alterou=false, gravou=false;
@@ -149,13 +206,17 @@ export async function onRequestPost({ request, env }) {
       bloqueado=true;
       const atual=await lerArquivo(env.GITHUB_TOKEN,branch);
       const p=atual.dados.palestras.find(p=>p.pid===pid),q=atual.dados.palestras.find(p=>p.pid===outro);
-      if(!p||!q||chaveAudio(p)!==k2||chaveAudio(q)!==key||atual.dados.palestras.some(x=>x!==p&&x!==q&&[key,k2].includes(chaveAudio(x))))throw new Error('A troca exige dois vínculos invertidos e exclusivos.');
-      original1=await r2.head(key);original2=await r2.head(k2);
+      const legacyPrefix=branch==='teste-admin'?'teste-admin/':'';
+      if(p&&q&&chaveAudio(p)===legacyPrefix+outro+'.mp3'&&chaveAudio(q)===legacyPrefix+pid+'.mp3'){k1=legacyPrefix+pid+'.mp3';k2=legacyPrefix+outro+'.mp3';}
+      if(!p||!q||chaveAudio(p)!==k2||chaveAudio(q)!==k1||atual.dados.palestras.some(x=>x!==p&&x!==q&&[k1,k2].includes(chaveAudio(x))))throw new Error('A troca exige dois vínculos invertidos e exclusivos.');
+      original1=await r2.head(k1);original2=await r2.head(k2);
       if(!original1||!original2)throw new Error('Um dos MP3 não existe.');
-      backup1=await copiar(key,b1,original1.etag);backup2=await copiar(k2,b2,original2.etag);
-      novo1=await copiar(b2,key,backup2.etag,{etagMatches:original1.etag},pid);alterou=true;
+      backup1=await copiar(k1,b1,original1.etag);backup2=await copiar(k2,b2,original2.etag);
+      await verificarCopia(r2,k1,b1,original1,backup1);await verificarCopia(r2,k2,b2,original2,backup2);
+      novo1=await copiar(b2,k1,backup2.etag,{etagMatches:original1.etag},pid);alterou=true;
       novo2=await copiar(b1,k2,backup1.etag,{etagMatches:original2.etag},outro);
-      p.audio=URL_PUBLICA+key+'?v='+encodeURIComponent(novo1.etag);
+      await verificarCopia(r2,b2,k1,backup2,novo1);await verificarCopia(r2,b1,k2,backup1,novo2);
+      p.audio=URL_PUBLICA+k1+'?v='+encodeURIComponent(novo1.etag);
       q.audio=URL_PUBLICA+k2+'?v='+encodeURIComponent(novo2.etag);
       const resultado=await gravarArquivo(env.GITHUB_TOKEN,atual.dados,atual.sha,branch);gravou=true;
       await r2.delete(lock);bloqueado=false;
@@ -175,12 +236,16 @@ export async function onRequestPost({ request, env }) {
     try {
       const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
       if (!atual.dados.palestras.some(p => p.pid === pid)) return json({erro:'Salve primeiro a palestra.'},409);
-      const objeto = await r2.head(key);
+      const p=atual.dados.palestras.find(p=>p.pid===pid);
+      const atualKey=chaveVinculo(p);const prefix=branch==='teste-admin'?'teste-admin/':'';
+      let localizado=atualKey.startsWith(prefix)&&/^(PAL|ARQ)-\d{4,}\.mp3$/.test(atualKey.slice(prefix.length))?atualKey:key;
+      let objeto=await r2.head(localizado);
+      if(!objeto&&localizado===key){localizado=prefix+pid+'.mp3';objeto=await r2.head(localizado);}
       if (!objeto) return json({ok:true,encontrado:false});
       const vinculados = atual.dados.palestras.filter(p => {
-        try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1)) === key; } catch { return false; }
+        try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1)) === localizado; } catch { return false; }
       }).map(p => ({pid:p.pid,titulo:p.titulo}));
-      return json({ok:true,encontrado:true,url:URL_PUBLICA+key+'?v='+encodeURIComponent(objeto.etag),tamanho:objeto.size,vinculados});
+      return json({ok:true,encontrado:true,url:URL_PUBLICA+localizado+'?v='+encodeURIComponent(objeto.etag),tamanho:objeto.size,vinculados});
     } catch(e) { return json({erro:e.message},502); }
   }
 
@@ -199,7 +264,7 @@ export async function onRequestPost({ request, env }) {
       }
       const anterior = await r2.head(key);
       if (anterior && payload.substituir !== true) return json({ erro: `O arquivo ${key} já existe. Confirme a substituição.` }, 409);
-      if (anterior && atual.dados.palestras.some(p => p.pid !== pid && (p.audio || '').split('?')[0] === URL_PUBLICA + key)) return json({ erro: 'MP3 compartilhado com outra palestra. Substituição bloqueada.' }, 409);
+      if (atual.dados.palestras.some(p => p.pid !== pid && chaveVinculo(p) === key)) return json({ erro: 'MP3 compartilhado com outra palestra. Substituição bloqueada.' }, 409);
       const up = await r2.createMultipartUpload(key, {
         httpMetadata: { contentType: 'audio/mpeg' },
         customMetadata: { palestra: pid, ambiente: branch },
@@ -228,9 +293,9 @@ export async function onRequestPost({ request, env }) {
       // Não substituir um arquivo preexistente, inclusive após o início do upload.
       const anterior = await r2.head(key);
       if (anterior && (payload.substituir !== true || anterior.etag !== payload.etagAnterior)) return json({ erro: 'O MP3 existente mudou durante o envio. Tente novamente.' }, 409);
-      if (anterior) {
+      {
         const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
-        if (atual.dados.palestras.some(p => p.pid !== pid && (p.audio || '').split('?')[0] === URL_PUBLICA + key)) return json({ erro: 'MP3 compartilhado. Substituição bloqueada.' }, 409);
+        if (atual.dados.palestras.some(p => p.pid !== pid && chaveVinculo(p) === key)) return json({ erro: 'MP3 compartilhado. Substituição bloqueada.' }, 409);
       }
       await up.complete(partes);
       const objeto = await r2.head(key);
