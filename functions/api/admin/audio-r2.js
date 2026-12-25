@@ -116,8 +116,8 @@ export async function onRequestPost({ request, env }) {
       const prefix = branch === 'teste-admin' ? 'teste-admin/' : '';
       const geradoPorMigracao = o => {
         const meta = o?.customMetadata || {}, pid = meta.palestra, origem = meta.origemLegada;
-        if (typeof pid !== 'string' || !/^PAL-\\d{4,}$/.test(pid) || typeof origem !== 'string') return false;
-        const origemValida = origem === pid + '.mp3' || new RegExp('^' + pid + '-archive-[a-f0-9]{40}\\.mp3$').test(origem);
+        if (typeof pid !== 'string' || !/^PAL-[0-9]{4,}$/.test(pid) || typeof origem !== 'string') return false;
+        const origemValida = origem === pid + '.mp3' || new RegExp('^' + pid + '-archive-[a-f0-9]{40}[.]mp3$').test(origem);
         return origemValida && o.key === prefix + 'ARQ-' + pid.slice(4) + '.mp3';
       };
       if (acao === 'listar-migracao-arq' || acao === 'excluir-migracao-arq') {
@@ -146,7 +146,7 @@ export async function onRequestPost({ request, env }) {
         return json({ok:true,excluidos,ignorados});
       }
 
-      const elegivel = o => o && /^ARQ-\\d{4,}(?:-archive-[a-f0-9]{40})?\\.mp3$/.test(o.key.slice(prefix.length)) &&
+      const elegivel = o => o && /^ARQ-[0-9]{4,}(?:-archive-[a-f0-9]{40})?[.]mp3$/.test(o.key.slice(prefix.length)) &&
         o.key.startsWith(prefix) && !vinculados.has(o.key) &&
         (geradoPorMigracao(o) || Date.now() - new Date(o.uploaded).getTime() > 86400000);;
       if (acao === 'listar-orfaos') {
