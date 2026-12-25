@@ -923,6 +923,21 @@ document.getElementById('limparMp3Orfaos')?.addEventListener('click',async()=>{
  finally{botao.disabled=false;}
 });
 
+document.getElementById('removerCopiasMigracaoMp3')?.addEventListener('click',async()=>{
+ const botao=$('removerCopiasMigracaoMp3');
+ if(state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading){msg('Salve ou descarte as alterações antes de verificar as cópias ARQ.','alerta');return;}
+ botao.disabled=true;
+ try{
+  await exigirSessaoAdmin();
+  const {arquivos=[]}=await enviarJsonR2({acao:'listar-migracao-arq'});
+  if(arquivos.length!==91){alert('A limpeza foi interrompida: eram esperadas 91 cópias da migração e foram encontradas '+arquivos.length+'. Nenhum arquivo foi apagado.');return;}
+  if(!confirm('Foram identificadas exatamente 91 cópias ARQ da migração, sem vínculo ativo. Excluir somente essas 91 cópias? Os arquivos PAL serão preservados.'))return;
+  const resultado=await enviarJsonR2({acao:'excluir-migracao-arq',arquivos});
+  msg('Cópias ARQ excluídas: '+resultado.excluidos.length+'. Preservadas após nova verificação: '+resultado.ignorados.length+'.','sucesso');
+  alert('Cópias ARQ excluídas: '+resultado.excluidos.length+'; preservadas: '+resultado.ignorados.length+'.');
+ }catch(e){msg('Falha ao remover cópias ARQ: '+e.message,'erro');alert('Falha ao remover cópias ARQ: '+e.message);}
+ finally{botao.disabled=false;}
+});
 document.getElementById('localizarMp3R2')?.addEventListener('click',async()=>{
  const pid=state.selecionado, botao=$('localizarMp3R2');
  if(!pid||!state.publicados.has(pid)){msg('Salve primeiro a palestra.','alerta');return;}

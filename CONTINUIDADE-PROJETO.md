@@ -1785,3 +1785,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - André pediu desfazer a migração de MP3 após observar que ela criava uma cópia R2 por arquivo. Revertidos no catálogo os 91 vínculos `audio` para suas chaves `PAL` preservadas; removido o marcador transitório `audioLegado`. O envio e a localização de MP3 voltam a usar chave `PAL-XXXX.mp3`; removido o botão/endpoint de migração PAL→ARQ. PDFs continuam em ARQ (escopo aplicado ao MP3/R2).
 - As cópias ARQ geradas pela migração estão sem vínculo e marcadas em metadados `origemLegada`/`palestra`. O limpador de órfãos pode removê-las mediante confirmação, mantendo a verificação de que não há vínculo atual. Exclusão efetiva dos objetos R2 não foi possível nesta sessão: a revisão automática negou acesso ao painel/site via navegador. Nenhum objeto R2 foi apagado por esta alteração; a limpeza segue pendente.
 - PAL-0001 permaneceu sem migração, e PAL-0097/0098 permaneceram bloqueadas; nenhum arquivo desses IDs foi alterado. A navegação administrativa foi negada pela revisão automática; nenhuma rota alternativa foi tentada.
+
+
+### 25/12/2026 — Limpeza dedicada das cópias ARQ da migração
+- Diagnóstico no painel: a limpeza geral não reconheceu os objetos migrados porque o destino usa ARQ-XXXX.mp3, enquanto o filtro tentava derivar o destino substituindo o prefixo no nome legado, incluindo o sufixo -archive.
+- Incluído fluxo dedicado no painel para listar e remover somente objetos com metadados de migração válidos, destino ARQ correspondente, ausência de vínculo ativo e ETag inalterado. O botão só prossegue quando encontra exatamente as 91 cópias esperadas; a API revalida os vínculos imediatamente antes de cada exclusão. A limpeza geral de MP3 órfãos permanece disponível em botão separado.
+- Ainda é necessário confirmar no painel que a lista retorna 91 e concluir a exclusão autorizada. Arquivos PAL preservados.
