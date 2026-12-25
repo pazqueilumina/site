@@ -3016,7 +3016,7 @@
       "situacaoGravacao": "gravada",
       "serie": "temas",
       "centroId": "consolador-comunidade-espirita-crista",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0111.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0111.mp3?v=e7bf4e647f2fa39339c5ae108cd127aa",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "possui",
@@ -3028,7 +3028,8 @@
       "publicacoes": {
         "video": "2026-12-22T02:24:50.136Z",
         "audio": "2026-12-22T02:28:21.310Z"
-      }
+      },
+      "audioLegado": "PAL-0111.mp3"
     }
   ],
   "maiorIdPalestra": 111
