@@ -1635,7 +1635,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:47",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0032.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0032.mp3?v=0c0dd4cd62b0bd06d9a60857c3a0e29b",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1649,7 +1649,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "audioLegado": "PAL-0032.mp3"
     },
     {
       "pid": "PAL-0016",
