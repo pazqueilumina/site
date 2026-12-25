@@ -2586,7 +2586,7 @@
       "youtubeId": "9LMLXRNPbeg",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0093.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0093.mp3?v=780619428d4ff8faba5d98ee45e981ba",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2596,7 +2596,8 @@
       "publicacoes": {
         "audio": "2026-12-11T21:51:41.949Z"
       },
-      "duracao": "00:58:27"
+      "duracao": "00:58:27",
+      "audioLegado": "PAL-0093.mp3"
     },
     {
       "pid": "PAL-0094",
