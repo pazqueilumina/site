@@ -2014,7 +2014,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:48",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0007.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0007.mp3?v=d274099428392b089dbcb3b54aa0f95a",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2028,7 +2028,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "audioLegado": "PAL-0007.mp3"
     },
     {
       "pid": "PAL-0008",
