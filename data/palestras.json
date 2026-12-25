@@ -2342,7 +2342,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0083.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0083.mp3?v=0ec93c745a5c629360b7480335f92a20",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-12-09",
@@ -2363,7 +2363,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Vá e Não Peques Mais",
-      "youtubeId": "14gHrsT3f2g"
+      "youtubeId": "14gHrsT3f2g",
+      "audioLegado": "PAL-0083.mp3"
     },
     {
       "pid": "PAL-0084",
