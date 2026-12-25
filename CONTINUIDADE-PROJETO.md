@@ -1802,3 +1802,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 25/12/2026 — Continuação da remoção das cópias ARQ
 - A primeira chamada autorizada confirmou 91 cópias ARQ sem vínculo. A exclusão excedeu o tempo da função e retornou HTTP 502; a consulta seguinte encontrou 43 cópias restantes, todas com metadados de migração válidos e sem vínculo, indicando que 48 foram removidas. Os arquivos PAL continuam no catálogo e no R2.
 - A limpeza foi ajustada para lotes de até 10 objetos, com leitura do catálogo por lote e validação de metadados/ETag por objeto. O botão só prossegue se todos os objetos restantes forem cópias reconhecidas e sem vínculo. Deploy e conclusão da remoção pendentes.
+
+
+### 25/12/2026 — Conclusão do rollback dos MP3
+- O painel administrativo removeu as 43 cópias ARQ restantes em lotes. Resultado exibido: 43 excluídas e 0 preservadas após nova verificação; uma consulta final não identificou cópias elegíveis restantes. Somadas às 48 removidas antes do timeout, as 91 cópias da migração foram removidas.
+- Os MP3 originais PAL não foram excluídos; o catálogo segue vinculado aos nomes PAL. O acervo exibiu 110 palestras e 96 áudios, inclusive PAL-0097 e PAL-0098 vinculadas. Nenhuma troca física foi executada durante a limpeza.
+- O código de limpeza em lotes está no commit `b112a26b5107346f02dd03944ceb86735ab295f7`, com deploy do Cloudflare Pages confirmado. Este commit documenta a conclusão e o resultado observado no R2.
