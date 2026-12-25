@@ -2740,7 +2740,7 @@
       "youtubeId": "cNqrPSPbmdo",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0099.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0099.mp3?v=6f1c0c4635501c203f3cf0453fa8fa71",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2752,7 +2752,8 @@
       "publicacoes": {
         "video": "2026-12-20T07:14:13.892Z",
         "audio": "2026-12-20T07:18:22.784Z"
-      }
+      },
+      "audioLegado": "PAL-0099.mp3"
     },
     {
       "pid": "PAL-0100",
