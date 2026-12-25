@@ -1797,3 +1797,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Rollback aplicado: catálogo novamente aponta para os MP3 PAL originais; os originais foram preservados. Os commits de interface/API mantêm upload PAL e removem a ação de migração.
 - A limpeza autorizada das cópias ARQ foi interrompida pelo bloqueio de segurança: a primeira identificação retornou 0 de 91, sem apagar objetos. Causa ainda não confirmada. A ação agora apresenta diagnóstico administrativo limitado (contagem e amostras de chaves/metadados) para localizar o formato real dos objetos antes de qualquer exclusão. A exclusão continua restrita às 91 cópias sem vínculo; nenhum outro arquivo será removido.
 - PAL-0097 e PAL-0098 seguem vinculadas aos arquivos legados e não foram trocadas nesta reversão. O estado físico deve ser verificado após finalizar a limpeza autorizada.
+
+
+### 25/12/2026 — Continuação da remoção das cópias ARQ
+- A primeira chamada autorizada confirmou 91 cópias ARQ sem vínculo. A exclusão excedeu o tempo da função e retornou HTTP 502; a consulta seguinte encontrou 43 cópias restantes, todas com metadados de migração válidos e sem vínculo, indicando que 48 foram removidas. Os arquivos PAL continuam no catálogo e no R2.
+- A limpeza foi ajustada para lotes de até 10 objetos, com leitura do catálogo por lote e validação de metadados/ETag por objeto. O botão só prossegue se todos os objetos restantes forem cópias reconhecidas e sem vínculo. Deploy e conclusão da remoção pendentes.

@@ -142,16 +142,13 @@ export async function onRequestPost({ request, env }) {
           } while (cursor);
           return json({ok:true,arquivos,diagnostico});
         }
-        if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 100) return json({erro:'Seleção inválida (máximo 100 arquivos).'},400);
+        if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 10) return json({erro:'Seleção inválida (máximo 10 arquivos por lote).'},400);
         const excluidos = [], ignorados = [];
+        // Revalida o catálogo uma vez por lote pequeno para evitar timeout.
         for (const item of payload.arquivos) {
           if (!item || typeof item.key !== 'string' || typeof item.etag !== 'string') continue;
           const objeto = await r2.head(item.key);
-          const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
-          const vinculadosAgora = atual.dados.palestras.some(p => {
-            try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1)) === item.key; } catch { return false; }
-          });
-          if (!elegivelMigracao(objeto) || objeto.etag !== item.etag || vinculadosAgora) { ignorados.push(item.key); continue; }
+          if (!elegivelMigracao(objeto) || objeto.etag !== item.etag || vinculados.has(item.key)) { ignorados.push(item.key); continue; }
           await r2.delete(item.key); excluidos.push(item.key);
         }
         return json({ok:true,excluidos,ignorados});

@@ -930,11 +930,19 @@ document.getElementById('removerCopiasMigracaoMp3')?.addEventListener('click',as
  try{
   await exigirSessaoAdmin();
   const {arquivos=[],diagnostico}=await enviarJsonR2({acao:'listar-migracao-arq'});
-  if(arquivos.length!==91){alert('A limpeza foi interrompida: eram esperadas 91 cópias da migração e foram encontradas '+arquivos.length+'. Nenhum arquivo foi apagado.\n\nDiagnóstico R2: '+JSON.stringify(diagnostico||{}));return;}
-  if(!confirm('Foram identificadas exatamente 91 cópias ARQ da migração, sem vínculo ativo. Excluir somente essas 91 cópias? Os arquivos PAL serão preservados.'))return;
-  const resultado=await enviarJsonR2({acao:'excluir-migracao-arq',arquivos});
-  msg('Cópias ARQ excluídas: '+resultado.excluidos.length+'. Preservadas após nova verificação: '+resultado.ignorados.length+'.','sucesso');
-  alert('Cópias ARQ excluídas: '+resultado.excluidos.length+'; preservadas: '+resultado.ignorados.length+'.');
+  if(!arquivos.length){alert('Nenhuma cópia ARQ elegível restante.');return;}
+  const n=diagnostico?.objetos||0;
+  if(arquivos.length!==n||n>91||diagnostico.comMetadados!==n||diagnostico.comOrigemLegada!==n||diagnostico.origemValida!==n||diagnostico.nomeConfere!==n||diagnostico.semVinculo!==n){
+   alert('A limpeza foi interrompida: os objetos restantes não correspondem integralmente às cópias da migração. Nenhum arquivo foi apagado nesta tentativa.\\n\\nDiagnóstico R2: '+JSON.stringify(diagnostico||{}));return;
+  }
+  if(!confirm('Foram identificadas '+n+' cópias ARQ restantes do lote de 91 da migração, todas sem vínculo ativo. Remover somente estas '+n+' cópias? Os arquivos PAL serão preservados.'))return;
+  let excluidos=0,ignorados=0;
+  for(let i=0;i<arquivos.length;i+=10){
+   const resultado=await enviarJsonR2({acao:'excluir-migracao-arq',arquivos:arquivos.slice(i,i+10)});
+   excluidos+=resultado.excluidos.length;ignorados+=resultado.ignorados.length;
+  }
+  msg('Cópias ARQ excluídas: '+excluidos+'. Preservadas após nova verificação: '+ignorados+'.','sucesso');
+  alert('Cópias ARQ excluídas: '+excluidos+'; preservadas: '+ignorados+'.');
  }catch(e){msg('Falha ao remover cópias ARQ: '+e.message,'erro');alert('Falha ao remover cópias ARQ: '+e.message);}
  finally{botao.disabled=false;}
 });
