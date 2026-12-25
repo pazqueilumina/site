@@ -161,7 +161,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:52:13",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0074-archive-e901458b723878299d305c0866a8d3d339f4f6be.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0074.mp3?v=c80789ca1754c4099d3e4f7adcb225b0",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/A%20Ressurrei%C3%A7%C3%A3o%20de%20L%C3%A1zaro%20nos%20Dias%20Atuais.pdf",
       "apresentacaoOriginal": "",
@@ -182,7 +182,8 @@
           "sha1": "e901458b723878299d305c0866a8d3d339f4f6be",
           "data": "2026-12-01T01:21:47.514Z"
         }
-      ]
+      ],
+      "audioLegado": "PAL-0074-archive-e901458b723878299d305c0866a8d3d339f4f6be.mp3"
     },
     {
       "pid": "PAL-0073",
