@@ -2904,7 +2904,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0107.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0107.mp3?v=b9ce3b7b446b7d78386e8bcc24228a44",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "alianca-do-divino-pastor",
       "data": "2026-12-15",
@@ -2926,7 +2926,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O Verdadeiro Sentido do Natal",
-      "youtubeId": "ESmA_vzd_bg"
+      "youtubeId": "ESmA_vzd_bg",
+      "audioLegado": "PAL-0107.mp3"
     },
     {
       "pid": "PAL-0108",
