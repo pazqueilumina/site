@@ -1735,7 +1735,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:33:52",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0019.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0019.mp3?v=082b360ff3d3237fa1d8323af684c2e4",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0019.pdf",
       "apresentacaoOriginal": "",
@@ -1750,7 +1750,8 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "audioLegado": "PAL-0019.mp3"
     },
     {
       "pid": "PAL-0020",
