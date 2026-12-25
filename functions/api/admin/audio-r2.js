@@ -117,8 +117,8 @@ export async function onRequestPost({ request, env }) {
       const geradoPorMigracao = o => {
         const meta = o?.customMetadata || {}, pid = meta.palestra, origem = meta.origemLegada;
         if (typeof pid !== 'string' || !/^PAL-[0-9]{4,}$/.test(pid) || typeof origem !== 'string') return false;
-        const origemValida = origem === pid + '.mp3' || new RegExp('^' + pid + '-archive-[a-f0-9]{40}[.]mp3$').test(origem);
-        return origemValida && o.key === prefix + 'ARQ-' + pid.slice(4) + '.mp3';
+        const origemMatch = /^(PAL-[0-9]{4,})(?:-archive-[a-f0-9]{40})?[.]mp3$/.exec(origem);
+        return !!origemMatch && o.key === prefix + origemMatch[1].replace(/^PAL-/, 'ARQ-') + '.mp3';
       };
       if (acao === 'listar-migracao-arq' || acao === 'excluir-migracao-arq') {
         const elegivelMigracao = o => o && o.key.startsWith(prefix + 'ARQ-') && geradoPorMigracao(o) && !vinculados.has(o.key);
@@ -126,7 +126,7 @@ export async function onRequestPost({ request, env }) {
           const arquivos = []; let cursor;
           do {
             const pagina = await r2.list({ prefix: prefix + 'ARQ-', cursor });
-            for (const o of pagina.objects) if (elegivelMigracao(o)) arquivos.push({key:o.key,tamanho:o.size,etag:o.etag});
+            for (const item of pagina.objects) { const o = await r2.head(item.key); if (elegivelMigracao(o)) arquivos.push({key:o.key,tamanho:o.size,etag:o.etag}); }
             cursor = pagina.truncated ? pagina.cursor : undefined;
           } while (cursor);
           return json({ok:true,arquivos});
