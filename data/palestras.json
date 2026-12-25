@@ -1964,7 +1964,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:05:48",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0005.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0005.mp3?v=b4786569ca2459e2e05bd2f918383351",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1978,7 +1978,8 @@
       "eventoId": "",
       "materialApresentacao": "nao-utiliza",
       "situacaoAgenda": "online",
-      "plataformaOnline": "youtube"
+      "plataformaOnline": "youtube",
+      "audioLegado": "PAL-0005.mp3"
     },
     {
       "pid": "PAL-0006",
