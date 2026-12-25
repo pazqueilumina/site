@@ -2915,30 +2915,31 @@
       }
     },
     {
-      "pid": "PAL-0111",
-      "titulo": "Homenagem à Yvonne do Amaral Pereira",
+      "apresentacaoOriginal": "",
       "ativo": true,
-      "eventoId": "evt-3115b996-3078-4896-8bf0-aeb33ff866a4",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
-      "data": "2026-12-21",
-      "dataAproximada": false,
-      "situacaoGravacao": "gravada",
-      "serie": "temas",
-      "centroId": "consolador-comunidade-espirita-crista",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0111.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "materialApresentacao": "possui",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "youtubeId": "GgqASyDynvY",
+      "centroId": "consolador-comunidade-espirita-crista",
+      "data": "2026-12-21",
+      "dataAproximada": false,
       "duracao": "00:54:16",
+      "eventoId": "evt-3115b996-3078-4896-8bf0-aeb33ff866a4",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0111.pdf",
+      "pid": "PAL-0111",
+      "plataformaOnline": "",
       "publicacoes": {
-        "video": "2026-12-22T02:24:50.136Z",
-        "audio": "2026-12-22T02:28:21.310Z"
-      }
+        "audio": "2026-12-22T02:28:21.310Z",
+        "pdf": "2026-12-25T22:52:51.494Z",
+        "video": "2026-12-22T02:24:50.136Z"
+      },
+      "serie": "temas",
+      "situacaoAgenda": "vinculada",
+      "situacaoGravacao": "gravada",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "Homenagem à Yvonne do Amaral Pereira",
+      "youtubeId": "GgqASyDynvY"
     }
   ],
   "maiorIdPalestra": 111
