@@ -1172,7 +1172,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:02:13",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0055-archive-28c6503d39deee7e95edfadc3fc4a3373385a445.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0055.mp3?v=1b98fd10df702ead27412f111fc966ae",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1193,7 +1193,8 @@
           "sha1": "28c6503d39deee7e95edfadc3fc4a3373385a445",
           "data": "2026-11-30T23:16:21.749Z"
         }
-      ]
+      ],
+      "audioLegado": "PAL-0055-archive-28c6503d39deee7e95edfadc3fc4a3373385a445.mp3"
     },
     {
       "pid": "PAL-0033",
