@@ -712,7 +712,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:44:11",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0065-archive-8b239c3ec5409d7a35345628cd57c5f4707641b2.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0065.mp3?v=448cc3f373dfa95dd881ecee41e5ba1b",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -733,7 +733,8 @@
           "sha1": "8b239c3ec5409d7a35345628cd57c5f4707641b2",
           "data": "2026-12-01T01:13:01.155Z"
         }
-      ]
+      ],
+      "audioLegado": "PAL-0065-archive-8b239c3ec5409d7a35345628cd57c5f4707641b2.mp3"
     },
     {
       "pid": "PAL-0066",
