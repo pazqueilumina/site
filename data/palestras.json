@@ -2141,7 +2141,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:57:44",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0012.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0012.mp3?v=98a0a546cae94b2105ff6da73781a069",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2155,7 +2155,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "audioLegado": "PAL-0012.mp3"
     },
     {
       "pid": "PAL-0013",
