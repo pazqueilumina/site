@@ -1427,7 +1427,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0042.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0042.mp3?v=c36383f6dcf35cac4d394f52428c9206",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-07-07",
@@ -1446,7 +1446,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Espíritos que encarnaram no século XVI, na França, e reencarnaram no Brasil",
-      "youtubeId": "6kYIvawPNjE"
+      "youtubeId": "6kYIvawPNjE",
+      "audioLegado": "PAL-0042.mp3"
     },
     {
       "pid": "PAL-0025",
