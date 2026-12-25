@@ -2861,7 +2861,7 @@
       "youtubeId": "_FbrC_9Op9M",
       "serie": "evangelho",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0105.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0105.mp3?v=0c88834d77fa123f6a4466ede198f6c9",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2872,7 +2872,8 @@
         "video": "2026-12-12T01:29:25.332Z",
         "audio": "2026-12-12T01:34:28.553Z"
       },
-      "duracao": "00:55:50"
+      "duracao": "00:55:50",
+      "audioLegado": "PAL-0105.mp3"
     },
     {
       "pid": "PAL-0106",
