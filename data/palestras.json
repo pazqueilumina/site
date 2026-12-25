@@ -2039,7 +2039,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:56:55",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0008.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0008.mp3?v=3cd3b2907a461145667c09b4d3ea41c3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2053,7 +2053,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "audioLegado": "PAL-0008.mp3"
     },
     {
       "pid": "PAL-0009",
