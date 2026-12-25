@@ -1610,7 +1610,7 @@
       "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:53:25",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0031.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0031.mp3?v=1fe12cba1bc299546b92552a38384ba2",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://drive.google.com/file/d/1fBA6OhKXeX4wIzmLZdo7SH-LXGOLU7zD/view?usp=sharing",
       "apresentacaoOriginal": "",
@@ -1624,7 +1624,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "audioLegado": "PAL-0031.mp3"
     },
     {
       "pid": "PAL-0032",
