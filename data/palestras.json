@@ -910,7 +910,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:54:03",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0047-archive-19a9aadffa836f954db1dfe37d817b05682d577a.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0047.mp3?v=4eed5a14725661fc195832f588d27d0a",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0047.pdf",
       "apresentacaoOriginal": "",
@@ -934,7 +934,8 @@
         }
       ],
       "situacaoAgenda": "vinculada",
-      "plataformaOnline": ""
+      "plataformaOnline": "",
+      "audioLegado": "PAL-0047-archive-19a9aadffa836f954db1dfe37d817b05682d577a.mp3"
     },
     {
       "apresentacaoOriginal": "",
