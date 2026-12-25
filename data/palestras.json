@@ -1858,7 +1858,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0024.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0024.mp3?v=5ecadc9a7f5e77c24630a0afe77b5342",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-05-08",
@@ -1878,7 +1878,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O sermão da montanha",
-      "youtubeId": "ZbKpq7RUQro"
+      "youtubeId": "ZbKpq7RUQro",
+      "audioLegado": "PAL-0024.mp3"
     },
     {
       "pid": "PAL-0002",
