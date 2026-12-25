@@ -1376,7 +1376,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0040.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0040.mp3?v=49accf22d7a317ec5eee7df83543f5f6",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-07-11",
@@ -1396,7 +1396,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O vaso escolhido - A conversão de Saulo de Tarso",
-      "youtubeId": "g7OHiTcm08Q"
+      "youtubeId": "g7OHiTcm08Q",
+      "audioLegado": "PAL-0040.mp3"
     },
     {
       "pid": "PAL-0041",
