@@ -2270,7 +2270,7 @@
       "youtubeId": "gvqcUotX2UM",
       "serie": "evangelho",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0080.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0080.mp3?v=6d07b44d5ce38f05b46843b8e4be0d21",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0080.pdf",
       "materialApresentacao": "possui",
@@ -2283,7 +2283,8 @@
         "video": "2026-12-03T18:50:32.386Z",
         "audio": "2026-12-03T19:19:16.878Z",
         "pdf": "2026-12-03T19:17:01.276Z"
-      }
+      },
+      "audioLegado": "PAL-0080.mp3"
     },
     {
       "pid": "PAL-0081",
