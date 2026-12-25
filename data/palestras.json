@@ -2326,7 +2326,7 @@
       "youtubeId": "di_1xGTBQuY",
       "serie": "evangelho",
       "centroId": "lar-de-tereza",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0082.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0082.mp3?v=5ada1790ae5200b212b543bd8f5bf872",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2336,7 +2336,8 @@
       "publicacoes": {
         "video": "2026-12-08T01:20:12.480Z",
         "audio": "2026-12-11T02:54:06.678Z"
-      }
+      },
+      "audioLegado": "PAL-0082.mp3"
     },
     {
       "apresentacaoOriginal": "",
