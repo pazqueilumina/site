@@ -490,7 +490,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:25",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0058-archive-95451101ae86f120b4fe79d95a78bb47966ec18a.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0058.mp3?v=c7ba923b86f897494df12180362ebe58",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -511,7 +511,8 @@
           "sha1": "95451101ae86f120b4fe79d95a78bb47966ec18a",
           "data": "2026-12-01T02:01:27.655Z"
         }
-      ]
+      ],
+      "audioLegado": "PAL-0058-archive-95451101ae86f120b4fe79d95a78bb47966ec18a.mp3"
     },
     {
       "pid": "PAL-0059",
