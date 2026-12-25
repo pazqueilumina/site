@@ -26,7 +26,7 @@ function ambiente(request, env) {
 
 function chave(pid, branch) {
   // A prévia NUNCA grava na raiz do bucket, usada para os áudios definitivos.
-  return `${branch === 'teste-admin' ? 'teste-admin/' : ''}${pid.replace(/^PAL-/, "ARQ-")}.mp3`;
+  return `${branch === 'teste-admin' ? 'teste-admin/' : ''}${pid}.mp3`;
 }
 
 function validoPid(pid) {
@@ -90,48 +90,6 @@ async function verificarCopia(r2, origem, destino, a, b) {
     if(u.byteLength!==length||v.byteLength!==length||new Uint8Array(hu).some((n,i)=>n!==new Uint8Array(hv)[i]))throw new Error('Conteúdo da cópia diverge.');
   }
 }
-async function migrarVinculo(r2,env,branch,pid) {
-  const prefix=branch==='teste-admin'?'teste-admin/':'';
-  const atual=await lerArquivo(env.GITHUB_TOKEN,branch);
-  const p=atual.dados.palestras.find(x=>x.pid===pid);
-  if(!p)throw new Error('Palestra não encontrada.');
-  const origem=chaveVinculo(p);
-  if(origem.startsWith(prefix)&&/^ARQ-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(origem.slice(prefix.length)))return {ok:true,ignorado:true};
-  const id=origem.startsWith(prefix)&&/^PAL-(\d{4,})(?:-archive-[a-f0-9]{40})?\.mp3$/.exec(origem.slice(prefix.length));
-  if(!id)throw new Error('Vínculo legado não elegível.');
-  if(['PAL-0097','PAL-0098'].includes(pid)){
-    const par=atual.dados.palestras.find(x=>x.pid===(pid==='PAL-0097'?'PAL-0098':'PAL-0097'));
-    const [a,b]=await Promise.all([r2.head(origem),par&&chaveVinculo(par)?r2.head(chaveVinculo(par)):null]);
-    throw new Error('Áudios 0097 e 0098 requerem verificação da procedência antes da migração. '+(!a||!b?'Um objeto está ausente.':a.etag===b.etag?'ETags físicos iguais; provável duplicidade.':'ETags físicos distintos; conteúdo ainda não confirmado.'));
-  }
-  const destino=prefix+'ARQ-'+id[1]+'.mp3';
-  if(atual.dados.palestras.some(x=>x!==p&&[origem,destino].includes(chaveVinculo(x))))throw new Error('Vínculo compartilhado ou destino ocupado.');
-  const lock='migracao-arq/'+branch+'/'+destino.replaceAll('/','_')+'.lock';
-  const l=await r2.put(lock,pid,{onlyIf:{etagDoesNotMatch:'*'}});
-  if(!l)throw new Error('Migração concorrente.');
-  try {
-    const a=await r2.head(origem);
-    if(!a||!a.size)throw new Error('Original não encontrado.');
-    let b=await r2.head(destino);
-    if(!b){
-      const o=await r2.get(origem,{onlyIf:{etagMatches:a.etag}});
-      if(!o?.body)throw new Error('Original alterado.');
-      const fluxo=new FixedLengthStream(o.size);
-      const envio=o.body.pipeTo(fluxo.writable);
-      [b]=await Promise.all([r2.put(destino,fluxo.readable,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:o.httpMetadata,customMetadata:{...o.customMetadata,origemLegada:origem,palestra:pid}}),envio]);
-      if(!b)throw new Error('Destino criado simultaneamente.');
-    }
-    await verificarCopia(r2,origem,destino,a,b);
-    const recente=await lerArquivo(env.GITHUB_TOKEN,branch);
-    const q=recente.dados.palestras.find(x=>x.pid===pid);
-    if(!q||chaveVinculo(q)!==origem||recente.dados.palestras.some(x=>x!==q&&[origem,destino].includes(chaveVinculo(x))))throw new Error('Cadastro mudou; original e cópia preservados.');
-    q.audioLegado=origem;
-    q.audio=URL_PUBLICA+destino+'?v='+encodeURIComponent(b.etag);
-    const resultado=await gravarArquivo(env.GITHUB_TOKEN,recente.dados,recente.sha,branch);
-    return {ok:true,commit:resultado.commit,url:q.audio};
-  } finally {await r2.delete(lock).catch(()=>{});}
-}
-
 export async function onRequestGet({ request, env }) {
   try {
     const branch = ambiente(request, env);
@@ -148,10 +106,6 @@ export async function onRequestPost({ request, env }) {
   try { branch = ambiente(request, env); r2 = bucket(env); payload = await lerJson(request); }
   catch (e) { return json({ erro: e.message }, 400); }
   const { acao, pid, uploadId } = payload || {};
-  if (acao === 'migrar-arq') {
-    if(!validoPid(pid)||payload.confirmar!==true||!env.GITHUB_TOKEN)return json({erro:'ID ou confirmação inválida.'},400);
-    try{return json(await migrarVinculo(r2,env,branch,pid));}catch(e){return json({erro:e.message},409);}
-  }
   if (acao === 'listar-orfaos' || acao === 'excluir-orfaos') {
     if (!env.GITHUB_TOKEN) return json({ erro: 'Token do GitHub não configurado.' }, 503);
     try {
@@ -160,7 +114,14 @@ export async function onRequestPost({ request, env }) {
         try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin ? decodeURIComponent(u.pathname.slice(1)) : ''; } catch { return ''; }
       }));
       const prefix = branch === 'teste-admin' ? 'teste-admin/' : '';
-      const elegivel = o => o && /^ARQ-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(o.key.slice(prefix.length)) && o.key.startsWith(prefix) && !vinculados.has(o.key) && Date.now() - new Date(o.uploaded).getTime() > 86400000;
+      const geradoPorMigracao = o => {
+        const meta = o?.customMetadata || {}, pid = meta.palestra, origem = meta.origemLegada;
+        return typeof pid === 'string' && /^PAL-\\d{4,}$/.test(pid) && typeof origem === 'string' &&
+          origem.startsWith(pid) && o.key === prefix + origem.replace(/^PAL-/, 'ARQ-');
+      };
+      const elegivel = o => o && /^ARQ-\\d{4,}(?:-archive-[a-f0-9]{40})?\\.mp3$/.test(o.key.slice(prefix.length)) &&
+        o.key.startsWith(prefix) && !vinculados.has(o.key) &&
+        (geradoPorMigracao(o) || Date.now() - new Date(o.uploaded).getTime() > 86400000);;
       if (acao === 'listar-orfaos') {
         const arquivos = []; let cursor;
         do {

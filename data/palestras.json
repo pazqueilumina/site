@@ -54,7 +54,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:48:16",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0077.mp3?v=afc400c4a67870736d33a2dfabea97d2",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0077-archive-035aa3b9111fca4b82b95d96eaca5b6192ba6461.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0077.pdf",
       "apresentacaoOriginal": "",
@@ -78,8 +78,7 @@
       ],
       "publicacoes": {
         "pdf": "2026-12-01T02:36:09.316Z"
-      },
-      "audioLegado": "PAL-0077-archive-035aa3b9111fca4b82b95d96eaca5b6192ba6461.mp3"
+      }
     },
     {
       "pid": "PAL-0076",
@@ -89,7 +88,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:02:36",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0076.mp3?v=fbd0f7753809ddb82276d29121d4bdc2",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0076-archive-b7465e8d2ca6b5197fc2e53fb8fd4cb12f869429.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -110,8 +109,7 @@
           "sha1": "b7465e8d2ca6b5197fc2e53fb8fd4cb12f869429",
           "data": "2026-12-01T01:50:44.997Z"
         }
-      ],
-      "audioLegado": "PAL-0076-archive-b7465e8d2ca6b5197fc2e53fb8fd4cb12f869429.mp3"
+      ]
     },
     {
       "pid": "PAL-0075",
@@ -121,7 +119,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:54:50",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0075.mp3?v=cb217eaa3a15a266d6eb09388227c9e4",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0075-archive-a79a3943d19dd594c84b92dcc8cc996b1feabfe5.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0075.pdf",
       "apresentacaoOriginal": "",
@@ -150,8 +148,7 @@
           "sha1": "47d1db9f071a456278319fae35649d201ddb763b",
           "data": "2026-12-01T01:54:12.058Z"
         }
-      ],
-      "audioLegado": "PAL-0075-archive-a79a3943d19dd594c84b92dcc8cc996b1feabfe5.mp3"
+      ]
     },
     {
       "pid": "PAL-0074",
@@ -161,7 +158,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:52:13",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0074.mp3?v=c80789ca1754c4099d3e4f7adcb225b0",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0074-archive-e901458b723878299d305c0866a8d3d339f4f6be.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/A%20Ressurrei%C3%A7%C3%A3o%20de%20L%C3%A1zaro%20nos%20Dias%20Atuais.pdf",
       "apresentacaoOriginal": "",
@@ -182,8 +179,7 @@
           "sha1": "e901458b723878299d305c0866a8d3d339f4f6be",
           "data": "2026-12-01T01:21:47.514Z"
         }
-      ],
-      "audioLegado": "PAL-0074-archive-e901458b723878299d305c0866a8d3d339f4f6be.mp3"
+      ]
     },
     {
       "pid": "PAL-0073",
@@ -193,7 +189,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:59:06",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0073.mp3?v=db367fe4bca2072a89dfcc5b5212b11a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0073-archive-a5faaa83133cb7f7cb1908cd56f2088ae7de3b65.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -214,8 +210,7 @@
           "sha1": "a5faaa83133cb7f7cb1908cd56f2088ae7de3b65",
           "data": "2026-12-01T01:33:54.272Z"
         }
-      ],
-      "audioLegado": "PAL-0073-archive-a5faaa83133cb7f7cb1908cd56f2088ae7de3b65.mp3"
+      ]
     },
     {
       "pid": "PAL-0071",
@@ -225,7 +220,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:02:45",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0071.mp3?v=d89cb7b7512fb585497e2f9452f36ea5",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0071-archive-76cb6e8b885143bcd4da903800b61a0b4ffdfc07.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -246,8 +241,7 @@
           "sha1": "76cb6e8b885143bcd4da903800b61a0b4ffdfc07",
           "data": "2026-12-01T02:15:39.434Z"
         }
-      ],
-      "audioLegado": "PAL-0071-archive-76cb6e8b885143bcd4da903800b61a0b4ffdfc07.mp3"
+      ]
     },
     {
       "pid": "PAL-0072",
@@ -257,7 +251,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:37:03",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0072.mp3?v=2c862004941921043e77abf684ec2371",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0072-archive-3881b0850b80198db694baf29fdc13efdb3503b2.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -278,8 +272,7 @@
           "sha1": "3881b0850b80198db694baf29fdc13efdb3503b2",
           "data": "2026-12-01T01:09:47.378Z"
         }
-      ],
-      "audioLegado": "PAL-0072-archive-3881b0850b80198db694baf29fdc13efdb3503b2.mp3"
+      ]
     },
     {
       "pid": "PAL-0068",
@@ -289,7 +282,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:01",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0068.mp3?v=f25ffd32d0abf3bd0e5cdcdff06f3565",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0068-archive-f391134f237c856dbbcec87a6c63b116e9ba21d7.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -310,8 +303,7 @@
           "sha1": "f391134f237c856dbbcec87a6c63b116e9ba21d7",
           "data": "2026-12-01T02:19:12.701Z"
         }
-      ],
-      "audioLegado": "PAL-0068-archive-f391134f237c856dbbcec87a6c63b116e9ba21d7.mp3"
+      ]
     },
     {
       "pid": "PAL-0069",
@@ -321,7 +313,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:46:50",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0069.mp3?v=c4a44121c50de9dcc1d5a911c3f9a87b",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0069-archive-a6f3175f8116b27ff80a504fffdbec724f312c82.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0069.pdf",
       "apresentacaoOriginal": "",
@@ -345,8 +337,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0069-archive-a6f3175f8116b27ff80a504fffdbec724f312c82.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0070",
@@ -356,7 +347,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:38:08",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0070.mp3?v=672b9f3665f9607a662a8e49191e8d92",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0070-archive-ceb5797570635f828025e87da3a8e997f70f4fee.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -377,8 +368,7 @@
           "sha1": "ceb5797570635f828025e87da3a8e997f70f4fee",
           "data": "2026-12-01T01:11:04.076Z"
         }
-      ],
-      "audioLegado": "PAL-0070-archive-ceb5797570635f828025e87da3a8e997f70f4fee.mp3"
+      ]
     },
     {
       "pid": "PAL-0067",
@@ -388,7 +378,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:57:52",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0067.mp3?v=23f297620ebfc1e24d91489da407ad18",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0067-archive-6b18e5e4c55aa1fbacdff281a9c58f41d024fd6a.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -409,8 +399,7 @@
           "sha1": "6b18e5e4c55aa1fbacdff281a9c58f41d024fd6a",
           "data": "2026-12-01T01:28:14.748Z"
         }
-      ],
-      "audioLegado": "PAL-0067-archive-6b18e5e4c55aa1fbacdff281a9c58f41d024fd6a.mp3"
+      ]
     },
     {
       "pid": "PAL-0056",
@@ -420,7 +409,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:39:49",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0056.mp3?v=1aaec94670737ba7506d955d696c5cc7",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0056-archive-ca2e556327b6f74f0ae41fabbda5446f9736839c.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0056.pdf",
       "apresentacaoOriginal": "",
@@ -447,8 +436,7 @@
           "sha1": "ca2e556327b6f74f0ae41fabbda5446f9736839c",
           "data": "2026-12-01T01:07:10.320Z"
         }
-      ],
-      "audioLegado": "PAL-0056-archive-ca2e556327b6f74f0ae41fabbda5446f9736839c.mp3"
+      ]
     },
     {
       "pid": "PAL-0057",
@@ -458,7 +446,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:02:17",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0057.mp3?v=49eb344472a73a2fa44e994b8841b2f1",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0057-archive-ae7dbd5e81e7fe098bdf2d648ad523e8ba19df4f.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -479,8 +467,7 @@
           "sha1": "ae7dbd5e81e7fe098bdf2d648ad523e8ba19df4f",
           "data": "2026-12-01T02:08:06.943Z"
         }
-      ],
-      "audioLegado": "PAL-0057-archive-ae7dbd5e81e7fe098bdf2d648ad523e8ba19df4f.mp3"
+      ]
     },
     {
       "pid": "PAL-0058",
@@ -490,7 +477,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:01:25",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0058.mp3?v=c7ba923b86f897494df12180362ebe58",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0058-archive-95451101ae86f120b4fe79d95a78bb47966ec18a.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -511,8 +498,7 @@
           "sha1": "95451101ae86f120b4fe79d95a78bb47966ec18a",
           "data": "2026-12-01T02:01:27.655Z"
         }
-      ],
-      "audioLegado": "PAL-0058-archive-95451101ae86f120b4fe79d95a78bb47966ec18a.mp3"
+      ]
     },
     {
       "pid": "PAL-0059",
@@ -522,7 +508,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:17:20",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0059.mp3?v=4001ab0c21b8a6f3ff7e4af389afff48",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0059-archive-7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -543,8 +529,7 @@
           "sha1": "7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4",
           "data": "2026-12-01T00:46:08.515Z"
         }
-      ],
-      "audioLegado": "PAL-0059-archive-7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4.mp3"
+      ]
     },
     {
       "pid": "PAL-0060",
@@ -554,7 +539,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:58:25",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0060.mp3?v=235d595b45d015eca561f5f451732471",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0060-archive-dae2aeb411d3b802629cb1fcce2f4b956486698c.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -575,8 +560,7 @@
           "sha1": "dae2aeb411d3b802629cb1fcce2f4b956486698c",
           "data": "2026-12-01T01:59:52.688Z"
         }
-      ],
-      "audioLegado": "PAL-0060-archive-dae2aeb411d3b802629cb1fcce2f4b956486698c.mp3"
+      ]
     },
     {
       "pid": "PAL-0061",
@@ -586,7 +570,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:50:16",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0061.mp3?v=ed0b576b2b1163c2c10cd4732561b0b2",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0061-archive-b582fbbdf8037a5f1eae19e09b97000a0f515d1f.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -607,8 +591,7 @@
           "sha1": "b582fbbdf8037a5f1eae19e09b97000a0f515d1f",
           "data": "2026-12-01T01:15:35.640Z"
         }
-      ],
-      "audioLegado": "PAL-0061-archive-b582fbbdf8037a5f1eae19e09b97000a0f515d1f.mp3"
+      ]
     },
     {
       "pid": "PAL-0062",
@@ -618,7 +601,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:34:52",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0062.mp3?v=61a7eb404245a84bf88f0f415d4a08b0",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0062-archive-b7bb6843fbdaac9f5ab8497d812c2ccff7482272.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0062.pdf",
       "apresentacaoOriginal": "",
@@ -643,8 +626,7 @@
       "plataformaOnline": "youtube",
       "centroId": "youtube",
       "materialApresentacao": "possui",
-      "situacaoGravacao": "gravada",
-      "audioLegado": "PAL-0062-archive-b7bb6843fbdaac9f5ab8497d812c2ccff7482272.mp3"
+      "situacaoGravacao": "gravada"
     },
     {
       "pid": "PAL-0063",
@@ -654,7 +636,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:03:56",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0063.mp3?v=756cc0a0ea5947c8b2a121dae85b387d",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0063-archive-4a9e8617d33b84f8c1849f011ac19d50630f988d.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -675,13 +657,12 @@
           "sha1": "4a9e8617d33b84f8c1849f011ac19d50630f988d",
           "data": "2026-12-01T02:13:10.151Z"
         }
-      ],
-      "audioLegado": "PAL-0063-archive-4a9e8617d33b84f8c1849f011ac19d50630f988d.mp3"
+      ]
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0064.mp3?v=54aa8abaef3e1c06043b74852f9ff435",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0064.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-09-15",
@@ -701,8 +682,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Céu, inferno e purgatório: o destino do espírito depois da morte",
-      "youtubeId": "VmwrWV0_clI",
-      "audioLegado": "PAL-0064.mp3"
+      "youtubeId": "VmwrWV0_clI"
     },
     {
       "pid": "PAL-0065",
@@ -712,7 +692,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:44:11",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0065.mp3?v=448cc3f373dfa95dd881ecee41e5ba1b",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0065-archive-8b239c3ec5409d7a35345628cd57c5f4707641b2.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -733,8 +713,7 @@
           "sha1": "8b239c3ec5409d7a35345628cd57c5f4707641b2",
           "data": "2026-12-01T01:13:01.155Z"
         }
-      ],
-      "audioLegado": "PAL-0065-archive-8b239c3ec5409d7a35345628cd57c5f4707641b2.mp3"
+      ]
     },
     {
       "pid": "PAL-0066",
@@ -744,7 +723,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "01:00:09",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0066.mp3?v=472b5ea757ccb7cc2a87678cf36d0d3d",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0066-archive-83239de060462edecc3939b2c244edd4881207fd.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -765,8 +744,7 @@
           "sha1": "83239de060462edecc3939b2c244edd4881207fd",
           "data": "2026-12-01T01:48:13.759Z"
         }
-      ],
-      "audioLegado": "PAL-0066-archive-83239de060462edecc3939b2c244edd4881207fd.mp3"
+      ]
     },
     {
       "pid": "PAL-0043",
@@ -776,7 +754,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:15:35",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0043.mp3?v=a331bcd89a54ca7c26aeadbdc153ec53",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0043-archive-d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0103.pdf",
       "apresentacaoOriginal": "",
@@ -800,8 +778,7 @@
       ],
       "publicacoes": {
         "pdf": "2026-12-14T22:22:20.554Z"
-      },
-      "audioLegado": "PAL-0043-archive-d74c7c3ce2fde41de4b5e5cfc0a4e6c76a0d38ca.mp3"
+      }
     },
     {
       "pid": "PAL-0044",
@@ -811,7 +788,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:59:30",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0044.mp3?v=1fefef978ef4ab24dab974b2037c9876",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0044-archive-1ee3a58ffd6361d994a7197eca1744b68404feda.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -832,8 +809,7 @@
           "sha1": "1ee3a58ffd6361d994a7197eca1744b68404feda",
           "data": "2026-12-01T01:53:48.377Z"
         }
-      ],
-      "audioLegado": "PAL-0044-archive-1ee3a58ffd6361d994a7197eca1744b68404feda.mp3"
+      ]
     },
     {
       "pid": "PAL-0045",
@@ -843,7 +819,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:01:07",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0045.mp3?v=d468561323788a9dcc342aff03659804",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0045-archive-7add589993538688787c6086e77d013167b29715.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0045.pdf",
       "apresentacaoOriginal": "",
@@ -867,8 +843,7 @@
           "sha1": "7add589993538688787c6086e77d013167b29715",
           "data": "2026-12-01T01:44:17.623Z"
         }
-      ],
-      "audioLegado": "PAL-0045-archive-7add589993538688787c6086e77d013167b29715.mp3"
+      ]
     },
     {
       "pid": "PAL-0046",
@@ -878,7 +853,7 @@
       "dataAproximada": false,
       "serie": "ultimos-dias",
       "duracao": "00:57:54",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0046.mp3?v=0d884b75bd56aea2881751e52f1f09aa",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0046-archive-4a954b3b3a01e8c068899b4352187ced15306e6e.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -899,8 +874,7 @@
           "sha1": "4a954b3b3a01e8c068899b4352187ced15306e6e",
           "data": "2026-12-01T01:52:15.930Z"
         }
-      ],
-      "audioLegado": "PAL-0046-archive-4a954b3b3a01e8c068899b4352187ced15306e6e.mp3"
+      ]
     },
     {
       "pid": "PAL-0047",
@@ -910,7 +884,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:54:03",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0047.mp3?v=4eed5a14725661fc195832f588d27d0a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0047-archive-19a9aadffa836f954db1dfe37d817b05682d577a.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0047.pdf",
       "apresentacaoOriginal": "",
@@ -934,13 +908,12 @@
         }
       ],
       "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
-      "audioLegado": "PAL-0047-archive-19a9aadffa836f954db1dfe37d817b05682d577a.mp3"
+      "plataformaOnline": ""
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0048.mp3?v=f4ff98663e5ad1c429c5ed1aed8a4c18",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-08-22",
@@ -969,8 +942,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "A transformação de Zaqueu",
-      "youtubeId": "xu1KHYtiYPg",
-      "audioLegado": "PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3"
+      "youtubeId": "xu1KHYtiYPg"
     },
     {
       "pid": "PAL-0049",
@@ -980,7 +952,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:53:15",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0049.mp3?v=2fdf4f728d8ccb092e4313a3534ca3b3",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0049-archive-9401764684650af364581e89e59cb26a5451be2e.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1001,8 +973,7 @@
           "sha1": "9401764684650af364581e89e59cb26a5451be2e",
           "data": "2026-12-01T01:04:10.753Z"
         }
-      ],
-      "audioLegado": "PAL-0049-archive-9401764684650af364581e89e59cb26a5451be2e.mp3"
+      ]
     },
     {
       "pid": "PAL-0050",
@@ -1012,7 +983,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:45:23",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0050.mp3?v=20b8faca0bf843e2452cf08960dac6cc",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0050-archive-da7e83d86539b3f7de969bdf1aaa07623e117536.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1033,8 +1004,7 @@
           "sha1": "da7e83d86539b3f7de969bdf1aaa07623e117536",
           "data": "2026-12-01T01:00:13.309Z"
         }
-      ],
-      "audioLegado": "PAL-0050-archive-da7e83d86539b3f7de969bdf1aaa07623e117536.mp3"
+      ]
     },
     {
       "pid": "PAL-0051",
@@ -1044,7 +1014,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:55:39",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0051.mp3?v=7a957a079cedf1ed90b15dcb33441929",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0051-archive-858e095685b9f87860009276af49c7b80781ae2a.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1065,8 +1035,7 @@
           "sha1": "858e095685b9f87860009276af49c7b80781ae2a",
           "data": "2026-11-30T23:39:23.225Z"
         }
-      ],
-      "audioLegado": "PAL-0051-archive-858e095685b9f87860009276af49c7b80781ae2a.mp3"
+      ]
     },
     {
       "pid": "PAL-0052",
@@ -1076,7 +1045,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:45:19",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0052.mp3?v=c4fd574cd8c9bb76677d659230e84130",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0052-archive-6684e7630684bd8e01f8f9c9ecf772e231d22463.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1097,8 +1066,7 @@
           "sha1": "6684e7630684bd8e01f8f9c9ecf772e231d22463",
           "data": "2026-12-01T00:58:16.519Z"
         }
-      ],
-      "audioLegado": "PAL-0052-archive-6684e7630684bd8e01f8f9c9ecf772e231d22463.mp3"
+      ]
     },
     {
       "pid": "PAL-0053",
@@ -1108,7 +1076,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:16:45",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0053.mp3?v=2db1a7f7ddfb1dda518d26b3dcdc0925",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0053-archive-09a6c1eb294f7d76f8225438b642c457dc4fe7b4.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1129,8 +1097,7 @@
           "sha1": "09a6c1eb294f7d76f8225438b642c457dc4fe7b4",
           "data": "2026-11-30T23:34:04.573Z"
         }
-      ],
-      "audioLegado": "PAL-0053-archive-09a6c1eb294f7d76f8225438b642c457dc4fe7b4.mp3"
+      ]
     },
     {
       "pid": "PAL-0054",
@@ -1140,7 +1107,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:02:16",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0054.mp3?v=ad0baed2486eec4cc638b7b13c126b33",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0054-archive-04264ea79d76364f9a5d7e5ddfe54aef1cecfae9.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1161,8 +1128,7 @@
           "sha1": "04264ea79d76364f9a5d7e5ddfe54aef1cecfae9",
           "data": "2026-11-30T23:37:29.248Z"
         }
-      ],
-      "audioLegado": "PAL-0054-archive-04264ea79d76364f9a5d7e5ddfe54aef1cecfae9.mp3"
+      ]
     },
     {
       "pid": "PAL-0055",
@@ -1172,7 +1138,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:02:13",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0055.mp3?v=1b98fd10df702ead27412f111fc966ae",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0055-archive-28c6503d39deee7e95edfadc3fc4a3373385a445.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1193,8 +1159,7 @@
           "sha1": "28c6503d39deee7e95edfadc3fc4a3373385a445",
           "data": "2026-11-30T23:16:21.749Z"
         }
-      ],
-      "audioLegado": "PAL-0055-archive-28c6503d39deee7e95edfadc3fc4a3373385a445.mp3"
+      ]
     },
     {
       "pid": "PAL-0033",
@@ -1204,7 +1169,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:00:04",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0033.mp3?v=f5f9d5674d701b9d55a3414f8ed37a2c",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0033.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0033.pdf",
       "apresentacaoOriginal": "",
@@ -1219,8 +1184,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0033.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0034",
@@ -1230,7 +1194,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:01:28",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0034.mp3?v=5d8783f43a7003d85bf0a05622566691",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0034.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1244,8 +1208,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0034.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0035",
@@ -1255,7 +1218,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:31:22",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0035.mp3?v=1c05a16af46d85d3a8d51dc656429368",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0035.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1269,8 +1232,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0035.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0036",
@@ -1280,7 +1242,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:43:30",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0036.mp3?v=f9536e4f80cdafe09f6fa4cd231a5029",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0036.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1294,8 +1256,7 @@
       "centroId": "youtube",
       "materialApresentacao": "nao-utiliza",
       "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
-      "audioLegado": "PAL-0036.mp3"
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0037",
@@ -1305,7 +1266,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:21",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0037.mp3?v=04b6a7e97b7dec8501ed48d3f8dcbff8",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0037.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1319,8 +1280,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "instagram",
       "centroId": "",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0037.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0038",
@@ -1330,7 +1290,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:32:04",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0038.mp3?v=b756d2bc820ef822307f1a131d659b98",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0038.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0038.pdf",
       "apresentacaoOriginal": "",
@@ -1345,8 +1305,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0038.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0039",
@@ -1356,7 +1315,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:37",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0039.mp3?v=3c98493973ccfffce8bd8548251a42eb",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0039.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1370,13 +1329,12 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0039.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0040.mp3?v=49accf22d7a317ec5eee7df83543f5f6",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0040.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-07-11",
@@ -1396,8 +1354,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O vaso escolhido - A conversão de Saulo de Tarso",
-      "youtubeId": "g7OHiTcm08Q",
-      "audioLegado": "PAL-0040.mp3"
+      "youtubeId": "g7OHiTcm08Q"
     },
     {
       "pid": "PAL-0041",
@@ -1407,7 +1364,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:45",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0041.mp3?v=53a1ac0752b6f00805c8a5d9fc6ede85",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0041.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1421,13 +1378,12 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0041.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0042.mp3?v=c36383f6dcf35cac4d394f52428c9206",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0042.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-07-07",
@@ -1446,8 +1402,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Espíritos que encarnaram no século XVI, na França, e reencarnaram no Brasil",
-      "youtubeId": "6kYIvawPNjE",
-      "audioLegado": "PAL-0042.mp3"
+      "youtubeId": "6kYIvawPNjE"
     },
     {
       "pid": "PAL-0025",
@@ -1457,7 +1412,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:55:11",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0025.mp3?v=565954eb09971e1e3542de97d0907ca4",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0025.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1471,8 +1426,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0025.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0026",
@@ -1482,7 +1436,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:24:41",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0026.mp3?v=9b5ec39403cce7290fcf0e54a26b65b0",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0026.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0026.pdf",
       "apresentacaoOriginal": "",
@@ -1497,13 +1451,12 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0026.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0027.mp3?v=4a556354c062f50e339a41023d362a8d",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0027.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-07-02",
@@ -1523,8 +1476,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Os evangelhos e os evangelistas - Características dos textos e a personalidade de seus escritores",
-      "youtubeId": "gZVZToR0yg0",
-      "audioLegado": "PAL-0027.mp3"
+      "youtubeId": "gZVZToR0yg0"
     },
     {
       "pid": "PAL-0028",
@@ -1534,7 +1486,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:01:06",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0028.mp3?v=8bff5587972c1ccaa858391eabf04b43",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0028.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1548,8 +1500,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0028.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0029",
@@ -1559,7 +1510,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:07:21",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0029.mp3?v=724f6e30456b1d52f06364528d2eb7b7",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0029.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0029.pdf",
       "apresentacaoOriginal": "",
@@ -1574,8 +1525,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0029.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0030",
@@ -1585,7 +1535,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:56:39",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0030.mp3?v=20755ac4f3879a8c4eee310a4d0bec3a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0030.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1599,8 +1549,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0030.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0031",
@@ -1610,7 +1559,7 @@
       "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:53:25",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0031.mp3?v=1fe12cba1bc299546b92552a38384ba2",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0031.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://drive.google.com/file/d/1fBA6OhKXeX4wIzmLZdo7SH-LXGOLU7zD/view?usp=sharing",
       "apresentacaoOriginal": "",
@@ -1624,8 +1573,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0031.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0032",
@@ -1635,7 +1583,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:47",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0032.mp3?v=0c0dd4cd62b0bd06d9a60857c3a0e29b",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0032.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1649,8 +1597,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0032.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0016",
@@ -1660,7 +1607,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:52",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0016.mp3?v=924153d41debc1c8e7ce88e03bb6620a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0016.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1674,8 +1621,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0016.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0017",
@@ -1685,7 +1631,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:49:46",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0017.mp3?v=6c68b23cbf59a71b6200847ba106477a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0017.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1699,8 +1645,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0017.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0018",
@@ -1710,7 +1655,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:53:50",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0018.mp3?v=68f2a9861f761381e530e8780795cb57",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0018.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1724,8 +1669,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0018.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0019",
@@ -1735,7 +1679,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:33:52",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0019.mp3?v=082b360ff3d3237fa1d8323af684c2e4",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0019.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0019.pdf",
       "apresentacaoOriginal": "",
@@ -1750,8 +1694,7 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0019.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0020",
@@ -1761,7 +1704,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:48:05",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0020.mp3?v=a56eb8446f6a20c7d7d3f081f4f597f2",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0020.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0020.pdf",
       "apresentacaoOriginal": "",
@@ -1776,8 +1719,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0020.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0021",
@@ -1787,7 +1729,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:16",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0021.mp3?v=8d61599b14efd24820473cd25f0e75cc",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0021.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1801,13 +1743,12 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0021.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0022.mp3?v=ab0ed9bf91c70446a4f00a8d3d57b52b",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0022.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-05-19",
@@ -1827,8 +1768,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O poder da gratidão",
-      "youtubeId": "qInQXaad5t8",
-      "audioLegado": "PAL-0022.mp3"
+      "youtubeId": "qInQXaad5t8"
     },
     {
       "pid": "PAL-0023",
@@ -1838,7 +1778,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:54:26",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0023.mp3?v=5e12ffbe818ccf1491fe54175799af6e",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0023.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1852,13 +1792,12 @@
       "centroId": "youtube",
       "materialApresentacao": "nao-utiliza",
       "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
-      "audioLegado": "PAL-0023.mp3"
+      "plataformaOnline": "youtube"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0024.mp3?v=5ecadc9a7f5e77c24630a0afe77b5342",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0024.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-05-08",
@@ -1878,8 +1817,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O sermão da montanha",
-      "youtubeId": "ZbKpq7RUQro",
-      "audioLegado": "PAL-0024.mp3"
+      "youtubeId": "ZbKpq7RUQro"
     },
     {
       "pid": "PAL-0002",
@@ -1889,7 +1827,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:03:39",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0002.mp3?v=51d5185a05160728d237eb9bbd35c9be",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0002.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1903,8 +1841,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0002.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0003",
@@ -1914,7 +1851,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:04:00",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0003.mp3?v=93e40207c74a80460103b71a9f260b35",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0003.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1928,8 +1865,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0003.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0004",
@@ -1939,7 +1875,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:02:43",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0004.mp3?v=a800b9f1fdd5d06cfb0b09f7e4cbe878",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0004.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1953,8 +1889,7 @@
       },
       "materialApresentacao": "nao-utiliza",
       "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
-      "audioLegado": "PAL-0004.mp3"
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0005",
@@ -1964,7 +1899,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:05:48",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0005.mp3?v=b4786569ca2459e2e05bd2f918383351",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0005.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1978,8 +1913,7 @@
       "eventoId": "",
       "materialApresentacao": "nao-utiliza",
       "situacaoAgenda": "online",
-      "plataformaOnline": "youtube",
-      "audioLegado": "PAL-0005.mp3"
+      "plataformaOnline": "youtube"
     },
     {
       "pid": "PAL-0006",
@@ -1989,7 +1923,7 @@
       "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "01:10:06",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0006.mp3?v=39599cc5475c27ba7acc07b42c690f13",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0006.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0006.pdf",
       "apresentacaoOriginal": "",
@@ -2003,8 +1937,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0006.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0007",
@@ -2014,7 +1947,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "01:00:48",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0007.mp3?v=d274099428392b089dbcb3b54aa0f95a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0007.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2028,8 +1961,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0007.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0008",
@@ -2039,7 +1971,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "00:56:55",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0008.mp3?v=3cd3b2907a461145667c09b4d3ea41c3",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0008.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2053,8 +1985,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0008.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0009",
@@ -2064,7 +1995,7 @@
       "dataAproximada": false,
       "serie": "ministerio",
       "duracao": "00:59:23",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0009.mp3?v=1a1b53c05c3116d84410fcffd950c919",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0009.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2078,8 +2009,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0009.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0010",
@@ -2089,7 +2019,7 @@
       "dataAproximada": false,
       "serie": "temas",
       "duracao": "01:04:30",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0010.mp3?v=d9dd7da9af49ff29108f8d163d3a38e4",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0010.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0010.pdf",
       "apresentacaoOriginal": "",
@@ -2104,8 +2034,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0010.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0011",
@@ -2115,7 +2044,7 @@
       "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:58:19",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0011.mp3?v=edc40b0dbfadf4bf3ac5fbc3cd77a086",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0011.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0011.pdf",
       "apresentacaoOriginal": "",
@@ -2130,8 +2059,7 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui",
-      "audioLegado": "PAL-0011.mp3"
+      "materialApresentacao": "possui"
     },
     {
       "pid": "PAL-0012",
@@ -2141,7 +2069,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:57:44",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0012.mp3?v=98a0a546cae94b2105ff6da73781a069",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0012.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2155,8 +2083,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0012.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0013",
@@ -2191,7 +2118,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:57:39",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0014.mp3?v=4a079dc2035409edf446ffcc4b19119f",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0014.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2205,13 +2132,12 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0014.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0015.mp3?v=969b35642a967d226b53c28404db2a4d",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0015.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-05-08",
@@ -2231,8 +2157,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Bem-aventurados os que têm um puro coração",
-      "youtubeId": "mWCO2BmFKfc",
-      "audioLegado": "PAL-0015.mp3"
+      "youtubeId": "mWCO2BmFKfc"
     },
     {
       "pid": "PAL-0001",
@@ -2242,7 +2167,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:55:52",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0001.mp3?v=52d6e935ea9e83d2e612ceb24a8d4b5d",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0001.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -2256,8 +2181,7 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza",
-      "audioLegado": "PAL-0001.mp3"
+      "materialApresentacao": "nao-utiliza"
     },
     {
       "pid": "PAL-0080",
@@ -2270,7 +2194,7 @@
       "youtubeId": "gvqcUotX2UM",
       "serie": "evangelho",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0080.mp3?v=6d07b44d5ce38f05b46843b8e4be0d21",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0080.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0080.pdf",
       "materialApresentacao": "possui",
@@ -2283,8 +2207,7 @@
         "video": "2026-12-03T18:50:32.386Z",
         "audio": "2026-12-03T19:19:16.878Z",
         "pdf": "2026-12-03T19:17:01.276Z"
-      },
-      "audioLegado": "PAL-0080.mp3"
+      }
     },
     {
       "pid": "PAL-0081",
@@ -2299,7 +2222,7 @@
       "youtubeId": "ZgrIII7edtM",
       "serie": "temas",
       "centroId": "grupo-espirita-saint-germain",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0081.mp3?v=b44f0edf7a82902810f82265faed9334",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0081.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0081.pdf",
       "materialApresentacao": "possui",
@@ -2310,8 +2233,7 @@
         "video": "2026-11-29T17:26:27.312Z",
         "audio": "2026-11-30T02:56:51.210Z",
         "pdf": "2026-11-30T02:56:51.210Z"
-      },
-      "audioLegado": "PAL-0081.mp3"
+      }
     },
     {
       "pid": "PAL-0082",
@@ -2326,7 +2248,7 @@
       "youtubeId": "di_1xGTBQuY",
       "serie": "evangelho",
       "centroId": "lar-de-tereza",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0082.mp3?v=5ada1790ae5200b212b543bd8f5bf872",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0082.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2336,13 +2258,12 @@
       "publicacoes": {
         "video": "2026-12-08T01:20:12.480Z",
         "audio": "2026-12-11T02:54:06.678Z"
-      },
-      "audioLegado": "PAL-0082.mp3"
+      }
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0083.mp3?v=0ec93c745a5c629360b7480335f92a20",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0083.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-12-09",
@@ -2363,8 +2284,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Vá e Não Peques Mais",
-      "youtubeId": "14gHrsT3f2g",
-      "audioLegado": "PAL-0083.mp3"
+      "youtubeId": "14gHrsT3f2g"
     },
     {
       "pid": "PAL-0084",
@@ -2516,7 +2436,7 @@
       "youtubeId": "3NcYFOePZrg",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0090.mp3?v=eee8d049bf9306b561b2a4a477db7f24",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0090.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2526,8 +2446,7 @@
       "publicacoes": {
         "audio": "2026-12-11T21:28:25.335Z"
       },
-      "duracao": "01:03:25",
-      "audioLegado": "PAL-0090.mp3"
+      "duracao": "01:03:25"
     },
     {
       "apresentacaoOriginal": "",
@@ -2586,7 +2505,7 @@
       "youtubeId": "9LMLXRNPbeg",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0093.mp3?v=780619428d4ff8faba5d98ee45e981ba",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0093.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2596,8 +2515,7 @@
       "publicacoes": {
         "audio": "2026-12-11T21:51:41.949Z"
       },
-      "duracao": "00:58:27",
-      "audioLegado": "PAL-0093.mp3"
+      "duracao": "00:58:27"
     },
     {
       "pid": "PAL-0094",
@@ -2611,7 +2529,7 @@
       "youtubeId": "vgrA8fcP80I",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0094.mp3?v=173a1089717f903998e5c203f273d854",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0094.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2621,8 +2539,7 @@
       "publicacoes": {
         "audio": "2026-12-11T21:29:19.147Z"
       },
-      "duracao": "01:01:59",
-      "audioLegado": "PAL-0094.mp3"
+      "duracao": "01:01:59"
     },
     {
       "pid": "PAL-0095",
@@ -2660,7 +2577,7 @@
       "youtubeId": "",
       "serie": "temas",
       "centroId": "",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0096.mp3?v=2ccb817312d306496ff62e2b5af3835a",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0096.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2673,8 +2590,7 @@
         "video": "2026-12-16T16:30:38.011Z",
         "audio": "2026-12-16T16:37:41.280Z"
       },
-      "duracao": "00:35:21",
-      "audioLegado": "PAL-0096.mp3"
+      "duracao": "00:35:21"
     },
     {
       "pid": "PAL-0097",
@@ -2740,7 +2656,7 @@
       "youtubeId": "cNqrPSPbmdo",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0099.mp3?v=6f1c0c4635501c203f3cf0453fa8fa71",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0099.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2752,8 +2668,7 @@
       "publicacoes": {
         "video": "2026-12-20T07:14:13.892Z",
         "audio": "2026-12-20T07:18:22.784Z"
-      },
-      "audioLegado": "PAL-0099.mp3"
+      }
     },
     {
       "pid": "PAL-0100",
@@ -2811,7 +2726,7 @@
       "youtubeId": "ODSEzY9jRwQ",
       "serie": "parabolas",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0102.mp3?v=cddc5a63c2bd26ec40ecd9ad0f52702d",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0102.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0029.pdf",
       "materialApresentacao": "possui",
@@ -2823,8 +2738,7 @@
         "audio": "2026-12-12T01:33:10.239Z",
         "pdf": "2026-12-12T01:59:05.854Z"
       },
-      "duracao": "00:55:44",
-      "audioLegado": "PAL-0102.mp3"
+      "duracao": "00:55:44"
     },
     {
       "apresentacaoOriginal": "",
@@ -2861,7 +2775,7 @@
       "youtubeId": "_FbrC_9Op9M",
       "serie": "evangelho",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0105.mp3?v=0c88834d77fa123f6a4466ede198f6c9",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0105.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2872,8 +2786,7 @@
         "video": "2026-12-12T01:29:25.332Z",
         "audio": "2026-12-12T01:34:28.553Z"
       },
-      "duracao": "00:55:50",
-      "audioLegado": "PAL-0105.mp3"
+      "duracao": "00:55:50"
     },
     {
       "pid": "PAL-0106",
@@ -2887,7 +2800,7 @@
       "youtubeId": "sreRajoQ50w",
       "serie": "evangelho",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0106.mp3?v=4f920c832389a52e9823fd9ca37fd0c3",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0106.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2898,13 +2811,12 @@
         "video": "2026-12-12T02:07:04.726Z",
         "audio": "2026-12-12T02:23:38.363Z"
       },
-      "duracao": "00:31:37",
-      "audioLegado": "PAL-0106.mp3"
+      "duracao": "00:31:37"
     },
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0107.mp3?v=b9ce3b7b446b7d78386e8bcc24228a44",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0107.mp3",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "alianca-do-divino-pastor",
       "data": "2026-12-15",
@@ -2926,8 +2838,7 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O Verdadeiro Sentido do Natal",
-      "youtubeId": "ESmA_vzd_bg",
-      "audioLegado": "PAL-0107.mp3"
+      "youtubeId": "ESmA_vzd_bg"
     },
     {
       "pid": "PAL-0108",
@@ -2989,7 +2900,7 @@
       "situacaoGravacao": "gravada",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0110.mp3?v=eca9c02eeb514d50989a63d4eda5d5c0",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0110.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -3001,8 +2912,7 @@
       "publicacoes": {
         "video": "2026-12-19T04:38:12.964Z",
         "audio": "2026-12-20T06:42:41.124Z"
-      },
-      "audioLegado": "PAL-0110.mp3"
+      }
     },
     {
       "pid": "PAL-0111",
@@ -3016,7 +2926,7 @@
       "situacaoGravacao": "gravada",
       "serie": "temas",
       "centroId": "consolador-comunidade-espirita-crista",
-      "audio": "https://audio.pazqueilumina.com.br/ARQ-0111.mp3?v=e7bf4e647f2fa39339c5ae108cd127aa",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0111.mp3",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "possui",
@@ -3028,8 +2938,7 @@
       "publicacoes": {
         "video": "2026-12-22T02:24:50.136Z",
         "audio": "2026-12-22T02:28:21.310Z"
-      },
-      "audioLegado": "PAL-0111.mp3"
+      }
     }
   ],
   "maiorIdPalestra": 111

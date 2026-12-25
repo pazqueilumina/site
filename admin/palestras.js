@@ -963,14 +963,4 @@ $('corrigirTrocaMp3')?.addEventListener('click',async()=>{
  catch(e){alert('Não foi possível confirmar a troca: '+e.message);msg(e.message,'erro');}finally{state.r2Uploading=false;botao.disabled=false;botao.textContent=rotulo;}
 });
 
-$('migrarArqMp3')?.addEventListener('click',async()=>{
- if(state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading){msg('Salve ou descarte as alterações antes de migrar.','alerta');return;}
- const lista=state.dados.palestras.filter(p=>{try{return new URL(p.audio).origin==='https://audio.pazqueilumina.com.br'&&/\/PAL-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(new URL(p.audio).pathname);}catch{return false;}});
- if(!lista.length){msg('Nenhum vínculo legado encontrado.','sucesso');return;}
- if(!confirm('Migrar '+lista.length+' vínculos para ARQ, preservando os originais e verificando as cópias?'))return;
- const b=$('migrarArqMp3'),erros=[];let total=0,commit='';
- state.r2Uploading=true;b.disabled=true;
- try{await exigirSessaoAdmin();for(const p of lista){b.textContent='Migrando '+(total+erros.length+1)+'/'+lista.length;try{const r=await enviarJsonR2({acao:'migrar-arq',pid:p.pid,confirmar:true});if(r.commit)commit=r.commit;total++;}catch(e){erros.push(p.pid+': '+e.message);}}
- if(commit)acompanharPublicacao(commit);alert('Processados: '+total+'; pendentes: '+erros.length+'\n'+erros.join('\n'));await carregar();msg('Migração encerrada. Cadastro recarregado.','sucesso');}
- catch(e){msg(e.message,'erro');}finally{state.r2Uploading=false;b.disabled=false;b.textContent='Migrar MP3 para ARQ';}
-});
+
