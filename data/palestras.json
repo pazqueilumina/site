@@ -2811,7 +2811,7 @@
       "youtubeId": "ODSEzY9jRwQ",
       "serie": "parabolas",
       "centroId": "alianca-do-divino-pastor",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0102.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0102.mp3?v=cddc5a63c2bd26ec40ecd9ad0f52702d",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0029.pdf",
       "materialApresentacao": "possui",
@@ -2823,7 +2823,8 @@
         "audio": "2026-12-12T01:33:10.239Z",
         "pdf": "2026-12-12T01:59:05.854Z"
       },
-      "duracao": "00:55:44"
+      "duracao": "00:55:44",
+      "audioLegado": "PAL-0102.mp3"
     },
     {
       "apresentacaoOriginal": "",
