@@ -929,8 +929,8 @@ document.getElementById('removerCopiasMigracaoMp3')?.addEventListener('click',as
  botao.disabled=true;
  try{
   await exigirSessaoAdmin();
-  const {arquivos=[]}=await enviarJsonR2({acao:'listar-migracao-arq'});
-  if(arquivos.length!==91){alert('A limpeza foi interrompida: eram esperadas 91 cópias da migração e foram encontradas '+arquivos.length+'. Nenhum arquivo foi apagado.');return;}
+  const {arquivos=[],diagnostico}=await enviarJsonR2({acao:'listar-migracao-arq'});
+  if(arquivos.length!==91){alert('A limpeza foi interrompida: eram esperadas 91 cópias da migração e foram encontradas '+arquivos.length+'. Nenhum arquivo foi apagado.\n\nDiagnóstico R2: '+JSON.stringify(diagnostico||{}));return;}
   if(!confirm('Foram identificadas exatamente 91 cópias ARQ da migração, sem vínculo ativo. Excluir somente essas 91 cópias? Os arquivos PAL serão preservados.'))return;
   const resultado=await enviarJsonR2({acao:'excluir-migracao-arq',arquivos});
   msg('Cópias ARQ excluídas: '+resultado.excluidos.length+'. Preservadas após nova verificação: '+resultado.ignorados.length+'.','sucesso');

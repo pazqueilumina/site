@@ -1791,3 +1791,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Diagnóstico no painel: a limpeza geral não reconheceu os objetos migrados porque o destino usa ARQ-XXXX.mp3, enquanto o filtro tentava derivar o destino substituindo o prefixo no nome legado, incluindo o sufixo -archive.
 - Incluído fluxo dedicado no painel para listar e remover somente objetos com metadados de migração válidos, destino ARQ correspondente, ausência de vínculo ativo e ETag inalterado. O botão só prossegue quando encontra exatamente as 91 cópias esperadas; a API revalida os vínculos imediatamente antes de cada exclusão. A limpeza geral de MP3 órfãos permanece disponível em botão separado.
 - Ainda é necessário confirmar no painel que a lista retorna 91 e concluir a exclusão autorizada. Arquivos PAL preservados.
+
+
+### 25/12/2026 — Reversão das cópias MP3 ARQ
+- Rollback aplicado: catálogo novamente aponta para os MP3 PAL originais; os originais foram preservados. Os commits de interface/API mantêm upload PAL e removem a ação de migração.
+- A limpeza autorizada das cópias ARQ foi interrompida pelo bloqueio de segurança: a primeira identificação retornou 0 de 91, sem apagar objetos. Causa ainda não confirmada. A ação agora apresenta diagnóstico administrativo limitado (contagem e amostras de chaves/metadados) para localizar o formato real dos objetos antes de qualquer exclusão. A exclusão continua restrita às 91 cópias sem vínculo; nenhum outro arquivo será removido.
+- PAL-0097 e PAL-0098 seguem vinculadas aos arquivos legados e não foram trocadas nesta reversão. O estado físico deve ser verificado após finalizar a limpeza autorizada.

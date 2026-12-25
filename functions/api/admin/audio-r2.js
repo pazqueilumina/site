@@ -123,13 +123,24 @@ export async function onRequestPost({ request, env }) {
       if (acao === 'listar-migracao-arq' || acao === 'excluir-migracao-arq') {
         const elegivelMigracao = o => o && o.key.startsWith(prefix + 'ARQ-') && geradoPorMigracao(o) && !vinculados.has(o.key);
         if (acao === 'listar-migracao-arq') {
-          const arquivos = []; let cursor;
+          const arquivos = [], diagnostico = { objetos:0, comMetadados:0, comOrigemLegada:0, origemValida:0, nomeConfere:0, semVinculo:0, amostras:[] }; let cursor;
           do {
             const pagina = await r2.list({ prefix: prefix + 'ARQ-', cursor });
-            for (const item of pagina.objects) { const o = await r2.head(item.key); if (elegivelMigracao(o)) arquivos.push({key:o.key,tamanho:o.size,etag:o.etag}); }
+            for (const item of pagina.objects) {
+              diagnostico.objetos++;
+              const o = await r2.head(item.key), meta = o?.customMetadata || {};
+              if (Object.keys(meta).length) diagnostico.comMetadados++;
+              if (typeof meta.origemLegada === 'string') diagnostico.comOrigemLegada++;
+              const origemMatch = typeof meta.origemLegada === 'string' && /^(PAL-[0-9]{4,})(?:-archive-[a-f0-9]{40})?[.]mp3$/.exec(meta.origemLegada);
+              if (origemMatch) diagnostico.origemValida++;
+              if (origemMatch && item.key === prefix + origemMatch[1].replace(/^PAL-/, 'ARQ-') + '.mp3') diagnostico.nomeConfere++;
+              if (!vinculados.has(item.key)) diagnostico.semVinculo++;
+              if (diagnostico.amostras.length < 5) diagnostico.amostras.push({key:item.key,meta:Object.keys(meta),palestra:meta.palestra||'',origemLegada:meta.origemLegada||''});
+              if (elegivelMigracao(o)) arquivos.push({key:o.key,tamanho:o.size,etag:o.etag});
+            }
             cursor = pagina.truncated ? pagina.cursor : undefined;
           } while (cursor);
-          return json({ok:true,arquivos});
+          return json({ok:true,arquivos,diagnostico});
         }
         if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 100) return json({erro:'Seleção inválida (máximo 100 arquivos).'},400);
         const excluidos = [], ignorados = [];
