@@ -2211,7 +2211,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0015.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0015.mp3?v=969b35642a967d226b53c28404db2a4d",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-05-08",
@@ -2231,7 +2231,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "Bem-aventurados os que têm um puro coração",
-      "youtubeId": "mWCO2BmFKfc"
+      "youtubeId": "mWCO2BmFKfc",
+      "audioLegado": "PAL-0015.mp3"
     },
     {
       "pid": "PAL-0001",
