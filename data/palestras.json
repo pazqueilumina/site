@@ -940,7 +940,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0048.mp3?v=f4ff98663e5ad1c429c5ed1aed8a4c18",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "consolador-comunidade-espirita-crista",
       "data": "2026-08-22",
@@ -969,7 +969,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "A transformação de Zaqueu",
-      "youtubeId": "xu1KHYtiYPg"
+      "youtubeId": "xu1KHYtiYPg",
+      "audioLegado": "PAL-0048-archive-f93308bc8101664cd19abeb0cd6c1473f406c6b8.mp3"
     },
     {
       "pid": "PAL-0049",
