@@ -2115,7 +2115,7 @@
       "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "00:58:19",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0011.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0011.mp3?v=edc40b0dbfadf4bf3ac5fbc3cd77a086",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "/pdf/ARQ-0011.pdf",
       "apresentacaoOriginal": "",
@@ -2130,7 +2130,8 @@
       "situacaoAgenda": "vinculada",
       "plataformaOnline": "",
       "centroId": "consolador-comunidade-espirita-crista",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "audioLegado": "PAL-0011.mp3"
     },
     {
       "pid": "PAL-0012",
