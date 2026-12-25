@@ -1076,7 +1076,7 @@
       "dataAproximada": false,
       "serie": "evangelho",
       "duracao": "00:45:19",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0052-archive-6684e7630684bd8e01f8f9c9ecf772e231d22463.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0052.mp3?v=c4fd574cd8c9bb76677d659230e84130",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1097,7 +1097,8 @@
           "sha1": "6684e7630684bd8e01f8f9c9ecf772e231d22463",
           "data": "2026-12-01T00:58:16.519Z"
         }
-      ]
+      ],
+      "audioLegado": "PAL-0052-archive-6684e7630684bd8e01f8f9c9ecf772e231d22463.mp3"
     },
     {
       "pid": "PAL-0053",
