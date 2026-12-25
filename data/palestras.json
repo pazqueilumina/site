@@ -2299,7 +2299,7 @@
       "youtubeId": "ZgrIII7edtM",
       "serie": "temas",
       "centroId": "grupo-espirita-saint-germain",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0081.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0081.mp3?v=b44f0edf7a82902810f82265faed9334",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0081.pdf",
       "materialApresentacao": "possui",
@@ -2310,7 +2310,8 @@
         "video": "2026-11-29T17:26:27.312Z",
         "audio": "2026-11-30T02:56:51.210Z",
         "pdf": "2026-11-30T02:56:51.210Z"
-      }
+      },
+      "audioLegado": "PAL-0081.mp3"
     },
     {
       "pid": "PAL-0082",
