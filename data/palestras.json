@@ -1255,7 +1255,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:31:22",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0035.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0035.mp3?v=1c05a16af46d85d3a8d51dc656429368",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -1269,7 +1269,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "nao-utiliza"
+      "materialApresentacao": "nao-utiliza",
+      "audioLegado": "PAL-0035.mp3"
     },
     {
       "pid": "PAL-0036",
