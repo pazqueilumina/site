@@ -1989,7 +1989,7 @@
       "dataAproximada": false,
       "serie": "doutrina",
       "duracao": "01:10:06",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0006.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0006.mp3?v=39599cc5475c27ba7acc07b42c690f13",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0006.pdf",
       "apresentacaoOriginal": "",
@@ -2003,7 +2003,8 @@
       "situacaoAgenda": "online",
       "plataformaOnline": "youtube",
       "centroId": "youtube",
-      "materialApresentacao": "possui"
+      "materialApresentacao": "possui",
+      "audioLegado": "PAL-0006.mp3"
     },
     {
       "pid": "PAL-0007",
