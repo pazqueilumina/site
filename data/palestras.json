@@ -2516,7 +2516,7 @@
       "youtubeId": "3NcYFOePZrg",
       "serie": "temas",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0090.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0090.mp3?v=eee8d049bf9306b561b2a4a477db7f24",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -2526,7 +2526,8 @@
       "publicacoes": {
         "audio": "2026-12-11T21:28:25.335Z"
       },
-      "duracao": "01:03:25"
+      "duracao": "01:03:25",
+      "audioLegado": "PAL-0090.mp3"
     },
     {
       "apresentacaoOriginal": "",
