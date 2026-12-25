@@ -923,29 +923,6 @@ document.getElementById('limparMp3Orfaos')?.addEventListener('click',async()=>{
  finally{botao.disabled=false;}
 });
 
-document.getElementById('removerCopiasMigracaoMp3')?.addEventListener('click',async()=>{
- const botao=$('removerCopiasMigracaoMp3');
- if(state.dirty||state.formDirty||state.autoSaving||state.r2Uploading||state.pdfUploading){msg('Salve ou descarte as alterações antes de verificar as cópias ARQ.','alerta');return;}
- botao.disabled=true;
- try{
-  await exigirSessaoAdmin();
-  const {arquivos=[],diagnostico}=await enviarJsonR2({acao:'listar-migracao-arq'});
-  if(!arquivos.length){alert('Nenhuma cópia ARQ elegível restante.');return;}
-  const n=diagnostico?.objetos||0;
-  if(arquivos.length!==n||n>91||diagnostico.comMetadados!==n||diagnostico.comOrigemLegada!==n||diagnostico.origemValida!==n||diagnostico.nomeConfere!==n||diagnostico.semVinculo!==n){
-   alert('A limpeza foi interrompida: os objetos restantes não correspondem integralmente às cópias da migração. Nenhum arquivo foi apagado nesta tentativa.\\n\\nDiagnóstico R2: '+JSON.stringify(diagnostico||{}));return;
-  }
-  if(!confirm('Foram identificadas '+n+' cópias ARQ restantes do lote de 91 da migração, todas sem vínculo ativo. Remover somente estas '+n+' cópias? Os arquivos PAL serão preservados.'))return;
-  let excluidos=0,ignorados=0;
-  for(let i=0;i<arquivos.length;i+=10){
-   const resultado=await enviarJsonR2({acao:'excluir-migracao-arq',arquivos:arquivos.slice(i,i+10)});
-   excluidos+=resultado.excluidos.length;ignorados+=resultado.ignorados.length;
-  }
-  msg('Cópias ARQ excluídas: '+excluidos+'. Preservadas após nova verificação: '+ignorados+'.','sucesso');
-  alert('Cópias ARQ excluídas: '+excluidos+'; preservadas: '+ignorados+'.');
- }catch(e){msg('Falha ao remover cópias ARQ: '+e.message,'erro');alert('Falha ao remover cópias ARQ: '+e.message);}
- finally{botao.disabled=false;}
-});
 document.getElementById('localizarMp3R2')?.addEventListener('click',async()=>{
  const pid=state.selecionado, botao=$('localizarMp3R2');
  if(!pid||!state.publicados.has(pid)){msg('Salve primeiro a palestra.','alerta');return;}

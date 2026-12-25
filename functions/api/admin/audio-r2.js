@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }) {
   try { branch = ambiente(request, env); r2 = bucket(env); payload = await lerJson(request); }
   catch (e) { return json({ erro: e.message }, 400); }
   const { acao, pid, uploadId } = payload || {};
-  if (acao === 'listar-orfaos' || acao === 'excluir-orfaos' || acao === 'listar-migracao-arq' || acao === 'excluir-migracao-arq') {
+  if (acao === 'listar-orfaos' || acao === 'excluir-orfaos') {
     if (!env.GITHUB_TOKEN) return json({ erro: 'Token do GitHub não configurado.' }, 503);
     try {
       const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
@@ -120,40 +120,6 @@ export async function onRequestPost({ request, env }) {
         const origemMatch = /^(PAL-[0-9]{4,})(?:-archive-[a-f0-9]{40})?[.]mp3$/.exec(origem);
         return !!origemMatch && o.key === prefix + origemMatch[1].replace(/^PAL-/, 'ARQ-') + '.mp3';
       };
-      if (acao === 'listar-migracao-arq' || acao === 'excluir-migracao-arq') {
-        const elegivelMigracao = o => o && o.key.startsWith(prefix + 'ARQ-') && geradoPorMigracao(o) && !vinculados.has(o.key);
-        if (acao === 'listar-migracao-arq') {
-          const arquivos = [], diagnostico = { objetos:0, comMetadados:0, comOrigemLegada:0, origemValida:0, nomeConfere:0, semVinculo:0, amostras:[] }; let cursor;
-          do {
-            const pagina = await r2.list({ prefix: prefix + 'ARQ-', cursor });
-            for (const item of pagina.objects) {
-              diagnostico.objetos++;
-              const o = await r2.head(item.key), meta = o?.customMetadata || {};
-              if (Object.keys(meta).length) diagnostico.comMetadados++;
-              if (typeof meta.origemLegada === 'string') diagnostico.comOrigemLegada++;
-              const origemMatch = typeof meta.origemLegada === 'string' && /^(PAL-[0-9]{4,})(?:-archive-[a-f0-9]{40})?[.]mp3$/.exec(meta.origemLegada);
-              if (origemMatch) diagnostico.origemValida++;
-              if (origemMatch && item.key === prefix + origemMatch[1].replace(/^PAL-/, 'ARQ-') + '.mp3') diagnostico.nomeConfere++;
-              if (!vinculados.has(item.key)) diagnostico.semVinculo++;
-              if (diagnostico.amostras.length < 5) diagnostico.amostras.push({key:item.key,meta:Object.keys(meta),palestra:meta.palestra||'',origemLegada:meta.origemLegada||''});
-              if (elegivelMigracao(o)) arquivos.push({key:o.key,tamanho:o.size,etag:o.etag});
-            }
-            cursor = pagina.truncated ? pagina.cursor : undefined;
-          } while (cursor);
-          return json({ok:true,arquivos,diagnostico});
-        }
-        if (!Array.isArray(payload.arquivos) || payload.arquivos.length > 10) return json({erro:'Seleção inválida (máximo 10 arquivos por lote).'},400);
-        const excluidos = [], ignorados = [];
-        // Revalida o catálogo uma vez por lote pequeno para evitar timeout.
-        for (const item of payload.arquivos) {
-          if (!item || typeof item.key !== 'string' || typeof item.etag !== 'string') continue;
-          const objeto = await r2.head(item.key);
-          if (!elegivelMigracao(objeto) || objeto.etag !== item.etag || vinculados.has(item.key)) { ignorados.push(item.key); continue; }
-          await r2.delete(item.key); excluidos.push(item.key);
-        }
-        return json({ok:true,excluidos,ignorados});
-      }
-
       const elegivel = o => o && /^ARQ-[0-9]{4,}(?:-archive-[a-f0-9]{40})?[.]mp3$/.test(o.key.slice(prefix.length)) &&
         o.key.startsWith(prefix) && !vinculados.has(o.key) &&
         (geradoPorMigracao(o) || Date.now() - new Date(o.uploaded).getTime() > 86400000);;

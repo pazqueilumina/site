@@ -1808,3 +1808,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O painel administrativo removeu as 43 cópias ARQ restantes em lotes. Resultado exibido: 43 excluídas e 0 preservadas após nova verificação; uma consulta final não identificou cópias elegíveis restantes. Somadas às 48 removidas antes do timeout, as 91 cópias da migração foram removidas.
 - Os MP3 originais PAL não foram excluídos; o catálogo segue vinculado aos nomes PAL. O acervo exibiu 110 palestras e 96 áudios, inclusive PAL-0097 e PAL-0098 vinculadas. Nenhuma troca física foi executada durante a limpeza.
 - O código de limpeza em lotes está no commit `b112a26b5107346f02dd03944ceb86735ab295f7`, com deploy do Cloudflare Pages confirmado. Este commit documenta a conclusão e o resultado observado no R2.
+
+
+### 25/12/2026 — Remoção da ação temporária de limpeza ARQ
+- Após a remoção confirmada das 91 cópias da migração, o botão “Desfazer cópias ARQ” e sua rota dedicada de listagem/exclusão em lotes foram retirados. Permanecem as ferramentas gerais de MP3 órfãos, localização e correção de troca.
+- O programa Windows atualizado para 4.1 volta a gerar e publicar MP3 sob o próprio ID PAL. Os PDFs mantêm o padrão ARQ aprovado anteriormente.
+- O deploy do site será verificado separadamente no check run do commit.
