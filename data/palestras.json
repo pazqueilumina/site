@@ -522,7 +522,7 @@
       "dataAproximada": false,
       "serie": "parabolas",
       "duracao": "00:17:20",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0059-archive-7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0059.mp3?v=4001ab0c21b8a6f3ff7e4af389afff48",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "apresentacaoOriginal": "",
@@ -543,7 +543,8 @@
           "sha1": "7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4",
           "data": "2026-12-01T00:46:08.515Z"
         }
-      ]
+      ],
+      "audioLegado": "PAL-0059-archive-7fa01c7e475cc6acabf3b5714a59c6ee8ca9f6f4.mp3"
     },
     {
       "pid": "PAL-0060",
