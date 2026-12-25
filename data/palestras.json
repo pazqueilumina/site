@@ -1807,7 +1807,7 @@
     {
       "apresentacaoOriginal": "",
       "ativo": true,
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0022.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0022.mp3?v=ab0ed9bf91c70446a4f00a8d3d57b52b",
       "audioPlataforma": "Cloudflare R2",
       "centroId": "youtube",
       "data": "2026-05-19",
@@ -1827,7 +1827,8 @@
       "statusAudio": "existente",
       "statusPdf": "existente",
       "titulo": "O poder da gratidão",
-      "youtubeId": "qInQXaad5t8"
+      "youtubeId": "qInQXaad5t8",
+      "audioLegado": "PAL-0022.mp3"
     },
     {
       "pid": "PAL-0023",
