@@ -2989,7 +2989,7 @@
       "situacaoGravacao": "gravada",
       "serie": "ultimos-dias",
       "centroId": "youtube",
-      "audio": "https://audio.pazqueilumina.com.br/PAL-0110.mp3",
+      "audio": "https://audio.pazqueilumina.com.br/ARQ-0110.mp3?v=eca9c02eeb514d50989a63d4eda5d5c0",
       "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
@@ -3001,7 +3001,8 @@
       "publicacoes": {
         "video": "2026-12-19T04:38:12.964Z",
         "audio": "2026-12-20T06:42:41.124Z"
-      }
+      },
+      "audioLegado": "PAL-0110.mp3"
     },
     {
       "pid": "PAL-0111",
