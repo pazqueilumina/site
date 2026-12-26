@@ -383,3 +383,9 @@ body.speaker-year-view #modalidades .speaker-online-summary h3{margin-bottom:16p
  body.speaker-year-view #speakerInsightsContent{grid-template-columns:1fr}
  body.speaker-year-view #speakerInsightsContent>.speaker-donut-widget{grid-column:auto;grid-row:auto}
 }
+
+/* O box de temas é uma seção independente, logo após os recordes anuais. */
+body.speaker-year-view #speakerCentresRow{display:block!important}
+body.speaker-year-view #speakerCentresRow .speaker-centres-widget{display:none!important}
+body.speaker-year-view #speakerCentresRow .speaker-donut-widget{display:block!important;width:100%;max-width:none;margin:0}
+body.speaker-year-view #speakerInsightsContent>.speaker-donut-widget{display:none!important}
