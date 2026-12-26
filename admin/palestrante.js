@@ -999,8 +999,13 @@ function calendar(){
  else if(range.kind==='custom'){const d=date(applied.end);if(d)ref=d;}
  const year=ref.getFullYear(),month=ref.getMonth(),first=new Date(year,month,1),lastDay=new Date(year,month+1,0).getDate(),todayIso=iso(now);
  const label=fmtMonthYear(first);set('calendarMonth',label.charAt(0).toUpperCase()+label.slice(1));
+ // Reutilizar o histórico consolidado (Agenda + Acervo), sem duplicar eventos já vinculados.
+ // A Agenda continua fornecendo as apresentações futuras.
+ const nowTime=pad(now.getHours())+':'+pad(now.getMinutes());
+ const upcoming=agendaEvents.filter(e=>e.data>todayIso||(e.data===todayIso&&e.horario>nowTime));
+ const calendarItems=[...records,...upcoming.map(e=>({...e,localAgenda:e.local,source:'agenda'}))];
  const byDay=new Map();
- for(const p of agendaEvents.filter(x=>x.data.startsWith(year+'-'+pad(month+1)+'-'))){
+ for(const p of calendarItems.filter(x=>x.data?.startsWith(year+'-'+pad(month+1)+'-'))){
   const d=Number(p.data.slice(-2));if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(p);
  }
  set('calendarTotal',nf([...byDay.values()].reduce((n,v)=>n+v.length,0))+' eventos neste mês');
@@ -1011,11 +1016,11 @@ function calendar(){
   const cell=el('div',null,'speaker-calendar-day'+(events?' has-talks':'')+(events||status==='today'?' status-'+status:''));
   cell.append(el('span',String(day),'speaker-calendar-day-number'));
   if(events){
-   for(const p of [...events].sort((a,b)=>a.horario.localeCompare(b.horario)||a.titulo.localeCompare(b.titulo,'pt-BR'))){
+   for(const p of [...events].sort((a,b)=>(a.horario||'').localeCompare(b.horario||'')||a.titulo.localeCompare(b.titulo,'pt-BR'))){
     const talk=el('div',null,'speaker-calendar-talk');
-    talk.append(el('strong',agendaTime(p.horario),'speaker-calendar-talk-time'));
-    talk.append(el('span',displayPlatform(p.local),'speaker-calendar-talk-place'));
-    talk.title=agendaTime(p.horario)+' · '+displayPlatform(p.local)+' · '+tituloFraseApresentacao(p.titulo);
+    talk.append(el('strong',p.horario?agendaTime(p.horario):'Apresentação','speaker-calendar-talk-time'));
+    talk.append(el('span',centreName(p),'speaker-calendar-talk-place'));
+    talk.title=(p.horario?agendaTime(p.horario)+' · ':'')+centreName(p)+' · '+tituloFraseApresentacao(p.titulo);
     cell.append(talk);
    }
    cell.title=events.length+' evento(s) em '+fmtDate(dayIso);
