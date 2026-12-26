@@ -5,12 +5,12 @@
 <link rel="stylesheet" href="/admin/dashboard.css?v=nav-dashboard-four-20261123">
 <link rel="preconnect" href="https://server.arcgisonline.com">
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="/admin/palestrante.css?v=annual-retro-20261226">
+<link rel="stylesheet" href="/admin/palestrante.css?v=modalidade-20261129">
 <script defer src="/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 <script defer src="/admin/report-view.js?v=printlayout-v3-20261123"></script>
 <script defer src="/js/titulos.js?v=titlecase-20261129"></script>
   <script defer src="/js/video-acervo.js?v=2fe58fda191c"></script>
-  <script defer src="/admin/palestrante.js?v=annual-retro-20261226"></script><link rel="stylesheet" href="/admin/report-print.css?v=printlayout-v3-20261123"><link rel="stylesheet" href="/css/placeholders.css?v=20261124">
+  <script defer src="/admin/palestrante.js?v=online-unified-20261226"></script><link rel="stylesheet" href="/admin/report-print.css?v=printlayout-v3-20261123"><link rel="stylesheet" href="/css/placeholders.css?v=20261124">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20261208sun">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261208sun">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261208sun">
@@ -86,7 +86,6 @@
  <div class="speaker-period-modes" role="group" aria-label="Visualização">
   <button type="button" id="speakerModeMonth" class="active" aria-pressed="true">Mensal</button>
   <button type="button" id="speakerModeYear" aria-pressed="false">Ano inteiro</button>
-  <button type="button" id="speakerModeRetro" aria-pressed="false">Retrospectiva</button>
  </div>
  <div id="speakerPeriodPicker" class="speaker-period-picker" hidden>
   <div class="speaker-picker-year"><button type="button" id="speakerPickerPrev" aria-label="Ano anterior">‹</button><strong id="speakerPickerYear">2026</strong><button type="button" id="speakerPickerNext" aria-label="Ano seguinte">›</button></div>
@@ -105,7 +104,7 @@
 <section class="speaker-row two-col">
 <article class="widget"><h2><svg><use href="#i-chart"/></svg>Evolução das atividades</h2><p class="widget-subtitle">Agenda nos meses cobertos; Acervo no histórico restante</p><div id="chartMensal" class="speaker-chart"></div></article>
 <article class="widget"><h2><svg><use href="#i-clock"/></svg>Tempo de palestras</h2><p class="widget-subtitle">Duração registrada no Acervo (total parcial)</p><div id="chartHoras" class="speaker-chart"></div></article></section>
-<section class="speaker-row one-col" id="speakerCompareRow"><article class="widget compare-widget">
+<section class="speaker-row one-col"><article class="widget compare-widget">
 <div class="compare-heading"><div><h2><svg><use href="#i-chart"/></svg>Comparação de períodos</h2><p class="widget-subtitle">Desempenho no período selecionado em relação ao período anterior equivalente</p></div><div class="compare-period"><svg><use href="#i-calendar"/></svg><span id="cmpPeriod">—</span></div></div>
 <div class="compare-kpis">
 <div class="compare-kpi"><div class="compare-kpi-title"><svg><use href="#i-presentation"/></svg>Variação de palestras</div><div class="compare-kpi-row"><div><strong class="compare-change" id="cmpPercent">—</strong><small id="cmpDeltaCount">—</small></div><div class="compare-totals"><b id="cmpCountNow">—</b><small>no período selecionado</small><hr><b id="cmpCountPrev">—</b><small>no período anterior</small></div></div></div>
@@ -113,13 +112,9 @@
 <div class="compare-charts">
 <div class="compare-chart"><h3><svg><use href="#i-chart"/></svg>Palestras por período</h3><p>Quantidade de palestras apresentadas</p><div class="compare-plot" id="cmpCountPlot" role="img"><div class="compare-bar-group"><strong id="cmpCountValPrev">—</strong><div class="compare-bar prev" id="cmpCountFillPrev"></div><span id="cmpCountMonthPrev">Anterior</span></div><div class="compare-bar-group"><strong id="cmpCountValNow">—</strong><div class="compare-bar now" id="cmpCountFillNow"></div><span id="cmpCountMonthNow">Atual</span></div></div></div>
 <div class="compare-chart"><h3><svg><use href="#i-clock"/></svg>Tempo total de palestras</h3><p>Horas e minutos de palestras nos períodos comparados</p><div class="compare-plot" id="cmpTimePlot" role="img"><div class="compare-bar-group"><strong id="cmpTimeValPrev">—</strong><div class="compare-bar prev" id="cmpTimeFillPrev"></div><span id="cmpTimeMonthPrev">Anterior</span></div><div class="compare-bar-group"><strong id="cmpTimeValNow">—</strong><div class="compare-bar now" id="cmpTimeFillNow"></div><span id="cmpTimeMonthNow">Atual</span></div></div></div></div>
-<div class="compare-summary" id="speakerCompareSummary"><svg><use href="#i-activity"/></svg><div><strong>Resultado do período</strong><div id="cmpSummary" class="compare-summary-lines">Carregando dados…</div></div></div><p class="compare-caveat" id="cmpCaveat"></p>
+<div class="compare-summary"><svg><use href="#i-activity"/></svg><div><strong>Resultado do período</strong><div id="cmpSummary" class="compare-summary-lines">Carregando dados…</div></div></div><p class="compare-caveat" id="cmpCaveat"></p>
 </article></section>
-<section class="speaker-row one-col" id="speakerYearInsights" hidden><article class="widget speaker-insights-widget">
-<h2><svg><use href="#i-bolt"/></svg>Recordes e participações do ano</h2><p class="widget-subtitle">Comparação dos meses, horas acumuladas e plataformas on-line</p><div id="speakerInsightsContent"></div>
-</article></section>
-<section class="speaker-row one-col" id="speakerRetroSection" hidden><article class="widget speaker-retro-widget"><h2><svg><use href="#i-calendar"/></svg>Retrospectiva do ano</h2><p class="widget-subtitle">Uma visão dos doze meses, seus destaques e evolução</p><div id="speakerRetroContent"></div></article></section>
-<section class="speaker-row two-col" id="speakerCentresRow">
+<section class="speaker-row two-col">
 <article class="widget speaker-centres-widget"><h2><svg><use href="#i-map-pin"/></svg>Por onde Alexandre passou</h2><p class="widget-subtitle">Visitas, participações e produções on-line do período</p><div id="centros" class="speaker-panel speaker-centres"></div></article>
 <article class="widget speaker-donut-widget"><h2><svg><use href="#i-layers"/></svg>Sobre o que Alexandre mais fala?</h2><p class="widget-subtitle">Temas das atividades realizadas · Agenda e produções do Acervo sem Agenda</p><div id="temas" class="speaker-donut-panel"></div></article></section>
 <section class="speaker-row one-col">
@@ -159,11 +154,11 @@
 </article></section>
 <section class="speaker-row two-col">
 <article class="widget speaker-annual-widget"><div class="speaker-widget-heading"><div><h2><svg><use href="#i-presentation"/></svg>Modalidade das Apresentações</h2><p class="widget-subtitle">Distribuição das apresentações realizadas no período</p></div></div><div id="modalidades" class="speaker-modalidades"></div>
-<div class="speaker-widget-heading speaker-annual-legacy"><div><h2><svg><use href="#i-calendar"/></svg>Um ano de palestras</h2><p class="widget-subtitle">A trajetória de Alexandre, ano a ano · visão geral</p></div></div><div id="anual" class="speaker-panel speaker-annual-list speaker-annual-legacy"></div>
+<div class="speaker-widget-heading"><div><h2><svg><use href="#i-calendar"/></svg>Um ano de palestras</h2><p class="widget-subtitle">A trajetória de Alexandre, ano a ano · visão geral</p></div></div><div id="anual" class="speaker-panel speaker-annual-list"></div>
 </article>
 <article class="widget speaker-highlights-widget"><div class="speaker-widget-heading"><div><h2><svg><use href="#i-bolt"/></svg>Alexandre em destaque</h2><p class="widget-subtitle">Temas, lugares e momentos que marcaram o período</p></div></div><div id="destaques" class="speaker-highlights-grid"></div><p class="speaker-highlights-note" id="highlightsNote"></p></article></section>
-<section class="speaker-row one-col" id="speakerCalendarRow">
-<article class="widget speaker-calendar-widget" id="speakerCalendarWidget">
+<section class="speaker-row one-col">
+<article class="widget speaker-calendar-widget">
  <div class="speaker-calendar-header"><div><h2><svg><use href="#i-calendar"/></svg>Calendário de palestras</h2><p class="widget-subtitle">Eventos da Agenda com data, horário e local</p></div><strong id="calendarMonth" class="speaker-calendar-month">—</strong></div>
  <div class="speaker-calendar-legend" aria-label="Legenda do calendário">
   <span class="speaker-calendar-legend-item"><span class="speaker-calendar-swatch past"></span> Passado</span>
@@ -173,7 +168,7 @@
  </div>
  <div class="speaker-calendar-scroll"><div class="speaker-calendar" id="calendar"></div></div>
 </article></section>
-<section class="speaker-row one-col"><article class="widget" id="speakerHistoryWidget"><h2><svg><use href="#i-presentation"/></svg>Histórico de atividades</h2><p class="widget-subtitle">Agenda passada (realização presumida); Acervo nos meses sem Agenda. Durações obtidas do Acervo pelo vínculo da apresentação.</p><div class="speaker-table-wrap"><table class="speaker-table"><thead><tr><th>Data</th><th>Apresentação</th><th>Centro Espírita / Plataforma</th><th>Tema</th><th>Duração</th></tr></thead><tbody id="historico"></tbody></table></div></article></section>
+<section class="speaker-row one-col"><article class="widget"><h2><svg><use href="#i-presentation"/></svg>Histórico de atividades</h2><p class="widget-subtitle">Agenda passada (realização presumida); Acervo nos meses sem Agenda. Durações obtidas do Acervo pelo vínculo da apresentação.</p><div class="speaker-table-wrap"><table class="speaker-table"><thead><tr><th>Data</th><th>Apresentação</th><th>Centro Espírita / Plataforma</th><th>Tema</th><th>Duração</th></tr></thead><tbody id="historico"></tbody></table></div></article></section>
 <footer class="dash-footer">Indicadores do acervo de apresentações · Agenda é a fonte oficial dos eventos; datas sem vínculo confirmado podem ser estimadas <span id="refreshFeedback" class="sr-only" role="status" aria-live="polite"></span><button type="button" id="atualizar"><svg id="refreshIcon"><use href="#i-refresh"/></svg><span id="refreshLabel">Atualizar</span></button></footer>
 </main></div></div><footer class="rodape" style="padding:20px;border-top:1px solid #d7dfe4;margin-top:0;font-size:12px;text-align:center;color:#697987">© 2026 Paz Que Ilumina — Divulgação da Doutrina Espírita</footer>
 </body></html>
