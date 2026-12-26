@@ -310,7 +310,7 @@ function donut(items){
  summary.append(el('strong',top[0]),document.createTextNode(' é o tema mais frequente, com '+(100*top[1]/total).toFixed(1).replace('.',',')+'% das atividades do período.'));
  const origem=resumoOrigemAtividades(items);
  const partes=[nf(origem.agenda)+' na Agenda'];
-
+ if(origem.online&&range.kind!=='year')partes.push(nf(origem.online)+' exclusivamente online, sem Agenda');
  if(origem.historico)partes.push(nf(origem.historico)+' do histórico do Acervo');
  summary.append(el('div',partes.join(' · ')));
  host.append(summary);
