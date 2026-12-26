@@ -1905,3 +1905,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 26/12/2026 — Reativação do ano inteiro e retrospectiva
 - Após a conferência do build anterior, foram restaurados os painéis e comportamentos do modo **Ano inteiro** e da **Retrospectiva**, sem alterar dados ou funcionalidades do modo mensal.
 - Arquivos restaurados a partir do build homologado anterior: `admin/palestrante.html`, `admin/palestrante.js` e `admin/palestrante.css`.
+
+
+### 26/12/2026 — Refinamento visual anual sem alteração do mensal
+- No modo Ano inteiro/Retrospectiva, o detalhamento de participações on-line foi colocado dentro de “Modalidade das Apresentações”, preenchendo a área livre com barras por plataforma.
+- O gráfico de temas (“Reflexões” e demais temas) passou para a coluna direita dos recordes anuais. O texto de origem “Agenda e produções do Acervo sem Agenda” foi substituído apenas nesse modo por uma descrição neutra.
+- O modo mensal não recebe as regras de composição anual.
