@@ -1865,3 +1865,10 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O ícone de WhatsApp aparece nos cartões de apresentações com link válido de YouTube, Instagram ou Facebook, inclusive na apresentação em destaque da página inicial. O destino compartilhado permanece no site, em `/p/PAL-XXXX`.
 - A rota curta de compartilhamento agora aceita URLs válidas de Instagram e Facebook além de YouTube; usa a capa cadastrada quando existe e a imagem institucional como alternativa para publicações sem capa. A página abre a apresentação correspondente no acervo.
 - Arquivos: `js/app.js`, `index.html` e `functions/p/[pid].js`.
+
+
+### 26/12/2026 — Posição final do compartilhamento WhatsApp
+- Nos cartões do acervo, o ícone do WhatsApp agora vem depois de “Assistir”. Na apresentação em destaque, vem depois de todas as ações, inclusive “Apresentação não disponível”, mantendo o mesmo alinhamento visual ao final.
+- Atualizado o identificador de cache do JavaScript nas páginas inicial e de apresentações.
+- Validação: conferida a ordem de renderização nos dois componentes e a atualização dos identificadores de cache.
+- Arquivos: `js/app.js`, `index.html`, `apresentacoes.html` e este documento. Commit e publicação registrados após confirmação.

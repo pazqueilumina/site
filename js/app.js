@@ -439,8 +439,8 @@ function cartaoApresentacao(item, formatoFrase = false, compartilharWhatsApp = f
     '<div class="cartao-rodape">' +
     '<span class="etiqueta ' + item.etiquetaClasseCss + '">' + item.etiquetaClasse + "</span>" +
     '<div class="cartao-acoes">' +
+    (item.youtube ? '<a class="link-icone" href="' + escapar(item.youtube) + '"' + atributosEventoMidia("video", item) + ' target="_blank" rel="noopener">Assistir ' + icone("externo") + "</a>" : "") +
     (compartilharWhatsApp ? linkCompartilharWhatsApp(item, tituloExibido) : "") +
-        (item.youtube ? '<a class="link-icone" href="' + escapar(item.youtube) + '"' + atributosEventoMidia("video", item) + ' target="_blank" rel="noopener">Assistir ' + icone("externo") + "</a>" : "") +
     "</div></div></div></article>"
   );
 }
@@ -670,13 +670,13 @@ function renderizarInicio() {
     (destaque.descricao ? '<p class="destaque-descricao">' + escapar(destaque.descricao) + "</p>" : "") +
     '<div class="acoes">' +
     '<a class="botao-acao" href="' + escapar(destaque.youtube) + '"' + atributosEventoMidia("video", destaque) + ' target="_blank" rel="noopener">' + icone("play") + "Assistir</a>" +
-    linkCompartilharWhatsApp(destaque, destaque.titulo) +
     (destaque.audio
       ? '<a class="botao-acao" href="' + escapar(destaque.audio) + '"' + atributosEventoMidia("audio", destaque) + ' target="_blank" rel="noopener">' + icone("audio") + "Ouvir</a>"
       : '<span class="botao-acao botao-acao--desabilitado">' + icone("audio") + "Áudio não disponível</span>") +
     (destaque.slides
       ? '<a class="botao-acao" href="' + escapar(destaque.slides) + '"' + atributosEventoMidia("pdf", destaque) + ' target="_blank" rel="noopener">' + icone("download") + "Baixar PDF</a>"
       : '<span class="botao-acao botao-acao--desabilitado">' + icone("download") + "Apresentação não disponível</span>") +
+    linkCompartilharWhatsApp(destaque, destaque.titulo) +
     "</div></div></article></section>" +
 
     '<section class="secao">' + cabecalhoSecao("Últimas apresentações", "apresentacoes.html") +
