@@ -75,14 +75,12 @@ function setNotice(msg){$('avisoTexto').textContent=msg;$('aviso').hidden=false;
 const speakerMonths=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 let speakerPickerYear=applied.year;
 function speakerPeriodUI(){
- const yearly=range.kind==='year',retro=document.body.classList.contains('speaker-retrospective'),now=new Date();
+ const yearly=range.kind==='year',now=new Date();
  set('speakerPeriodLabel',yearly?String(applied.year):speakerMonths[applied.month]+' de '+applied.year);
- $('speakerModeMonth').classList.toggle('active',!yearly&&!retro);
- $('speakerModeYear').classList.toggle('active',yearly&&!retro);
- $('speakerModeRetro').classList.toggle('active',retro);
- $('speakerModeMonth').setAttribute('aria-pressed',String(!yearly&&!retro));
- $('speakerModeYear').setAttribute('aria-pressed',String(yearly&&!retro));
- $('speakerModeRetro').setAttribute('aria-pressed',String(retro));
+ $('speakerModeMonth').classList.toggle('active',!yearly);
+ $('speakerModeYear').classList.toggle('active',yearly);
+ $('speakerModeMonth').setAttribute('aria-pressed',String(!yearly));
+ $('speakerModeYear').setAttribute('aria-pressed',String(yearly));
  $('speakerNext').disabled=yearly?applied.year>=now.getFullYear():applied.year>now.getFullYear()||(applied.year===now.getFullYear()&&applied.month>=now.getMonth());
  $('speakerPickerNext').disabled=speakerPickerYear>=now.getFullYear();
  set('speakerPickerYear',speakerPickerYear);
@@ -92,7 +90,7 @@ function speakerPeriodUI(){
   btn.type='button';
   btn.disabled=speakerPickerYear>now.getFullYear()||(speakerPickerYear===now.getFullYear()&&i>now.getMonth());
   if(speakerPickerYear===applied.year&&i===applied.month&&!yearly)btn.classList.add('active');
-  btn.addEventListener('click',()=>{applied.year=speakerPickerYear;applied.month=i;range.kind='month';document.body.classList.remove('speaker-retrospective');speakerClosePicker();speakerPeriodUI();render();});
+  btn.addEventListener('click',()=>{applied.year=speakerPickerYear;applied.month=i;range.kind='month';speakerClosePicker();speakerPeriodUI();render();});
   host.append(btn);
  });
 }
@@ -111,9 +109,8 @@ function speakerChangePeriod(step){
 function initFilters(){
  $('speakerPrev').addEventListener('click',()=>speakerChangePeriod(-1));
  $('speakerNext').addEventListener('click',()=>speakerChangePeriod(1));
- $('speakerModeMonth').addEventListener('click',()=>{range.kind='month';document.body.classList.remove('speaker-retrospective');speakerClosePicker();speakerPeriodUI();render();});
- $('speakerModeYear').addEventListener('click',()=>{range.kind='year';document.body.classList.remove('speaker-retrospective');speakerClosePicker();speakerPeriodUI();render();});
- $('speakerModeRetro').addEventListener('click',()=>{range.kind='year';document.body.classList.add('speaker-retrospective');speakerClosePicker();speakerPeriodUI();render();});
+ $('speakerModeMonth').addEventListener('click',()=>{range.kind='month';speakerClosePicker();speakerPeriodUI();render();});
+ $('speakerModeYear').addEventListener('click',()=>{range.kind='year';speakerClosePicker();speakerPeriodUI();render();});
  $('speakerPeriodLabel').addEventListener('click',()=>{
   const show=$('speakerPeriodPicker').hidden;
   speakerPickerYear=applied.year;
@@ -310,7 +307,7 @@ function donut(items){
  summary.append(el('strong',top[0]),document.createTextNode(' é o tema mais frequente, com '+(100*top[1]/total).toFixed(1).replace('.',',')+'% das atividades do período.'));
  const origem=resumoOrigemAtividades(items);
  const partes=[nf(origem.agenda)+' na Agenda'];
- if(origem.online&&range.kind!=='year')partes.push(nf(origem.online)+' exclusivamente online, sem Agenda');
+ if(origem.online)partes.push(nf(origem.online)+' exclusivamente online, sem Agenda');
  if(origem.historico)partes.push(nf(origem.historico)+' do histórico do Acervo');
  summary.append(el('div',partes.join(' · ')));
  host.append(summary);
@@ -1046,69 +1043,11 @@ function history(items){
  if(items.length>120){const tr=el('tr'),td=el('td','Exibindo as 120 palestras mais recentes.');td.colSpan=5;tr.append(td);host.append(tr);}
 }
 let dadosCarregados=false;
-
-function annualOverview(items,media){
- const year=applied.year,months=Array.from({length:12},(_,i)=>({month:i,count:0,seconds:0}));
- for(const p of items)if(p.when&&p.when.getFullYear()===year)months[p.when.getMonth()].count++;
- for(const p of media)if(p.when&&p.when.getFullYear()===year&&Number.isFinite(p.seconds))months[p.when.getMonth()].seconds+=p.seconds;
- const maxCount=Math.max(0,...months.map(m=>m.count)),maxHours=Math.max(0,...months.map(m=>m.seconds));
- const active=months.filter(m=>m.count>0),minCount=active.length?Math.min(...active.map(m=>m.count)):0;
- const top=months.filter(m=>m.count===maxCount&&maxCount>0),bottom=active.filter(m=>m.count===minCount);
- const channels=new Map();
- for(const p of items.filter(x=>modalidadeApresentacao(x)==='online')){
-  const name=String([p.plataformaOnline,p.centroId,p.localAgenda,p.endereco].filter(Boolean).join(' ')).toLowerCase();
-  const channel=/instagram/.test(name)?'Instagram':/you\s*tube|youtube/.test(name)?'YouTube':/facebook/.test(name)?'Facebook':'Outras plataformas';
-  channels.set(channel,(channels.get(channel)||0)+1);
- }
- return {months,maxCount,maxHours,top,bottom,channels,online:[...channels.values()].reduce((a,b)=>a+b,0)};
-}
-function renderAnnualInsights(items,media){
- const yearMode=range.kind==='year',retro=document.body.classList.contains('speaker-retrospective');
- $('speakerYearInsights').hidden=!yearMode||retro;
- $('speakerRetroSection').hidden=!retro;
- if(!yearMode)return;
- const data=annualOverview(items,media),host=clear('speakerInsightsContent'),retroHost=clear('speakerRetroContent');
- const record=data.months.filter(m=>m.seconds===data.maxHours&&m.seconds>0);
- const makeMetric=(label,value,detail,extra='')=>{const box=el('div',null,'speaker-insight-metric '+extra);box.append(el('span',label),el('strong',value),el('small',detail));return box;};
- const names=arr=>arr.map(m=>speakerMonths[m.month]).join(', ');
- const grid=el('div',null,'speaker-insights-grid');
- grid.append(makeMetric('Recorde de horas',data.maxHours?hm(data.maxHours):'—',record.length?names(record)+' de '+applied.year:'Sem durações registradas','is-record'));
- grid.append(makeMetric('Mês mais ativo',data.maxCount?nf(data.maxCount):'—',data.top.length?names(data.top)+' · apresentações':'Sem atividades'));
- grid.append(makeMetric('Mês menos ativo',data.bottom.length?nf(data.bottom[0].count):'—',data.bottom.length?names(data.bottom)+' · meses com atividades':'Sem atividades'));
- host.append(grid);
- const zero=data.months.filter(m=>m.count===0);if(zero.length)host.append(el('p','Sem atividades registradas: '+names(zero)+'.','speaker-insight-note'));
- const online=el('div',null,'speaker-online-summary');online.append(el('h3','Participações on-line · '+nf(data.online)+' no total'));
- const rows=el('div',null,'speaker-online-bars');
- for(const [name,count] of [...data.channels.entries()].sort((a,b)=>b[1]-a[1])){
-  const row=el('div',null,'speaker-online-row');row.append(el('span',name),el('div',null,'speaker-online-track'),el('strong',nf(count)));
-  const bar=el('span',null,'speaker-online-fill');bar.style.width=(data.online?100*count/data.online:0)+'%';row.children[1].append(bar);rows.append(row);
- }
- if(!data.online)rows.append(el('p','Nenhuma participação on-line no ano.'));
- online.append(rows);host.append(online);
- const headline=el('div',null,'speaker-retro-headline');
- headline.append(makeMetric('Atividades em '+applied.year,nf(items.length),'Total consolidado'),makeMetric('Horas registradas',total(media),nf(knownSeconds(media).length)+' durações'),makeMetric('Recorde de horas',data.maxHours?hm(data.maxHours):'—',record.length?names(record):'Sem dados'));
- retroHost.append(headline);
- const heading=el('h3','Os doze meses de '+applied.year);retroHost.append(heading);
- const months=el('div',null,'speaker-retro-months');
- for(const m of data.months){const card=el('div',null,'speaker-retro-month'+(m.count===data.maxCount&&m.count?' is-peak':''));card.append(el('span',speakerMonths[m.month].slice(0,3)),el('strong',nf(m.count)),el('small',m.seconds?hm(m.seconds):'Sem duração'));months.append(card);}
- retroHost.append(months);
- const summary=el('p','Maior atividade: '+(data.top.length?names(data.top)+' ('+nf(data.maxCount)+')':'sem registros')+' · Menor atividade com registros: '+(data.bottom.length?names(data.bottom)+' ('+nf(data.bottom[0].count)+')':'sem registros')+'.','speaker-insight-note');retroHost.append(summary);
- const retroOnline=online.cloneNode(true);retroHost.append(retroOnline);
-}
-function reposicionarComparacao(){
- const row=$('speakerCompareRow'),main=$('dashMainContent'),anchor=$('speakerYearInsights');
- if(!row||!main)return;
- if(range.kind==='year')main.append(row);
- else if(anchor)main.insertBefore(row,anchor);
-}
 function render(){
  if(!dadosCarregados)return;
- document.body.classList.toggle('speaker-year-view',range.kind==='year');
  const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(items,'serie')));const yearPrefix=String(applied.year)+'-';const peak=countBy(records.filter(p=>p.when&&p.data.startsWith(yearPrefix)),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' no mês · '+applied.year:'Sem atividades no ano');
  chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
  centreRanking();donut(items);
- renderAnnualInsights(items,media);
- reposicionarComparacao();
  renderJourneys();renderModalidades(items);annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
  set('siteStatus',error?'Dados da última atualização':'Dados atualizados');
 }
