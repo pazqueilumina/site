@@ -1095,6 +1095,25 @@ function renderAnnualInsights(items,media){
  const summary=el('p','Maior atividade: '+(data.top.length?names(data.top)+' ('+nf(data.maxCount)+')':'sem registros')+' · Menor atividade com registros: '+(data.bottom.length?names(data.bottom)+' ('+nf(data.bottom[0].count)+')':'sem registros')+'.','speaker-insight-note');retroHost.append(summary);
  const retroOnline=online.cloneNode(true);retroHost.append(retroOnline);
 }
+function restaurarPainelAnual(){
+ const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow');
+ const donut=host?.querySelector('.speaker-donut-widget');
+ if(donut&&centres)centres.append(donut);
+ const online=modal?.querySelector('.speaker-online-summary');
+ if(online&&host)host.append(online);
+ const subtitle=centres?.querySelector('.speaker-donut-widget .widget-subtitle');
+ if(subtitle)subtitle.textContent='Temas das atividades realizadas · Agenda e produções do Acervo sem Agenda';
+}
+function organizarPainelAnual(){
+ if(range.kind!=='year')return;
+ const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow');
+ const online=host?.querySelector('.speaker-online-summary');
+ if(online&&modal)modal.append(online);
+ const donut=centres?.querySelector('.speaker-donut-widget');
+ if(donut&&host)host.append(donut);
+ const subtitle=donut?.querySelector('.widget-subtitle');
+ if(subtitle)subtitle.textContent='Temas das atividades realizadas no período';
+}
 function reposicionarComparacao(){
  const row=$('speakerCompareRow'),main=$('dashMainContent'),anchor=$('speakerYearInsights');
  if(!row||!main)return;
@@ -1103,13 +1122,14 @@ function reposicionarComparacao(){
 }
 function render(){
  if(!dadosCarregados)return;
+ restaurarPainelAnual();
  document.body.classList.toggle('speaker-year-view',range.kind==='year');
  const items=filtered(),media=filteredMaterials(),lectures=items.filter(x=>x.tipo==='palestra').length,programs=items.filter(x=>x.tipo==='programa').length,lives=items.filter(x=>x.tipo==='live').length;set('kPalestras',nf(items.length));set('kActivityDetail',nf(lectures)+' palestras · '+nf(programs)+' programas · '+nf(lives)+' lives');set('kTempo',total(media));set('kDurationDetail',nf(knownSeconds(media).length)+' registros com duração');set('kMedia',knownSeconds(media).length?hm(seconds(media)/knownSeconds(media).length):'—');set('kTemas',nf(unique(items,'serie')));const yearPrefix=String(applied.year)+'-';const peak=countBy(records.filter(p=>p.when&&p.data.startsWith(yearPrefix)),p=>p.data.slice(0,7))[0];set('kPeakMonth',peak?fmtMonthYear(new Date(peak[0]+'-01T12:00:00'),'short'):'—');set('kPeakCount',peak?nf(peak[1])+' atividade'+(peak[1]===1?'':'s')+' no mês · '+applied.year:'Sem atividades no ano');
  chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
  centreRanking();donut(items);
  renderAnnualInsights(items,media);
  reposicionarComparacao();
- renderJourneys();renderModalidades(items);annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
+ renderJourneys();renderModalidades(items);organizarPainelAnual();annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
  set('siteStatus',error?'Dados da última atualização':'Dados atualizados');
 }
 async function load(){
