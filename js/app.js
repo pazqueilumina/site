@@ -785,7 +785,7 @@ function renderizarApresentacoes() {
     });
     const grade = document.getElementById("gradeApresentacoes");
     grade.innerHTML = listaFiltrada.length
-      ? listaFiltrada.map(a => cartaoApresentacao(a, true, false)).join("")
+      ? listaFiltrada.map(a => cartaoApresentacao(a, true, true)).join("")
       : '<div class="vazio" style="grid-column:1/-1">Nenhuma apresentação encontrada.</div>';
   }
 
