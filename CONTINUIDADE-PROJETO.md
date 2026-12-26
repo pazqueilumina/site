@@ -1879,3 +1879,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - A capa criada a partir de um quadro do Reel foi retirada após a correção do usuário: ele pediu imagem original do Instagram, sem arte inventada. PAL-0096 volta temporariamente à miniatura padrão.
 - Consulta pública ao Reel `https://www.instagram.com/reel/DdKoloBDRHS/` mostrou apenas os participantes no vídeo. O perfil público bloqueou o carregamento de publicações antigas atrás do login; a busca pública não localizou um cartaz separado para essa live.
 - Pendência: localizar e aplicar o cartaz promocional original, se houver. Não gerar uma imagem substituta.
+
+### 26/12/2026 — Cartaz original do Instagram para PAL-0096
+- Após confirmação expressa de André, foi usada a arte original do Reel `https://www.instagram.com/reel/DeRM3bexGxE/`, do Consolador CEC. O cartaz é do capítulo 6, de 09/10/2026; a divergência em relação ao cadastro do capítulo 2 foi apresentada e o uso da imagem foi aprovado. O vídeo vinculado à palestra permanece `DdKoloBDRHS`.
+- Captura recortada exclusivamente ao cartaz, sem comentários ou controles, com margens neutras para manter todo o conteúdo visível no cartão horizontal. Não foi criada ou recriada nenhuma arte. Arquivo `img/pal-0096-cartaz-instagram.webp`; cadastro em `data/palestras.json`. O WhatsApp e demais funcionalidades permanecem intactos.
