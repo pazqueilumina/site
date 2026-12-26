@@ -1883,3 +1883,10 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 26/12/2026 — Cartaz original do Instagram para PAL-0096
 - Após confirmação expressa de André, foi usada a arte original do Reel `https://www.instagram.com/reel/DeRM3bexGxE/`, do Consolador CEC. O cartaz é do capítulo 6, de 09/10/2026; a divergência em relação ao cadastro do capítulo 2 foi apresentada e o uso da imagem foi aprovado. O vídeo vinculado à palestra permanece `DdKoloBDRHS`.
 - Captura recortada exclusivamente ao cartaz, sem comentários ou controles, com margens neutras para manter todo o conteúdo visível no cartão horizontal. Não foi criada ou recriada nenhuma arte. Arquivo `img/pal-0096-cartaz-instagram.webp`; cadastro em `data/palestras.json`. O WhatsApp e demais funcionalidades permanecem intactos.
+
+
+### 26/12/2026 — Dashboard do palestrante: ano inteiro e retrospectiva
+- Refinado o modo anual conforme a homologação visual: o calendário, histórico e a lista de visitas presenciais deixam de ocupar o painel do ano; o gráfico de temas permanece disponível e as participações on-line ganham barras horizontais por plataforma.
+- O destaque anual passou a enfatizar recorde de horas, mês mais ativo e mês menos ativo. A comparação de períodos foi movida para o fechamento da página, evitando competir com os indicadores do ano; o bloco redundante de “Resultado do período” foi ocultado nos modos anuais.
+- Removido o texto “exclusivamente online, sem Agenda” do resumo de atividades. O modo mensal permanece inalterado; a retrospectiva continua com os doze meses e seus destaques.
+- Arquivos alterados: `admin/palestrante.js` e `admin/palestrante.css`. Commits de código: `4a751b0e8e3b0961c8ecf5da6dfcc1b0226a5bbf` e `dcb7e7f71b910eb05ef90a9f5cd547b60769a882`. Deploy aguardando confirmação do check run do último commit.
