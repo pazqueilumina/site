@@ -1895,3 +1895,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 26/12/2026 — Correção de escopo do modo mensal
 - A remoção do texto “exclusivamente online, sem Agenda” havia sido aplicada globalmente por engano. O resumo do modo mensal foi restaurado; o texto permanece oculto somente no modo anual/retrospectiva.
 - Correção no arquivo `admin/palestrante.js`; commit de código: `b10a374ad5238fbac403a6b10b46eaf269b6cd0e`.
+
+
+### 26/12/2026 — Restauração temporária do build anterior à retrospectiva
+- A pedido de André, os arquivos `admin/palestrante.html`, `admin/palestrante.js` e `admin/palestrante.css` foram restaurados para o estado do commit `a4e05bad198ee8d637f9a088c1b5f37afe315664`, imediatamente anterior à criação dos painéis “Recordes e participações do ano” e “Retrospectiva do ano”.
+- Esse build preserva a estrutura original: evolução das atividades, tempo de palestras, comparação de períodos, centros/temas, modalidades, destaques, calendário e histórico. A restauração é reversível pelos commits posteriores.
