@@ -389,3 +389,21 @@ body.speaker-year-view #speakerCentresRow{display:block!important}
 body.speaker-year-view #speakerCentresRow .speaker-centres-widget{display:none!important}
 body.speaker-year-view #speakerCentresRow .speaker-donut-widget{display:block!important;width:100%;max-width:none;margin:0}
 body.speaker-year-view #speakerInsightsContent>.speaker-donut-widget{display:none!important}
+
+
+/* Destaque anual do tema: o resumo ocupa a coluna direita, sem alterar o mensal. */
+body.speaker-year-view #speakerCentresRow .speaker-donut-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.82fr);gap:24px;align-items:center}
+body.speaker-year-view #speakerCentresRow .speaker-donut-layout{grid-column:1;min-width:0}
+body.speaker-year-view #speakerCentresRow .speaker-donut-summary{grid-column:2;margin:0;min-height:190px;padding:22px 24px;border:1px solid #dce5f4;border-radius:16px;background:linear-gradient(145deg,#f5f8ff,#eef2ff);display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 24px rgba(44,76,125,.08)}
+body.speaker-year-view .speaker-donut-summary-kicker{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6b7e9d}
+body.speaker-year-view .speaker-donut-summary-title{margin-top:8px;font-size:25px;line-height:1.15;color:#244f9e}
+body.speaker-year-view .speaker-donut-summary-copy{margin:10px 0 18px;font-size:14px;line-height:1.5;color:#405a78}
+body.speaker-year-view .speaker-donut-summary-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.speaker-year-view .speaker-donut-summary-stat{padding:12px 14px;border:1px solid rgba(125,150,195,.22);border-radius:12px;background:rgba(255,255,255,.72)}
+body.speaker-year-view .speaker-donut-summary-stat strong{display:block;font-size:24px;line-height:1;color:#244f9e}
+body.speaker-year-view .speaker-donut-summary-stat span{display:block;margin-top:5px;font-size:11px;color:#647895}
+@media(max-width:850px){
+ body.speaker-year-view #speakerCentresRow .speaker-donut-panel{grid-template-columns:1fr}
+ body.speaker-year-view #speakerCentresRow .speaker-donut-layout,
+ body.speaker-year-view #speakerCentresRow .speaker-donut-summary{grid-column:1}
+}
