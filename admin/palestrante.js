@@ -166,10 +166,15 @@ function centreRanking(){
   return place?.nome||e.local||'Instituição não informada';
  };
  const onlineKey=e=>'name:'+journeyNorm(onlineInstitution(e));
- for(const trip of journeyTrips().trips){
-  const g=ensure(physical,identity(trip.venue.id,trip.venue.nome),trip.venue.nome||'Centro Espírita');
+ // Contar apresentações presenciais, não viagens: duas palestras no mesmo local/dia
+ // são duas atividades, embora representem um único deslocamento no mapa/quilometragem.
+ for(const e of past){
+  if(journeyIsOnline(e))continue;
+  const venue=journeyVenue(e);
+  if(!venue)continue;
+  const g=ensure(physical,identity(venue.id,venue.nome),venue.nome||'Centro Espírita');
   g.n++;
-  if(trip.data>g.last)g.last=trip.data;
+  if(e.data>g.last)g.last=e.data;
  }
  for(const e of past){
   if(!journeyIsOnline(e))continue;
@@ -223,7 +228,7 @@ function centreRanking(){
   const header=el('div',null,'speaker-centre-section-header');
   const label=el('h3',title,'speaker-centre-section-title');
   const sum=items.reduce((n,g)=>n+g.n,0);
-  const summary=nf(items.length)+' Centro'+(items.length===1?'':'s')+' · '+nf(sum)+' '+(mode==='online'?(sum===1?'participação':'participações'):(sum===1?'visita':'visitas'));
+  const summary=nf(items.length)+' Centro'+(items.length===1?'':'s')+' · '+nf(sum)+' '+(mode==='online'?(sum===1?'participação':'participações') :(sum===1?'apresentação':'apresentações'));
   header.append(label,el('span',summary,'speaker-centre-section-total'));
   group.append(header);
   if(!items.length){
@@ -250,12 +255,12 @@ function centreRanking(){
   }
   return group;
  };
- columns.append(section('Visitas presenciais',pres,'physical'),section('Participações online',rem,'online'));
+ columns.append(section('Apresentações presenciais',pres,'physical'),section('Participações online',rem,'online'));
  host.append(columns);
  const items=filtered(),origem=resumoOrigemAtividades(items);
  const numVisitas=pres.reduce((n,g)=>n+g.n,0),numParticipacoes=rem.reduce((n,g)=>n+g.n,0);
  const participacoesDaAgenda=numParticipacoes-producoes.length;
- const partes=[nf(numVisitas)+' visitas presenciais',nf(numParticipacoes)+' participações on-line'];
+ const partes=[nf(numVisitas)+' apresentações presenciais',nf(numParticipacoes)+' participações on-line'];
  const outros=origem.agenda-numVisitas-participacoesDaAgenda+origem.historico;
  if(outros>0)partes.push(nf(outros)+' outras atividades');
  host.append(el('p',partes.join(' + ')+' = '+nf(items.length)+' atividades realizadas','speaker-centre-item-meta'));
