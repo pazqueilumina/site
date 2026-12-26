@@ -1911,3 +1911,68 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - No modo Ano inteiro/Retrospectiva, o detalhamento de participações on-line foi colocado dentro de “Modalidade das Apresentações”, preenchendo a área livre com barras por plataforma.
 - O gráfico de temas (“Reflexões” e demais temas) passou para a coluna direita dos recordes anuais. O texto de origem “Agenda e produções do Acervo sem Agenda” foi substituído apenas nesse modo por uma descrição neutra.
 - O modo mensal não recebe as regras de composição anual.
+
+
+## 26/12/2026 — Estado consolidado para o próximo chat
+
+### Projeto correto
+- Projeto: site institucional **Paz que Ilumina**
+- Repositório: `pazqueilumina/site`
+- Branch de produção: `main`
+- Site: https://pazqueilumina.com.br
+- Hospedagem: Cloudflare Pages
+- Esta documentação se refere exclusivamente ao site. Não confundir com Cursos, Bíblia, Licosidae ou programa Windows.
+
+### Estado publicado
+- HEAD atual da `main`: `6cb969f6d90e68f5ab2b48a185fe73de6ff91f38`
+- Mensagem: `Aplica layout final do destaque de temas`
+- Deploy Cloudflare Pages: confirmado com sucesso
+- Preview do último deploy: https://40511772.pazqueilumina.pages.dev
+- Último ajuste visual: no modo anual, o box externo do destaque de temas foi removido; permanecem apenas os boxes azuis de Presenciais e On-line, com quebra natural do texto.
+
+### Decisões e preservação
+- O modo **Mensal** não deve ser alterado pelas regras da retrospectiva ou do Ano inteiro.
+- O modo **Ano inteiro/Retrospectiva** possui recordes, retrospectiva, participações on-line por plataforma e comparação no final.
+- “Sobre o que Alexandre mais fala?” é um box independente, abaixo dos recordes.
+- No destaque de temas, o gráfico fica à esquerda e o texto à direita; somente Presenciais e On-line usam boxes azuis internos.
+- Não alterar dados, cadastros, vínculos, identificadores, R2 ou funcionalidades sem pedido específico.
+
+### Pendências
+- Nenhuma alteração adicional foi autorizada neste momento.
+- Qualquer novo refinamento visual deve ser feito somente no escopo explicitamente solicitado e sem tocar no modo Mensal.
+
+## Prompt completo para iniciar outro chat
+
+Copiar o texto abaixo em um novo chat:
+
+> Estamos continuando o desenvolvimento do site institucional Paz que Ilumina.
+>
+> Repositório GitHub: `pazqueilumina/site`  
+> Conta: `pazqueilumina`  
+> Branch de produção: `main`  
+> Site: https://pazqueilumina.com.br  
+> Hospedagem: Cloudflare Pages  
+> Documento de continuidade: `CONTINUIDADE-PROJETO.md`
+>
+> Antes de responder ou executar qualquer ação:
+>
+> 1. Leia integralmente `CONTINUIDADE-PROJETO.md` na branch `main`.
+> 2. Confira o HEAD atual da `main`.
+> 3. Verifique o que está publicado e o estado do deploy no Cloudflare Pages.
+> 4. Consulte os arquivos relevantes antes de propor ou executar alterações.
+> 5. Não confunda este projeto com Cursos, Bíblia, Licosidae ou programa Windows.
+>
+> Nesta primeira resposta, não faça alterações, commits, deploys ou rollbacks. Apenas confirme o estado encontrado e aguarde minha próxima instrução.
+>
+> Regras permanentes:
+>
+> - Faça somente o que eu solicitar.
+> - Não faça mudanças extras por iniciativa própria.
+> - Preserve dados, cadastros, vínculos, identificadores, menus e funcionalidades existentes.
+> - O modo Mensal do dashboard do palestrante deve permanecer intacto quando o trabalho for no Ano inteiro/Retrospectiva.
+> - Não altere R2, Worker, programa Windows ou outros projetos sem autorização específica.
+> - Trabalhe diretamente na `main` quando eu autorizar.
+> - Antes de qualquer alteração visual, compare com o estado publicado e preserve um ponto de retorno.
+> - Após autorização, valide o código, confirme o deploy real no Cloudflare Pages e atualize esta documentação.
+> - Diferencie claramente commit confirmado de deploy confirmado.
+> - Responda em português e seja objetivo.
