@@ -1853,3 +1853,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Produções exclusivamente on-line agora entram diretamente na lista existente de “Participações online”, agrupadas pelo canal (por exemplo, YouTube), sem rótulo nem seção adicional.
 - Contagem, data mais recente e duração vinculada das plataformas incluem essas produções. O total de atividades continua contando cada registro uma vez; o resumo deixou de separar produções on-line.
 - Arquivos: `admin/palestrante.js` e `admin/palestrante.html`.
+
+
+### 26/12/2026 — Capa da apresentação Instagram “Live de Natal”
+- O cartão de destaque passou a aceitar uma capa própria no catálogo público e continua usando miniaturas automáticas do YouTube quando a apresentação não tem capa cadastrada.
+- PAL-0112 recebeu a capa WebP `img/live-natal-instagram.webp`, baseada no convite da Live Especial de Natal publicado no Instagram. O botão “Assistir” mantém o link direto do Reel; duração e áudio continuam os dados do catálogo.
+- Arquivos: `js/app.js`, `index.html`, `data/palestras.json` e `img/live-natal-instagram.webp`.

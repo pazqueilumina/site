@@ -205,7 +205,7 @@ function prepararApresentacoes() {
       corTema: aparencia.cor,
       data: v.d,
       duracao: formatarDuracaoApresentacao(v.dur),
-      thumb: v.id ? "https://i.ytimg.com/vi/" + v.id + "/hq720.jpg" : "",
+      thumb: v.thumb || (v.id ? "https://i.ytimg.com/vi/" + v.id + "/hq720.jpg" : ""),
       youtube: v.videoUrl || "https://www.youtube.com/watch?v=" + v.id,
       audio: v.audio || null,
       audioPlataforma: v.audioPlataforma || null,
@@ -1459,7 +1459,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const evento = p.eventoId ? (DADOS.agenda || []).find(e => e.id === p.eventoId) : null;
             return {
               id:p.youtubeId, videoUrl:PqiVideo.link(p), pid:p.pid, t:p.titulo, d:evento?.data || p.data, s:p.serie || "temas",
-              dur:p.duracao || "", audio:p.audio || "", audioPlataforma:p.audioPlataforma || "",
+              dur:p.duracao || "", thumb:p.capa || "", audio:p.audio || "", audioPlataforma:p.audioPlataforma || "",
               slides:p.pdf || "", centroId:evento?.localId || p.centroId || "", centroNomeAgenda:evento?.local || ""
             };
           });
