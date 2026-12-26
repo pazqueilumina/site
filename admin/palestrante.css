@@ -420,3 +420,12 @@ body.speaker-year-view .speaker-donut-summary-stats{gap:28px}
  body.speaker-year-view #speakerCentresRow .speaker-donut-panel{grid-template-columns:1fr}
  body.speaker-year-view .speaker-donut-summary-stats{gap:16px}
 }
+
+/* Aplicação final do mockup: sem caixa externa, apenas os dois cards azuis. */
+body.speaker-year-view #speakerCentresRow .speaker-donut-summary{background:transparent;border:0;box-shadow:none;padding:12px 8px;min-height:0}
+body.speaker-year-view .speaker-donut-summary-copy{max-width:430px;white-space:normal;overflow-wrap:anywhere}
+body.speaker-year-view .speaker-donut-summary-stats{grid-template-columns:repeat(2,minmax(150px,170px));gap:18px}
+body.speaker-year-view .speaker-donut-summary-stat{padding:12px 14px;border:1px solid #d8e3f7;border-radius:12px;background:#eef3ff}
+@media(max-width:850px){
+ body.speaker-year-view .speaker-donut-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
