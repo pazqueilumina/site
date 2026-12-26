@@ -1837,3 +1837,7 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 25/12/2026 — Endereço compacto para compartilhar
 - O botão do WhatsApp agora envia apenas um link curto no formato `https://pazqueilumina.com.br/p/PAL-XXXX`; o título fica no cartão da prévia com a imagem da apresentação. Isso remove da mensagem o título duplicado e os parâmetros longos codificados.
 - A rota `functions/p/[pid].js` lê o cadastro público atual, monta metadados Open Graph e encaminha a pessoa ao cartão filtrado em Apresentações. O link continua sendo exibido pelo WhatsApp para permanecer clicável, mas fica compacto.
+
+
+### 25/12/2026 — Compartilhamento da apresentação em destaque
+- O ícone compacto do WhatsApp também aparece na seção “Apresentação em destaque” da página inicial, junto das ações da apresentação. Reutiliza o link curto `/p/PAL-XXXX` e a prévia Open Graph com a imagem correspondente.
