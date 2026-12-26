@@ -325,7 +325,9 @@ body.speaker-year-view #speakerCalendarRow,
 body.speaker-year-view #speakerHistoryWidget,
 body.speaker-year-view .speaker-annual-legacy,
 body.speaker-year-view #speakerCompareSummary,
-body.speaker-year-view #speakerCentresRow {display:none!important}
+body.speaker-year-view #speakerCentresRow .speaker-centres-widget{display:none!important}
+body.speaker-year-view #speakerCentresRow{display:block!important}
+body.speaker-year-view #speakerCentresRow .speaker-donut-widget{width:100%;max-width:none}
 body.speaker-year-view #speakerYearInsights:not([hidden]),
 body.speaker-year-view #speakerRetroSection:not([hidden]){display:block}
 body.speaker-retrospective #speakerCompareRow,
