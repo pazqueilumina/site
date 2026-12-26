@@ -1031,7 +1031,7 @@ function calendar(){
 function history(items){
  const host=clear('historico');if(!items.length){const tr=el('tr'),td=el('td','Nenhuma palestra encontrada neste período.');td.colSpan=5;tr.append(td);host.append(tr);return;}
  for(const p of [...items].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,120)){
-  const tr=el('tr'),td=el('td');td.append(document.createTextNode(fmtDate(p.data)));if(p.agendaOnly)td.append(el('div','Sem apresentação vinculada','approx'));if(p.tipo!=='palestra')td.append(el('div',p.tipo==='live'?'Live':'Programa','approx'));tr.append(td);
+  const tr=el('tr'),td=el('td');td.append(document.createTextNode(fmtDate(p.data)));tr.append(td);
   const title=el('td'),displayTitle=tituloFraseApresentacao(p.titulo);if(PqiVideo.link(p)){const a=el('a',displayTitle);a.href=PqiVideo.link(p);a.target='_blank';a.rel='noopener noreferrer';title.append(a);}else title.append(el('strong',displayTitle));
   tr.append(title,el('td',centreName(p)),el('td',topicNames[p.serie]||p.serie||'Sem etiqueta'),el('td',statusDuracao(p)));host.append(tr);
  }
