@@ -407,3 +407,16 @@ body.speaker-year-view .speaker-donut-summary-stat span{display:block;margin-top
  body.speaker-year-view #speakerCentresRow .speaker-donut-layout,
  body.speaker-year-view #speakerCentresRow .speaker-donut-summary{grid-column:1}
 }
+
+
+/* Ajuste fino do destaque anual: mais próximo do gráfico e sem sub-boxes brancos. */
+body.speaker-year-view #speakerCentresRow .speaker-donut-panel{grid-template-columns:minmax(500px,.72fr) minmax(430px,.72fr);gap:18px;justify-content:start}
+body.speaker-year-view .speaker-donut-summary-stat{padding:10px 0;background:transparent;border:0;border-radius:0}
+body.speaker-year-view .speaker-donut-summary-stats{gap:28px}
+@media(max-width:1050px){
+ body.speaker-year-view #speakerCentresRow .speaker-donut-panel{grid-template-columns:minmax(0,1fr) minmax(350px,.8fr)}
+}
+@media(max-width:850px){
+ body.speaker-year-view #speakerCentresRow .speaker-donut-panel{grid-template-columns:1fr}
+ body.speaker-year-view .speaker-donut-summary-stats{gap:16px}
+}
