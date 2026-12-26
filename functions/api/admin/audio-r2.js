@@ -210,14 +210,14 @@ export async function onRequestPost({ request, env }) {
       let localizado=atualKey.startsWith(prefix)&&/^(PAL|ARQ)-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(atualKey.slice(prefix.length))?atualKey:key;
       let objeto=await r2.head(localizado);
       if(!objeto&&localizado===key){localizado=prefix+pid+'.mp3';objeto=await r2.head(localizado);}
-      if (!objeto) const destinoVinculados = atual.dados.palestras.filter(p => chaveVinculo(p) === key).map(p => ({pid:p.pid,titulo:p.titulo}));
       const destinoObjeto = localizado === key ? objeto : await r2.head(key);
-      return json({ok:true,encontrado:false,chave:localizado,chaveDestino:key,chaveVinculoAtual:atualKey,destinoEncontrado:!!destinoObjeto,destinoEtag:destinoObjeto?.etag||null,destinoTamanho:destinoObjeto?.size||0,destinoVinculados});
+      const destinoVinculados = atual.dados.palestras.filter(p => chaveVinculo(p) === key).map(p => ({pid:p.pid,titulo:p.titulo}));
+      if (!objeto) {
+        return json({ok:true,encontrado:false,chave:localizado,chaveDestino:key,chaveVinculoAtual:atualKey,destinoEncontrado:!!destinoObjeto,destinoEtag:destinoObjeto?.etag||null,destinoTamanho:destinoObjeto?.size||0,destinoVinculados});
+      }
       const vinculados = atual.dados.palestras.filter(p => {
         try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1)) === localizado; } catch { return false; }
       }).map(p => ({pid:p.pid,titulo:p.titulo}));
-      const destinoVinculados = atual.dados.palestras.filter(p => chaveVinculo(p) === key).map(p => ({pid:p.pid,titulo:p.titulo}));
-      const destinoObjeto = localizado === key ? objeto : await r2.head(key);
       return json({ok:true,encontrado:true,url:URL_PUBLICA+localizado+'?v='+encodeURIComponent(objeto.etag),tamanho:objeto.size,etag:objeto.etag,chave:localizado,chaveDestino:key,chaveVinculoAtual:atualKey,vinculados,destinoEncontrado:!!destinoObjeto,destinoEtag:destinoObjeto?.etag||null,destinoTamanho:destinoObjeto?.size||0,destinoVinculados});
     } catch(e) { return json({erro:e.message},502); }
   }
