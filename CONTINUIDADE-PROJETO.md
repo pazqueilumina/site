@@ -1826,3 +1826,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O ícone do WhatsApp passa a compartilhar um endereço do próprio site, `/apresentacoes.html?q=...`, com a busca preenchida pelo título escolhido. Ao abrir, a página mostra a apresentação filtrada; o visitante usa “Assistir” para seguir ao YouTube.
 - O texto compartilhado inclui o título e o link do Paz que Ilumina, divulgando o site. O botão permanece restrito à página Apresentações.
 - Arquivo de código alterado: `js/app.js`. Cache já controlado pelo identificador atualizado em `apresentacoes.html`.
+
+
+### 25/12/2026 — Prévia WhatsApp com imagem da apresentação
+- O compartilhamento agora usa a rota pública `/compartilhar?t=...&v=...` em uma Cloudflare Pages Function já integrada à arquitetura do site. A resposta inclui metadados Open Graph com título da palestra e miniatura do vídeo do YouTube, para compor o cartão do WhatsApp.
+- Ao abrir o link, o visitante é encaminhado à página Apresentações já filtrada pelo título; o cartão exibe “Assistir” para seguir ao YouTube. O ícone continua restrito à página Apresentações.
+- Sem Workers separados, credenciais ou serviços novos. Arquivos: `functions/compartilhar.js`, `js/app.js` e `apresentacoes.html`.
