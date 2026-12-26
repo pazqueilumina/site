@@ -1900,3 +1900,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 ### 26/12/2026 — Restauração temporária do build anterior à retrospectiva
 - A pedido de André, os arquivos `admin/palestrante.html`, `admin/palestrante.js` e `admin/palestrante.css` foram restaurados para o estado do commit `a4e05bad198ee8d637f9a088c1b5f37afe315664`, imediatamente anterior à criação dos painéis “Recordes e participações do ano” e “Retrospectiva do ano”.
 - Esse build preserva a estrutura original: evolução das atividades, tempo de palestras, comparação de períodos, centros/temas, modalidades, destaques, calendário e histórico. A restauração é reversível pelos commits posteriores.
+
+
+### 26/12/2026 — Reativação do ano inteiro e retrospectiva
+- Após a conferência do build anterior, foram restaurados os painéis e comportamentos do modo **Ano inteiro** e da **Retrospectiva**, sem alterar dados ou funcionalidades do modo mensal.
+- Arquivos restaurados a partir do build homologado anterior: `admin/palestrante.html`, `admin/palestrante.js` e `admin/palestrante.css`.
