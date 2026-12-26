@@ -2953,18 +2953,20 @@
       "situacaoGravacao": "gravada",
       "serie": "temas",
       "centroId": "",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0112.mp3?v=f16eb3856ed7a36364b9b2f70b32e3b0-5",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "sem-fonte",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "youtubeId": "",
       "videoUrl": "https://www.instagram.com/reel/DhY-pflChp9/",
       "publicacoes": {
-        "video": "2026-12-26T02:23:37.073Z"
-      }
+        "video": "2026-12-26T02:23:37.073Z",
+        "audio": "2026-12-26T02:43:52.280Z"
+      },
+      "duracao": "00:37:48"
     }
   ],
   "maiorIdPalestra": 112
