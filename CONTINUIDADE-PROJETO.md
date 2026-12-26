@@ -1820,3 +1820,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Adicionado um ícone pequeno do WhatsApp somente nos cartões da página Apresentações, ao lado de “Assistir”. O compartilhamento abre o WhatsApp com o título e o link direto do vídeo correspondente; os cartões das demais páginas não exibem o ícone.
 - Arquivos alterados: `js/app.js`, `css/estilo.css` e `apresentacoes.html`. O carregamento do JavaScript recebeu novo identificador de cache.
 - Commit: este registro e a implementação foram publicados juntos na `main`. O estado do deploy automático do Cloudflare Pages deve ser confirmado separadamente.
+
+
+### 25/12/2026 — Destino do compartilhamento ajustado para o site
+- O ícone do WhatsApp passa a compartilhar um endereço do próprio site, `/apresentacoes.html?q=...`, com a busca preenchida pelo título escolhido. Ao abrir, a página mostra a apresentação filtrada; o visitante usa “Assistir” para seguir ao YouTube.
+- O texto compartilhado inclui o título e o link do Paz que Ilumina, divulgando o site. O botão permanece restrito à página Apresentações.
+- Arquivo de código alterado: `js/app.js`. Cache já controlado pelo identificador atualizado em `apresentacoes.html`.
