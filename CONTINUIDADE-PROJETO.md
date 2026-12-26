@@ -1832,3 +1832,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O compartilhamento agora usa a rota pública `/compartilhar?t=...&v=...` em uma Cloudflare Pages Function já integrada à arquitetura do site. A resposta inclui metadados Open Graph com título da palestra e miniatura do vídeo do YouTube, para compor o cartão do WhatsApp.
 - Ao abrir o link, o visitante é encaminhado à página Apresentações já filtrada pelo título; o cartão exibe “Assistir” para seguir ao YouTube. O ícone continua restrito à página Apresentações.
 - Sem Workers separados, credenciais ou serviços novos. Arquivos: `functions/compartilhar.js`, `js/app.js` e `apresentacoes.html`.
+
+
+### 25/12/2026 — Endereço compacto para compartilhar
+- O botão do WhatsApp agora envia apenas um link curto no formato `https://pazqueilumina.com.br/p/PAL-XXXX`; o título fica no cartão da prévia com a imagem da apresentação. Isso remove da mensagem o título duplicado e os parâmetros longos codificados.
+- A rota `functions/p/[pid].js` lê o cadastro público atual, monta metadados Open Graph e encaminha a pessoa ao cartão filtrado em Apresentações. O link continua sendo exibido pelo WhatsApp para permanecer clicável, mas fica compacto.
