@@ -196,12 +196,24 @@ function centreRanking(){
   g.seconds+=durations[0];
   g.knownTime++;
  }
+ for(const p of producoes){
+  const name=PqiVideo.of(p)?.name||({youtube:'YouTube',instagram:'Instagram',facebook:'Facebook'})[p.plataformaOnline]||'On-line';
+  const key='name:'+journeyNorm(name);
+  const g=ensure(online,key,name);
+  g.n++;
+  g.channels.set(name,(g.channels.get(name)||0)+1);
+  if(p.data>g.last)g.last=p.data;
+  if(p.seconds!==null&&Number.isFinite(Number(p.seconds))){
+   g.seconds+=Number(p.seconds);
+   g.knownTime++;
+  }
+ }
  const sort=(a,b)=>b.n-a.n||a.name.localeCompare(b.name,'pt-BR');
  const pres=[...physical.values()].sort(sort),rem=[...online.values()].sort(sort);
  // Uma mesma instituição presencial e online conta uma vez no indicador de centros.
  const institutions=new Set([...pres,...rem].map(g=>journeyNorm(g.name)));
  set('kCentros',nf(institutions.size));
- if(!pres.length&&!rem.length&&!producoes.length&&!filtered().length){
+ if(!pres.length&&!rem.length&&!filtered().length){
   empty(host,'Nenhuma visita presencial ou participação online identificada na Agenda neste período.');
   return;
  }
@@ -240,28 +252,11 @@ function centreRanking(){
  };
  columns.append(section('Visitas presenciais',pres,'physical'),section('Participações online',rem,'online'));
  host.append(columns);
- if(producoes.length){
-  const group=el('section',null,'speaker-centre-section is-online');
-  group.style.marginTop='10px';
-  const header=el('div',null,'speaker-centre-section-header');
-  header.append(el('h3','Produções exclusivamente on-line','speaker-centre-section-title'),el('span',nf(producoes.length)+' '+(producoes.length===1?'produção':'produções'),'speaker-centre-section-total'));
-  group.append(header);
-  for(const p of producoes){
-   const item=el('div',null,'speaker-centre-item');
-   const heading=el('div',null,'speaker-centre-item-heading');
-   heading.append(el('strong',tituloFraseApresentacao(p.titulo),'speaker-centre-item-name'),el('span',fmtDate(p.data),'speaker-centre-item-count'));
-   const details=el('div',null,'speaker-centre-item-meta');
-   details.append(el('span',PqiVideo.of(p)?.name||({youtube:'YouTube',instagram:'Instagram',facebook:'Facebook'})[p.plataformaOnline]||'On-line'));
-   if(p.seconds!==null)details.append(el('span',hm(p.seconds)));
-   item.append(heading,details);group.append(item);
-  }
-  host.append(group);
- }
  const items=filtered(),origem=resumoOrigemAtividades(items);
  const numVisitas=pres.reduce((n,g)=>n+g.n,0),numParticipacoes=rem.reduce((n,g)=>n+g.n,0);
+ const participacoesDaAgenda=numParticipacoes-producoes.length;
  const partes=[nf(numVisitas)+' visitas presenciais',nf(numParticipacoes)+' participações on-line'];
- if(producoes.length)partes.push(nf(producoes.length)+' produções on-line');
- const outros=origem.agenda-numVisitas-numParticipacoes+origem.historico;
+ const outros=origem.agenda-numVisitas-participacoesDaAgenda+origem.historico;
  if(outros>0)partes.push(nf(outros)+' outras atividades');
  host.append(el('p',partes.join(' + ')+' = '+nf(items.length)+' atividades realizadas','speaker-centre-item-meta'));
 }

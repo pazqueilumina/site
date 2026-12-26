@@ -1847,3 +1847,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O painel agora confirma no catálogo a palestra selecionada e consulta o objeto físico no R2 antes de iniciar o upload. Se não encontrar o arquivo, informa que será criado um novo. Se já houver MP3 vinculado exclusivamente à própria palestra, informa nome e tamanho e pede confirmação explícita para substituir.
 - Se o objeto existente não estiver vinculado exclusivamente ao registro selecionado, o envio é bloqueado para preservar o arquivo. O backend revalida vínculo e ETag no início e na conclusão do envio, impedindo sobrescrita por estado desatualizado ou mudança durante a transferência.
 - A verificação não altera nem exclui arquivos. Arquivos: `admin/palestras.js`, `admin/palestras.html` e `functions/api/admin/audio-r2.js`.
+
+
+### 26/12/2026 — Unificação das atividades on-line no painel do palestrante
+- Produções exclusivamente on-line agora entram diretamente na lista existente de “Participações online”, agrupadas pelo canal (por exemplo, YouTube), sem rótulo nem seção adicional.
+- Contagem, data mais recente e duração vinculada das plataformas incluem essas produções. O total de atividades continua contando cada registro uma vez; o resumo deixou de separar produções on-line.
+- Arquivos: `admin/palestrante.js` e `admin/palestrante.html`.
