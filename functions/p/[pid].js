@@ -4,6 +4,22 @@ function escaparHtml(valor) {
   })[c]);
 }
 
+function videoCompartilhavel(palestra) {
+  if (/^[A-Za-z0-9_-]{11}$/.test(palestra.youtubeId || "")) return true;
+  let url;
+  try { url = new URL(String(palestra.videoUrl || "")); } catch { return false; }
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
+  const host = url.hostname.toLowerCase().replace(/^(www|m)\./, "");
+  const path = url.pathname;
+  if (host === "instagram.com") return /^\/(?:[\w.]+\/)?(?:reel|reels|tv|p)\/[\w-]+\/?$/.test(path);
+  if (host === "fb.watch") return /^\/[\w-]+\/?$/.test(path);
+  if (host === "facebook.com") {
+    if (/^\/(?:watch\/?|video\.php|live\/video\.php)$/.test(path)) return /^\d+$/.test(url.searchParams.get("v") || "");
+    return /^\/(?:reel\/\d+|(?:[\w.]+\/)?videos(?:\/[\w.-]+)?\/\d+|share\/[vr]\/[\w-]+)\/?$/.test(path);
+  }
+  return false;
+}
+
 function paginaErro(mensagem, status) {
   return new Response(mensagem, {
     status,
@@ -31,7 +47,7 @@ export async function onRequestGet({ request, params }) {
   }
 
   const palestra = (cadastro.palestras || []).find(item => item.pid === pid && item.ativo !== false);
-  if (!palestra || !/^[A-Za-z0-9_-]{11}$/.test(palestra.youtubeId || "")) {
+  if (!palestra || !videoCompartilhavel(palestra)) {
     return paginaErro("Apresentação não encontrada.", 404);
   }
 
@@ -39,7 +55,9 @@ export async function onRequestGet({ request, params }) {
   const titulo = String(palestra.titulo || pid).slice(0, 300);
   const tituloHtml = escaparHtml(titulo);
   const descricaoHtml = "Veja esta apresentação no site Paz que Ilumina.";
-  const imagem = "https://i.ytimg.com/vi/" + palestra.youtubeId + "/hq720.jpg";
+  const youtubeId = /^[A-Za-z0-9_-]{11}$/.test(palestra.youtubeId || "") ? palestra.youtubeId : "";
+  const capa = typeof palestra.capa === "string" && /^\/[A-Za-z0-9/_-]+\.(?:jpe?g|png|webp)$/i.test(palestra.capa) && !palestra.capa.includes("..") ? palestra.capa : "";
+  const imagem = capa ? raiz + capa : youtubeId ? "https://i.ytimg.com/vi/" + youtubeId + "/hq720.jpg" : raiz + "/img/banner-paisagem.png";
   const imagemHtml = escaparHtml(imagem);
   const urlCompartilhada = raiz + "/p/" + encodeURIComponent(pid);
   const urlHtml = escaparHtml(urlCompartilhada);

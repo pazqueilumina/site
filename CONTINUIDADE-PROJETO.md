@@ -1859,3 +1859,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O cartão de destaque passou a aceitar uma capa própria no catálogo público e continua usando miniaturas automáticas do YouTube quando a apresentação não tem capa cadastrada.
 - PAL-0112 recebeu a capa WebP `img/live-natal-instagram.webp`, baseada no convite da Live Especial de Natal publicado no Instagram. O botão “Assistir” mantém o link direto do Reel; duração e áudio continuam os dados do catálogo.
 - Arquivos: `js/app.js`, `index.html`, `data/palestras.json` e `img/live-natal-instagram.webp`.
+
+
+### 26/12/2026 — Compartilhamento de apresentações do Instagram no WhatsApp
+- O ícone de WhatsApp aparece nos cartões de apresentações com link válido de YouTube, Instagram ou Facebook, inclusive na apresentação em destaque da página inicial. O destino compartilhado permanece no site, em `/p/PAL-XXXX`.
+- A rota curta de compartilhamento agora aceita URLs válidas de Instagram e Facebook além de YouTube; usa a capa cadastrada quando existe e a imagem institucional como alternativa para publicações sem capa. A página abre a apresentação correspondente no acervo.
+- Arquivos: `js/app.js`, `index.html` e `functions/p/[pid].js`.
