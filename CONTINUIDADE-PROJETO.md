@@ -1814,3 +1814,9 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Após a remoção confirmada das 91 cópias da migração, o botão “Desfazer cópias ARQ” e sua rota dedicada de listagem/exclusão em lotes foram retirados. Permanecem as ferramentas gerais de MP3 órfãos, localização e correção de troca.
 - O programa Windows atualizado para 4.1 volta a gerar e publicar MP3 sob o próprio ID PAL. Os PDFs mantêm o padrão ARQ aprovado anteriormente.
 - O deploy do site será verificado separadamente no check run do commit.
+
+
+### 25/12/2026 — Compartilhamento individual das apresentações pelo WhatsApp
+- Adicionado um ícone pequeno do WhatsApp somente nos cartões da página Apresentações, ao lado de “Assistir”. O compartilhamento abre o WhatsApp com o título e o link direto do vídeo correspondente; os cartões das demais páginas não exibem o ícone.
+- Arquivos alterados: `js/app.js`, `css/estilo.css` e `apresentacoes.html`. O carregamento do JavaScript recebeu novo identificador de cache.
+- Commit: este registro e a implementação foram publicados juntos na `main`. O estado do deploy automático do Cloudflare Pages deve ser confirmado separadamente.
