@@ -1890,3 +1890,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - O destaque anual passou a enfatizar recorde de horas, mês mais ativo e mês menos ativo. A comparação de períodos foi movida para o fechamento da página, evitando competir com os indicadores do ano; o bloco redundante de “Resultado do período” foi ocultado nos modos anuais.
 - Removido o texto “exclusivamente online, sem Agenda” do resumo de atividades. O modo mensal permanece inalterado; a retrospectiva continua com os doze meses e seus destaques.
 - Arquivos alterados: `admin/palestrante.js` e `admin/palestrante.css`. Commits de código: `4a751b0e8e3b0961c8ecf5da6dfcc1b0226a5bbf` e `dcb7e7f71b910eb05ef90a9f5cd547b60769a882`. Deploy aguardando confirmação do check run do último commit.
+
+
+### 26/12/2026 — Correção de escopo do modo mensal
+- A remoção do texto “exclusivamente online, sem Agenda” havia sido aplicada globalmente por engano. O resumo do modo mensal foi restaurado; o texto permanece oculto somente no modo anual/retrospectiva.
+- Correção no arquivo `admin/palestrante.js`; commit de código: `b10a374ad5238fbac403a6b10b46eaf269b6cd0e`.
