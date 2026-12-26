@@ -310,7 +310,7 @@ function donut(items){
  summary.append(el('strong',top[0]),document.createTextNode(' é o tema mais frequente, com '+(100*top[1]/total).toFixed(1).replace('.',',')+'% das atividades do período.'));
  const origem=resumoOrigemAtividades(items);
  const partes=[nf(origem.agenda)+' na Agenda'];
- if(origem.online)partes.push(nf(origem.online)+' exclusivamente online, sem Agenda');
+
  if(origem.historico)partes.push(nf(origem.historico)+' do histórico do Acervo');
  summary.append(el('div',partes.join(' · ')));
  host.append(summary);
@@ -1095,6 +1095,12 @@ function renderAnnualInsights(items,media){
  const summary=el('p','Maior atividade: '+(data.top.length?names(data.top)+' ('+nf(data.maxCount)+')':'sem registros')+' · Menor atividade com registros: '+(data.bottom.length?names(data.bottom)+' ('+nf(data.bottom[0].count)+')':'sem registros')+'.','speaker-insight-note');retroHost.append(summary);
  const retroOnline=online.cloneNode(true);retroHost.append(retroOnline);
 }
+function reposicionarComparacao(){
+ const row=$('speakerCompareRow'),main=$('dashMainContent'),anchor=$('speakerYearInsights');
+ if(!row||!main)return;
+ if(range.kind==='year')main.append(row);
+ else if(anchor)main.insertBefore(row,anchor);
+}
 function render(){
  if(!dadosCarregados)return;
  document.body.classList.toggle('speaker-year-view',range.kind==='year');
@@ -1102,6 +1108,7 @@ function render(){
  chart('chartMensal',items,'count');chart('chartHoras',media,'hours');comparison();
  centreRanking();donut(items);
  renderAnnualInsights(items,media);
+ reposicionarComparacao();
  renderJourneys();renderModalidades(items);annual();highlights(items);calendar();history(modalidadeFiltro?items.filter(p=>modalidadeApresentacao(p)===modalidadeFiltro):items);
  set('siteStatus',error?'Dados da última atualização':'Dados atualizados');
 }
