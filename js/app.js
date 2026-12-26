@@ -439,8 +439,8 @@ function cartaoApresentacao(item, formatoFrase = false, compartilharWhatsApp = f
     '<div class="cartao-rodape">' +
     '<span class="etiqueta ' + item.etiquetaClasseCss + '">' + item.etiquetaClasse + "</span>" +
     '<div class="cartao-acoes">' +
-    (item.youtube ? '<a class="link-icone" href="' + escapar(item.youtube) + '"' + atributosEventoMidia("video", item) + ' target="_blank" rel="noopener">Assistir ' + icone("externo") + "</a>" : "") +
     (compartilharWhatsApp ? linkCompartilharWhatsApp(item, tituloExibido) : "") +
+    (item.youtube ? '<a class="link-icone" href="' + escapar(item.youtube) + '"' + atributosEventoMidia("video", item) + ' target="_blank" rel="noopener">Assistir ' + icone("externo") + "</a>" : "") +
     "</div></div></div></article>"
   );
 }
