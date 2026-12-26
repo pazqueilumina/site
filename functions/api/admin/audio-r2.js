@@ -210,11 +210,15 @@ export async function onRequestPost({ request, env }) {
       let localizado=atualKey.startsWith(prefix)&&/^(PAL|ARQ)-\d{4,}(?:-archive-[a-f0-9]{40})?\.mp3$/.test(atualKey.slice(prefix.length))?atualKey:key;
       let objeto=await r2.head(localizado);
       if(!objeto&&localizado===key){localizado=prefix+pid+'.mp3';objeto=await r2.head(localizado);}
-      if (!objeto) return json({ok:true,encontrado:false});
+      if (!objeto) const destinoVinculados = atual.dados.palestras.filter(p => chaveVinculo(p) === key).map(p => ({pid:p.pid,titulo:p.titulo}));
+      const destinoObjeto = localizado === key ? objeto : await r2.head(key);
+      return json({ok:true,encontrado:false,chave:localizado,chaveDestino:key,chaveVinculoAtual:atualKey,destinoEncontrado:!!destinoObjeto,destinoEtag:destinoObjeto?.etag||null,destinoTamanho:destinoObjeto?.size||0,destinoVinculados});
       const vinculados = atual.dados.palestras.filter(p => {
         try { const u = new URL(p.audio); return u.origin === new URL(URL_PUBLICA).origin && decodeURIComponent(u.pathname.slice(1)) === localizado; } catch { return false; }
       }).map(p => ({pid:p.pid,titulo:p.titulo}));
-      return json({ok:true,encontrado:true,url:URL_PUBLICA+localizado+'?v='+encodeURIComponent(objeto.etag),tamanho:objeto.size,vinculados});
+      const destinoVinculados = atual.dados.palestras.filter(p => chaveVinculo(p) === key).map(p => ({pid:p.pid,titulo:p.titulo}));
+      const destinoObjeto = localizado === key ? objeto : await r2.head(key);
+      return json({ok:true,encontrado:true,url:URL_PUBLICA+localizado+'?v='+encodeURIComponent(objeto.etag),tamanho:objeto.size,etag:objeto.etag,chave:localizado,chaveDestino:key,chaveVinculoAtual:atualKey,vinculados,destinoEncontrado:!!destinoObjeto,destinoEtag:destinoObjeto?.etag||null,destinoTamanho:destinoObjeto?.size||0,destinoVinculados});
     } catch(e) { return json({erro:e.message},502); }
   }
 
@@ -228,11 +232,15 @@ export async function onRequestPost({ request, env }) {
     try {
       // Impede uploads para IDs ainda não publicados ou inventados.
       const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
-      if (!atual.dados.palestras.some(p => p.pid === pid)) {
-        return json({ erro: 'Publique primeiro o cadastro desta palestra na branch de testes.' }, 409);
-      }
+      const palestra = atual.dados.palestras.find(p => p.pid === pid);
+      if (!palestra) return json({ erro: 'Publique primeiro o cadastro desta palestra na branch de testes.' }, 409);
       const anterior = await r2.head(key);
-      if (anterior && payload.substituir !== true) return json({ erro: `O arquivo ${key} já existe. Confirme a substituição.` }, 409);
+      if (anterior) {
+        if (payload.substituir !== true || payload.etagAnterior !== anterior.etag) return json({ erro: 'O MP3 existente mudou desde a verificação. Confira novamente antes do envio.' }, 409);
+        if (chaveVinculo(palestra) !== key) return json({ erro: 'O MP3 existe, mas não está vinculado pelo mesmo nome físico a esta palestra. Substituição bloqueada.' }, 409);
+      } else if (payload.substituir === true || payload.etagAnterior) {
+        return json({ erro: 'O MP3 verificado não está mais no R2. Verifique novamente antes do envio.' }, 409);
+      }
       if (atual.dados.palestras.some(p => p.pid !== pid && chaveVinculo(p) === key)) return json({ erro: 'MP3 compartilhado com outra palestra. Substituição bloqueada.' }, 409);
       const up = await r2.createMultipartUpload(key, {
         httpMetadata: { contentType: 'audio/mpeg' },
@@ -261,11 +269,15 @@ export async function onRequestPost({ request, env }) {
     try {
       // Não substituir um arquivo preexistente, inclusive após o início do upload.
       const anterior = await r2.head(key);
-      if (anterior && (payload.substituir !== true || anterior.etag !== payload.etagAnterior)) return json({ erro: 'O MP3 existente mudou durante o envio. Tente novamente.' }, 409);
-      {
-        const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
-        if (atual.dados.palestras.some(p => p.pid !== pid && chaveVinculo(p) === key)) return json({ erro: 'MP3 compartilhado. Substituição bloqueada.' }, 409);
+      const atual = await lerArquivo(env.GITHUB_TOKEN, branch);
+      const palestra = atual.dados.palestras.find(p => p.pid === pid);
+      if (!palestra) return json({ erro: 'O cadastro da palestra não está mais disponível. Upload cancelado.' }, 409);
+      if (anterior) {
+        if (payload.substituir !== true || anterior.etag !== payload.etagAnterior || chaveVinculo(palestra) !== key) return json({ erro: 'O MP3 ou seu vínculo mudou durante o envio. O objeto existente foi preservado.' }, 409);
+      } else if (payload.substituir === true || payload.etagAnterior) {
+        return json({ erro: 'O MP3 existente desapareceu durante o envio. O novo objeto não foi publicado.' }, 409);
       }
+      if (atual.dados.palestras.some(p => p.pid !== pid && chaveVinculo(p) === key)) return json({ erro: 'MP3 compartilhado. Substituição bloqueada.' }, 409);
       await up.complete(partes);
       const objeto = await r2.head(key);
       if (!objeto || objeto.size !== tamanho) {

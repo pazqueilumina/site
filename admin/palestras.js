@@ -248,13 +248,48 @@ async function enviarMp3R2(){
  if(!arquivo)return;
  if(!/\.mp3$/i.test(arquivo.name)){msg('Selecione um arquivo com extensão .mp3.','erro');return;}
  if(!arquivo.size||arquivo.size>300*1024*1024){msg('O MP3 precisa ter entre 1 byte e 300 MB.','erro');return;}
- if(!confirm('Enviar este MP3 para '+pid+'? Se já existir um arquivo com este código no R2, ele será substituído ao concluir o envio.'))return false;
  state.r2Uploading=true;let uploadId='',completando=false;
  const progresso=$('progressoAudioR2'),status=$('statusAudioR2');
- $('avisoAudioR2').hidden=false;progresso.hidden=false;progresso.value=0;status.className='upload-r2-status';
- status.textContent='Preparando envio seguro…';render();
+ $('avisoAudioR2').hidden=false;progresso.hidden=true;progresso.value=0;status.className='upload-r2-status';
+ status.textContent='Verificando cadastro e MP3 no R2…';render();
+ let substituir=false,etagAnterior=null;
  try{
-  const inicio=await enviarJsonR2({acao:'iniciar',pid,nome:arquivo.name,tamanho:arquivo.size,substituir:true});
+  const cadastro=state.dados.palestras.find(p=>p.pid===pid);
+  if(!cadastro)throw new Error('O cadastro desta palestra não foi encontrado. O MP3 não foi enviado.');
+  const verificacao=await enviarJsonR2({acao:'localizar',pid});
+  if(!verificacao.ok)throw new Error('Não foi possível confirmar a palestra e o arquivo no R2.');
+  const destino=String(verificacao.chaveDestino||pid+'.mp3');
+  const nomeDestino=destino.split('/').pop();
+  if(verificacao.destinoEncontrado){
+   const vinculados=Array.isArray(verificacao.destinoVinculados)?verificacao.destinoVinculados:[];
+   const ligadoAqui=vinculados.some(p=>p.pid===pid);
+   const outros=vinculados.filter(p=>p.pid!==pid);
+   if(!ligadoAqui||outros.length){
+    const nomes=vinculados.length?vinculados.map(p=>p.pid+' — '+p.titulo).join(', '):'nenhuma palestra';
+    throw new Error('O arquivo '+nomeDestino+' já existe no R2, mas não está vinculado exclusivamente a '+pid+'. Vínculos encontrados: '+nomes+'. Envio bloqueado para preservar o arquivo. Use “Localizar no R2” para revisar.');
+   }
+   if(verificacao.chaveDestino!==verificacao.chaveVinculoAtual){
+    throw new Error('O R2 encontrou um MP3 vinculado por outro nome físico. O envio foi bloqueado para não criar uma substituição ambígua. Use “Localizar no R2” para revisar.');
+   }
+   if(!verificacao.destinoEtag)throw new Error('Não foi possível confirmar a versão do MP3 existente. O envio foi bloqueado.');
+   substituir=true;etagAnterior=verificacao.destinoEtag;
+   const tamanho=(Number(verificacao.destinoTamanho)||0)/1024/1024;
+   const tamanhoTexto=tamanho?(' ('+tamanho.toFixed(1).replace('.',',')+' MiB)'):'';
+   if(!confirm('Cadastro confirmado: '+pid+' — '+cadastro.titulo+'\nMP3 no R2: '+nomeDestino+tamanhoTexto+', vinculado a esta palestra.\nSe continuar, o arquivo físico existente será substituído.\n\nDeseja substituir?')){
+    status.textContent='Envio cancelado. O MP3 existente foi preservado.';
+    return false;
+   }
+  }else{
+   const estadoVinculo=cadastro.audio
+    ? '\nO cadastro tem um link de áudio; o vínculo será atualizado após o envio e o arquivo anterior não será apagado.'
+    : '\nO cadastro ainda não tem MP3 vinculado.';
+   if(!confirm('Cadastro confirmado: '+pid+' — '+cadastro.titulo+'\nMP3 no R2: nenhum arquivo encontrado em '+nomeDestino+'.\nO envio criará um arquivo novo, sem substituir outro.'+estadoVinculo+'\n\nContinuar?')){
+    status.textContent='Envio cancelado. Nenhum arquivo foi alterado.';
+    return false;
+   }
+  }
+  progresso.hidden=false;progresso.value=0;status.textContent='Preparando envio seguro…';render();
+  const inicio=await enviarJsonR2({acao:'iniciar',pid,nome:arquivo.name,tamanho:arquivo.size,substituir,etagAnterior});
   uploadId=inicio.uploadId;
   const tamanhoParte=inicio.tamanhoParte;
   if(!uploadId||!Number.isInteger(tamanhoParte)||tamanhoParte<=0)throw new Error('Resposta de inicialização inválida.');
@@ -270,9 +305,8 @@ async function enviarMp3R2(){
    progresso.value=Math.round(100*fimByte/arquivo.size);
   }
   completando=true;status.textContent='Finalizando o arquivo no R2…';
-  const fim=await enviarJsonR2({acao:'concluir',pid,uploadId,tamanho:arquivo.size,partes,substituir:true,etagAnterior:inicio.etagAnterior});
+  const fim=await enviarJsonR2({acao:'concluir',pid,uploadId,tamanho:arquivo.size,partes,substituir,etagAnterior:inicio.etagAnterior});
   if(!fim.url)throw new Error('O R2 não devolveu o endereço do arquivo.');
-  // O arquivo já está no R2, mas o cadastro ainda depende de Salvar + Publicar alterações.
   definirAudio(fim.url);state.formDirty=true;
   $('arquivoMp3R2').value='';
   status.textContent=`MP3 ${new URL(fim.url).pathname.split('/').pop()} enviado ao R2. Vinculando ao cadastro…`;
