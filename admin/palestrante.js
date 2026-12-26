@@ -306,13 +306,17 @@ function donut(items){
   line.append(name,percentage);legend.append(line);
  });
  wrap.append(chart,legend);host.append(wrap);
- const top=entries[0];const summary=el('div',null,'speaker-donut-summary');
- summary.append(el('strong',top[0]),document.createTextNode(' é o tema mais frequente, com '+(100*top[1]/total).toFixed(1).replace('.',',')+'% das atividades do período.'));
- const origem=resumoOrigemAtividades(items);
- const partes=[nf(origem.agenda)+' na Agenda'];
- if(origem.online&&range.kind!=='year')partes.push(nf(origem.online)+' exclusivamente online, sem Agenda');
- if(origem.historico)partes.push(nf(origem.historico)+' do histórico do Acervo');
- summary.append(el('div',partes.join(' · ')));
+ const top=entries[0],percentage=(100*top[1]/total).toFixed(1).replace('.',',');
+ const summary=el('div',null,'speaker-donut-summary');
+ summary.append(el('span','Tema em destaque','speaker-donut-summary-kicker'));
+ summary.append(el('strong',top[0]+' · '+percentage+'%','speaker-donut-summary-title'));
+ summary.append(el('p',top[0]+' é o tema mais frequente do período, reunindo '+percentage+'% das atividades realizadas.','speaker-donut-summary-copy'));
+ const presencial=items.filter(p=>modalidadeApresentacao(p)==='presencial').length;
+ const online=items.filter(p=>modalidadeApresentacao(p)==='online').length;
+ const stats=el('div',null,'speaker-donut-summary-stats');
+ const statPres=el('div',null,'speaker-donut-summary-stat');statPres.append(el('strong',nf(presencial)),el('span','Presenciais'));
+ const statOnline=el('div',null,'speaker-donut-summary-stat');statOnline.append(el('strong',nf(online)),el('span','On-line'));
+ stats.append(statPres,statOnline);summary.append(stats);
  host.append(summary);
 }
 
