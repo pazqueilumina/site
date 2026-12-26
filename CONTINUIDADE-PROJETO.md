@@ -1871,4 +1871,5 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Nos cartões do acervo, o ícone do WhatsApp agora vem depois de “Assistir”. Na apresentação em destaque, vem depois de todas as ações, inclusive “Apresentação não disponível”, mantendo o mesmo alinhamento visual ao final.
 - Atualizado o identificador de cache do JavaScript nas páginas inicial e de apresentações.
 - Validação: conferida a ordem de renderização nos dois componentes e a atualização dos identificadores de cache.
-- Arquivos: `js/app.js`, `index.html`, `apresentacoes.html` e este documento. Commit e publicação registrados após confirmação.
+- Arquivos: `js/app.js`, `index.html`, `apresentacoes.html` e este documento.
+- Commit de código: `580c256436d61bdfb1e723f280a56c3cf48ade23`. Deploy do Cloudflare Pages confirmado com sucesso para esse commit em 26/12/2026 (check run `160454085531`).
