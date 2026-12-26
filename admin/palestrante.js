@@ -1096,7 +1096,8 @@ function renderAnnualInsights(items,media){
  const retroOnline=online.cloneNode(true);retroHost.append(retroOnline);
 }
 function restaurarPainelAnual(){
- const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow');
+ const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow'),retro=$('speakerRetroSection'),main=$('dashMainContent');
+ if(range.kind!=='year'&&retro&&centres)main.insertBefore(retro,centres);
  const donut=host?.querySelector('.speaker-donut-widget');
  if(donut&&centres)centres.append(donut);
  const online=modal?.querySelector('.speaker-online-summary');
@@ -1106,12 +1107,11 @@ function restaurarPainelAnual(){
 }
 function organizarPainelAnual(){
  if(range.kind!=='year')return;
- const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow');
+ const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow'),retro=$('speakerRetroSection'),main=$('dashMainContent');
  const online=host?.querySelector('.speaker-online-summary');
  if(online&&modal)modal.append(online);
- const donut=centres?.querySelector('.speaker-donut-widget');
- if(donut&&host)host.append(donut);
- const subtitle=donut?.querySelector('.widget-subtitle');
+ if(centres&&retro)main.insertBefore(centres,retro);
+ const subtitle=centres?.querySelector('.speaker-donut-widget .widget-subtitle');
  if(subtitle)subtitle.textContent='Temas das atividades realizadas no período';
 }
 function reposicionarComparacao(){
