@@ -630,19 +630,19 @@ h1, h2, h3, .serif {
 }
 
 .acao-whatsapp {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  border: 1px solid #d8e8d4;
-  border-radius: 8px;
+  border: 0;
+  border-radius: 0;
   color: #25d366;
-  background: #f5faf3;
-  transition: background-color .18s ease, color .18s ease;
+  background: transparent;
+  transition: color .18s ease;
 }
-.acao-whatsapp:hover { color: #128c4a; background: #eaf5e7; }
+.acao-whatsapp:hover { color: #128c4a; background: transparent; }
 .acao-whatsapp:focus-visible { outline: 2px solid #128c4a; outline-offset: 2px; }
 .acao-whatsapp svg { display: block; width: 17px; height: 17px; }
 
