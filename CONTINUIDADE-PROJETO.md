@@ -1876,5 +1876,6 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 
 
 ### 26/12/2026 — Capa da live “Jesus no Lar — Capítulo 2”
-- PAL-0096 recebeu a capa `img/live-jesus-no-lar-instagram.webp`, baseada no quadro da transmissão com os dois participantes, sem interface do Instagram. O link do WhatsApp permanece por último no cartão, após “Assistir”.
-- Arquivos: `data/palestras.json` e `img/live-jesus-no-lar-instagram.webp`.
+- A capa criada a partir de um quadro do Reel foi retirada após a correção do usuário: ele pediu imagem original do Instagram, sem arte inventada. PAL-0096 volta temporariamente à miniatura padrão.
+- Consulta pública ao Reel `https://www.instagram.com/reel/DdKoloBDRHS/` mostrou apenas os participantes no vídeo. O perfil público bloqueou o carregamento de publicações antigas atrás do login; a busca pública não localizou um cartaz separado para essa live.
+- Pendência: localizar e aplicar o cartaz promocional original, se houver. Não gerar uma imagem substituta.
