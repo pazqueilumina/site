@@ -1873,3 +1873,8 @@ Este registro atualiza o estado vigente e prevalece sobre informações históri
 - Validação: conferida a ordem de renderização nos dois componentes e a atualização dos identificadores de cache.
 - Arquivos: `js/app.js`, `index.html`, `apresentacoes.html` e este documento.
 - Commit de código: `580c256436d61bdfb1e723f280a56c3cf48ade23`. Deploy do Cloudflare Pages confirmado com sucesso para esse commit em 26/12/2026 (check run `160454085531`).
+
+
+### 26/12/2026 — Capa da live “Jesus no Lar — Capítulo 2”
+- PAL-0096 recebeu a capa `img/live-jesus-no-lar-instagram.webp`, baseada no quadro da transmissão com os dois participantes, sem interface do Instagram. O link do WhatsApp permanece por último no cartão, após “Assistir”.
+- Arquivos: `data/palestras.json` e `img/live-jesus-no-lar-instagram.webp`.
