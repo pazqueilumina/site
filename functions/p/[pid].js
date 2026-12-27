@@ -116,6 +116,7 @@ export async function onRequestGet({ request, params }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/js/posthog.js?v=posthog-20261227"></script>
 <title>${tituloHtml} — Paz que Ilumina</title>
 <meta name="description" content="${descricaoHtml}">
 <meta name="author" content="Paz que Ilumina">

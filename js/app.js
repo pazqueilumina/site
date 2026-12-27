@@ -1430,6 +1430,14 @@ function registrarCliqueMidia(tipo, id, titulo) {
         event: true
       });
     }
+    if (window.pqiPostHogCapture) {
+      window.pqiPostHogCapture("media_click", {
+        media_type: tipo,
+        media_id: id,
+        title: String(titulo || id).slice(0, 160),
+        page_path: location.pathname
+      });
+    }
   } catch (e) { /* Não impedir a navegação caso a coleta falhe. */ }
 }
 
