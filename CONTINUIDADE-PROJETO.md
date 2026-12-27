@@ -1999,3 +1999,16 @@ Copiar o texto abaixo em um novo chat:
 - Validação estrutural concluída: canonical, robots, JSON-LD e ausência de redirecionamento JavaScript nas páginas individuais; sitemap com 95 URLs `/p/PAL-` válidas.
 - Deploy Cloudflare Pages confirmado com sucesso no commit `96c3975b`; preview: https://a2d1ce07.pazqueilumina.pages.dev
 - Próxima ação no Google Search Console: reenviar/atualizar o sitemap já existente para que o Google descubra as novas URLs individuais. Não solicitar indexação das cópias antigas de PDFs `PAL-...`.
+
+
+## 27/12/2026 — Instalação do PostHog
+
+- PostHog instalado no site público com o Project Token fornecido pelo responsável.
+- Coleta ativada: pageviews, pageleave, desempenho Web Vitals e eventos personalizados de cliques em vídeo, áudio, PDF e compartilhamento de apresentações.
+- Autocapture geral, heatmaps e Session Replay permanecem desativados para reduzir coleta desnecessária e preservar privacidade.
+- O PostHog foi carregado nas nove páginas públicas e nas páginas individuais `/p/PAL-XXXX`. O GoatCounter existente foi preservado.
+- Arquivos alterados: `js/posthog.js`, `js/app.js`, as nove páginas públicas HTML e `functions/p/[pid].js`.
+- Commit final: `8545fd69f19712f73d16469e68dceffa044c3f1a`.
+- Validação estrutural concluída: token, host, eventos, desligamento de Session Replay/heatmaps e carregamento na rota individual conferidos.
+- Deploy Cloudflare Pages confirmado com sucesso; preview: https://5e4290ee.pazqueilumina.pages.dev
+- Não foram incluídas credenciais secretas; somente o Project Token público foi usado no navegador.
