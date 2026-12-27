@@ -1976,3 +1976,14 @@ Copiar o texto abaixo em um novo chat:
 > - Após autorização, valide o código, confirme o deploy real no Cloudflare Pages e atualize esta documentação.
 > - Diferencie claramente commit confirmado de deploy confirmado.
 > - Responda em português e seja objetivo.
+
+
+## 27/12/2026 — SEO das páginas públicas
+
+- Implementado nas nove páginas públicas: títulos e descrições revisados, URL canônica, autor, cor do tema, Open Graph e Twitter Cards com imagem institucional.
+- A página inicial recebeu dados estruturados JSON-LD do site e da organização Paz que Ilumina, em português do Brasil.
+- URLs, conteúdo, menus, funcionalidades, dados e páginas administrativas não foram alterados.
+- Commit de código: `de5e24b76069a46f54a571aaae29d0cfdbbaa958`.
+- Deploy Cloudflare Pages confirmado com sucesso; preview: https://d3294717.pazqueilumina.pages.dev
+- Validação estrutural concluída: as nove páginas têm uma canonical, OG title, Twitter Card e fechamento correto do `head`; a Home tem JSON-LD.
+- Próxima etapa possível: auditoria técnica complementar de desempenho, acessibilidade e dados estruturados específicos, somente mediante solicitação.
