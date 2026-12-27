@@ -1987,3 +1987,15 @@ Copiar o texto abaixo em um novo chat:
 - Deploy Cloudflare Pages confirmado com sucesso; preview: https://d3294717.pazqueilumina.pages.dev
 - Validação estrutural concluída: as nove páginas têm uma canonical, OG title, Twitter Card e fechamento correto do `head`; a Home tem JSON-LD.
 - Próxima etapa possível: auditoria técnica complementar de desempenho, acessibilidade e dados estruturados específicos, somente mediante solicitação.
+
+
+## 27/12/2026 — SEO individual das palestras
+
+- As páginas públicas `/p/PAL-XXXX` deixaram de redirecionar imediatamente para a lista geral e passaram a funcionar como páginas indexáveis de cada apresentação, preservando o compartilhamento e oferecendo acesso direto ao vídeo, áudio e PDF quando disponíveis.
+- Cada página individual agora possui título e descrição próprios, canonical, `robots=index,follow`, Open Graph, Twitter Card e JSON-LD com `WebPage` e `VideoObject` quando há YouTube.
+- O `sitemap.xml` passou a listar as nove páginas institucionais e 95 páginas individuais válidas de palestras, totalizando 104 URLs. URLs sem vídeo/Instagram/Facebook válido não foram incluídas.
+- Arquivo alterado: `functions/p/[pid].js` e `sitemap.xml`.
+- Commits de código: `5362759a98b68a14d4f4da010a4a2685d8f97e75` e `96c3975b91292ee97e0f6a3a8cb372b64941255`.
+- Validação estrutural concluída: canonical, robots, JSON-LD e ausência de redirecionamento JavaScript nas páginas individuais; sitemap com 95 URLs `/p/PAL-` válidas.
+- Deploy Cloudflare Pages confirmado com sucesso no commit `96c3975b`; preview: https://a2d1ce07.pazqueilumina.pages.dev
+- Próxima ação no Google Search Console: reenviar/atualizar o sitemap já existente para que o Google descubra as novas URLs individuais. Não solicitar indexação das cópias antigas de PDFs `PAL-...`.
