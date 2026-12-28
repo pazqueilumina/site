@@ -1,24 +1,106 @@
 /* PostHog: analytics essencial do site, sem gravação de sessões nem heatmaps. */
-!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)")}}),Object.defineProperty(u.people,"toString",{value:function(){return u.toString(1)+" (stub)"}}),o="capture init identify reset get_distinct_id get_session_id on opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e.__SV=1)}(document,window.posthog||[]);
-posthog.init("phc_za2ZPe9RDHrC82AMAKgBfqcGhaSkzQfLZ2rwhgfvH47u",{
-  api_host:"https://us.i.posthog.com",
-  defaults:"2026-08-30",
-  autocapture:false,
-  capture_pageview:true,
-  capture_pageleave:true,
-  capture_performance:true,
-  disable_session_recording:true,
-  enable_heatmaps:false
-});
-window.pqiPostHogCapture=function(event,properties){
-  try{
-    if(window.posthog&&typeof window.posthog.capture==="function") window.posthog.capture(event,properties||{});
-  }catch(e){}
-};
-document.addEventListener("click",function(ev){
-  const a=ev.target.closest&&ev.target.closest("a[href]");
-  if(!a||!window.pqiPostHogCapture) return;
-  const href=a.getAttribute("href")||"";
-  const match=href.match(/\/p\/(PAL-[0-9]{4,})/i);
-  if(match) window.pqiPostHogCapture("presentation_share_click",{presentation_id:match[1].toUpperCase(),source_path:location.pathname});
-});
+(function(document, window) {
+  var posthog = window.posthog = window.posthog || [];
+  var sdkReady = false;
+  var token = "phc_za2ZPe9RDHrC82AMAKgBfqcGhaSkzQfLZ2rwhgfvH47u";
+  var apiHost = "https://us.i.posthog.com";
+
+  if (!posthog.__SV) {
+    posthog._i = [];
+    posthog.init = function(apiKey, config, name) {
+      function stub(target, method) {
+        var parts = method.split(".");
+        if (parts.length === 2) {
+          target = target[parts[0]];
+          method = parts[1];
+        }
+        target[method] = function() {
+          target.push([method].concat(Array.prototype.slice.call(arguments, 0)));
+        };
+      }
+      var script = document.createElement("script");
+      script.type = "text/javascript";
+      script.crossOrigin = "anonymous";
+      script.async = true;
+      script.src = config.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js";
+      var first = document.getElementsByTagName("script")[0];
+      first.parentNode.insertBefore(script, first);
+
+      var instance = posthog;
+      if (name !== undefined) instance = posthog[name] = [];
+      instance.people = instance.people || [];
+      var methods = "capture identify alias register unregister register_once set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagResult reloadFeatureFlags".split(" ");
+      for (var i = 0; i < methods.length; i++) stub(instance, methods[i]);
+      posthog._i.push([apiKey, config, name]);
+    };
+    posthog.__SV = 1;
+  }
+
+  function fallbackCapture(event, properties) {
+    try {
+      var body = {
+        api_key: token,
+        event: event,
+        properties: Object.assign({
+          distinct_id: "anonymous-" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+          "$current_url": location.href,
+          "$host": location.host,
+          "$lib": "pqi-posthog-fallback"
+        }, properties || {})
+      };
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(apiHost + "/i/v0/e/", new Blob([JSON.stringify(body)], {type: "application/json"}));
+      } else {
+        fetch(apiHost + "/i/v0/e/", {
+          method: "POST",
+          keepalive: true,
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body)
+        }).catch(function(){});
+      }
+    } catch (e) {}
+  }
+
+  posthog.init(token, {
+    api_host: apiHost,
+    defaults: "2026-08-30",
+    autocapture: false,
+    capture_pageview: true,
+    capture_pageleave: true,
+    capture_performance: true,
+    disable_session_recording: true,
+    enable_heatmaps: false,
+    loaded: function(instance) {
+      sdkReady = true;
+      try { instance.capture("site_loaded", {page_path: location.pathname}); } catch (e) {}
+    }
+  });
+
+  window.pqiPostHogCapture = function(event, properties) {
+    try {
+      if (sdkReady && window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture(event, properties || {});
+      } else {
+        fallbackCapture(event, properties);
+      }
+    } catch (e) {
+      fallbackCapture(event, properties);
+    }
+  };
+
+  setTimeout(function() {
+    if (!sdkReady) fallbackCapture("$pageview", {page_path: location.pathname});
+  }, 4000);
+
+  document.addEventListener("click", function(ev) {
+    var link = ev.target.closest && ev.target.closest("a[href]");
+    if (!link) return;
+    var match = (link.getAttribute("href") || "").match(/\/p\/(PAL-[0-9]{4,})/i);
+    if (match) {
+      window.pqiPostHogCapture("presentation_share_click", {
+        presentation_id: match[1].toUpperCase(),
+        source_path: location.pathname
+      });
+    }
+  });
+})(document, window);
