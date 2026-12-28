@@ -2012,3 +2012,12 @@ Copiar o texto abaixo em um novo chat:
 - Validação estrutural concluída: token, host, eventos, desligamento de Session Replay/heatmaps e carregamento na rota individual conferidos.
 - Deploy Cloudflare Pages confirmado com sucesso; preview: https://5e4290ee.pazqueilumina.pages.dev
 - Não foram incluídas credenciais secretas; somente o Project Token público foi usado no navegador.
+
+
+## 27/12/2026 — Diagnóstico de entrega do PostHog
+
+- Após o responsável testar o site e o PostHog continuar sem eventos, `js/posthog.js` recebeu carregamento resiliente: mantém o SDK oficial e envia `$pageview` por fallback somente se o SDK não confirmar carregamento em quatro segundos.
+- O fallback usa o mesmo Project Token público e o endpoint de captura do projeto; não coleta conteúdo de formulários, Session Replay ou heatmaps.
+- Evento `site_loaded` é enviado quando o SDK confirma carregamento, permitindo distinguir instalação funcional de bloqueio/caching.
+- Commit: `fa174545c384120593f279f63b3c0cf508a7d5ee`.
+- Deploy Cloudflare Pages confirmado com sucesso; preview: https://640ce601.pazqueilumina.pages.dev
