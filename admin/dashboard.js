@@ -434,7 +434,7 @@ function renderSubscriberSummary(data){
   :data?.message||'Não foi possível consultar os inscritos.';
  info.classList.toggle('warning',!ok);
 }
-const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+
 function subscriberReferenceMonth(){
  // Usa o seletor geral do Dashboard no modo mensal, sem duplicar controles.
  if(isMonth())return appliedYear+'-'+String(appliedMonth+1).padStart(2,'0');

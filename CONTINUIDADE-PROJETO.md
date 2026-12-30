@@ -2056,3 +2056,9 @@ Copiar o texto abaixo em um novo chat:
 - No ano de 2026, o quadro passa a mostrar os 12 registros sem duração identificados no período, mantendo separados os 2 eventos sem apresentação vinculada.
 - O link da pendência também transmite as datas do período ao Cadastro de Palestras, evitando que registros históricos fora do período sejam exibidos.
 - O commit anterior cb83313e55de46f10fe50dfc008d757081d84c58 foi corrigido nesta alteração.
+
+
+## 30/12/2026 — Correção do carregamento do Dashboard Administrativo
+
+- Removida uma declaração duplicada de `dateKey` que impedia a execução do JavaScript do Dashboard Administrativo.
+- O erro deixava todos os indicadores presos em “Carregando”; nenhum dado foi alterado.
