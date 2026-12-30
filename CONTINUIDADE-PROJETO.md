@@ -2040,3 +2040,11 @@ Copiar o texto abaixo em um novo chat:
 - Nenhum dado, vínculo ou situação de gravação foi alterado.
 - **Commits de código:** 3df089ae9ef32c770d31e861db5096b0cc323341 (regra de cálculo) e 1dfbc4b521fca4d9cff4f0e9e96cb02de277e5e3 (atualização do cache do JavaScript).
 - Deploy automático do Cloudflare Pages deve ser confirmado separadamente.
+
+
+## 30/12/2026 — Pendência de duração no Dashboard Administrativo
+
+- O quadro **Pendências** do Dashboard Administrativo passou a identificar apresentações ativas, realizadas e sem duração válida no padrão `HH:MM:SS`.
+- A pendência abre o Cadastro de Palestras já filtrado em **Sem duração**, preservando a distinção entre apresentações sem duração e eventos sem apresentação vinculada.
+- Arquivos alterados: `admin/dashboard.js`, `admin/palestras.html` e `admin/palestras.js`.
+- A alteração não preencheu nem alterou nenhuma duração; apenas tornou o problema visível para investigação.
