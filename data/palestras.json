@@ -2982,18 +2982,16 @@
       "situacaoGravacao": "gravada",
       "serie": "temas",
       "centroId": "grupo-espirita-fabiano",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0113.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "possui",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "youtubeId": "33ohR8OcX3w",
       "duracao": "01:00:29",
-      "publicacoes": {
-        "video": "2026-12-30T00:23:30.936Z"
-      }
+      "publicacoes": {"audio":"2026-12-30T00:26:25.852Z","video":"2026-12-30T00:23:30.936Z"}
     }
   ],
   "maiorIdPalestra": 113
