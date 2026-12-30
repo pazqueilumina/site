@@ -2021,3 +2021,12 @@ Copiar o texto abaixo em um novo chat:
 - Evento `site_loaded` é enviado quando o SDK confirma carregamento, permitindo distinguir instalação funcional de bloqueio/caching.
 - Commit: `fa174545c384120593f279f63b3c0cf508a7d5ee`.
 - Deploy Cloudflare Pages confirmado com sucesso; preview: https://640ce601.pazqueilumina.pages.dev
+
+
+## 30/12/2026 — Duração das duas primeiras apresentações
+
+- **Autorização:** André solicitou registrar 50 minutos para as duas primeiras apresentações da Agenda, mesmo sem gravação.
+- **Alteração:** `PAL-0084` (20/01/2026, Consolador — Comunidade Espírita Cristã) e `PAL-0085` (23/01/2026, Grupo Espírita Fonte Viva) receberam `duracao: "00:50:00"`.
+- Nenhum áudio, vídeo, PDF, vínculo, título, data ou outro registro foi alterado.
+- **Commit de dados:** `711b0e8eb6520672d096199722369bdb3670b4ab`.
+- Deploy automático do Cloudflare Pages deve ser confirmado separadamente.
