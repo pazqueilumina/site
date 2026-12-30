@@ -15,8 +15,9 @@ function integrarDuracoesAcervo(registros,publicados){
  });
 }
 const naoGravada=p=>p.situacaoGravacao==='nao-gravada';
-const tempoGravado=p=>naoGravada(p)?null:duration(p.duracao);
-const statusDuracao=p=>naoGravada(p)?'Não foi gravada':p.seconds!==null?hm(p.seconds):p.agendaOnly?'Sem vínculo com Acervo':PqiVideo.link(p)||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
+// A duração informada no cadastro é válida mesmo quando a apresentação não foi gravada.
+const tempoGravado=p=>duration(p.duracao);
+const statusDuracao=p=>p.seconds!==null?hm(p.seconds):naoGravada(p)?'Não foi gravada':p.agendaOnly?'Sem vínculo com Acervo':PqiVideo.link(p)||p.audio?'Duração não cadastrada':'Sem gravação cadastrada';
 const hm=seconds=>{if(seconds==null)return '—';const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+pad(m%60)+'min':nf(m)+'min';};
 const chartTime=seconds=>{const m=Math.round(seconds/60),h=Math.floor(m/60);return h?nf(h)+'h'+(m%60?pad(m%60):''):nf(m)+'min';};
 const agendaTime=hour=>{const m=/^(\d{2}):(\d{2})$/.exec(hour||'');return m?Number(m[1])+'h'+(m[2]==='00'?'':m[2]+'min'):hour;};
