@@ -2355,7 +2355,8 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo",
-      "situacaoGravacao": "nao-gravada"
+      "situacaoGravacao": "nao-gravada",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0087",
@@ -2379,7 +2380,8 @@
       "publicacoes": {
         "pdf": "2026-12-12T01:55:39.494Z"
       },
-      "situacaoGravacao": "nao-gravada"
+      "situacaoGravacao": "nao-gravada",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0088",
@@ -2403,7 +2405,8 @@
       "publicacoes": {
         "pdf": "2026-12-12T01:55:22.639Z"
       },
-      "situacaoGravacao": "nao-gravada"
+      "situacaoGravacao": "nao-gravada",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0089",
@@ -2424,7 +2427,8 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "existente",
-      "situacaoGravacao": "nao-gravada"
+      "situacaoGravacao": "nao-gravada",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0090",
@@ -2472,7 +2476,8 @@
       "statusAudio": "sem-fonte",
       "statusPdf": "existente",
       "titulo": "A Lei do Progresso",
-      "youtubeId": ""
+      "youtubeId": "",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0092",
@@ -2493,7 +2498,8 @@
       "apresentacaoOriginal": "",
       "statusAudio": "sem-fonte",
       "statusPdf": "sem-arquivo",
-      "situacaoGravacao": "nao-gravada"
+      "situacaoGravacao": "nao-gravada",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0093",
@@ -2565,7 +2571,8 @@
       "situacaoGravacao": "nao-gravada",
       "publicacoes": {
         "pdf": "2026-12-16T03:16:06.756Z"
-      }
+      },
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0096",
@@ -2715,7 +2722,8 @@
       "situacaoGravacao": "nao-gravada",
       "publicacoes": {
         "pdf": "2026-12-14T22:34:04.728Z"
-      }
+      },
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0102",
@@ -2865,7 +2873,8 @@
       "statusPdf": "existente",
       "publicacoes": {
         "pdf": "2026-12-16T18:15:02.616Z"
-      }
+      },
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0109",
@@ -2889,7 +2898,8 @@
       "youtubeId": "",
       "publicacoes": {
         "pdf": "2026-12-18T01:50:46.009Z"
-      }
+      },
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0110",

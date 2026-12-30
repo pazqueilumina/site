@@ -2080,3 +2080,10 @@ Copiar o texto abaixo em um novo chat:
 
 - Corrigida a navegação do quadro Pendências: ao clicar em “apresentações sem duração”, o Cadastro de Palestras agora inicializa o filtro “Sem duração” e aplica o período selecionado.
 - Antes, o parâmetro era enviado na URL, mas não estava incluído na lista de filtros aceitos pela página; por isso o cadastro abria em “Todas”.
+
+
+## 30/12/2026 — Duração das apresentações sem gravação
+
+- Preenchida a duração de 50 minutos nas 10 apresentações de 2026 que estavam sem duração e tinham `situacaoGravacao: nao-gravada`.
+- IDs alterados: PAL-0086, PAL-0087, PAL-0088, PAL-0089, PAL-0091, PAL-0092, PAL-0095, PAL-0101, PAL-0108, PAL-0109.
+- Nenhum vídeo, áudio, PDF, vínculo, título, data ou situação de gravação foi alterado.
