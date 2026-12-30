@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const nf=n=>Number(n).toLocaleString('pt-BR');
 const todayISO=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 const isoToDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?new Date(s+'T12:00:00'):null;
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const fmtDate=s=>{const d=isoToDate(s);return d?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'Data não informada';};
 const txt=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e;};
 const svg=(name)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+name);s.append(u);return s;};
@@ -372,11 +373,11 @@ function renderPending(palestras,agenda,emails,locais,acervo){
  if(palestras){
   const elegiveis=palestras.filter(p=>materialPodeSerPendente(p,agenda));const gravacoes=elegiveis.filter(p=>p.situacaoGravacao!=='nao-gravada');
   const missingAudio=gravacoes.filter(p=>!p.audio).length,missingVideo=gravacoes.filter(p=>!PqiVideo.link(p)).length;
-  const missingDuration=elegiveis.filter(p=>!/^\\d{2}:\\d{2}:\\d{2}$/.test(String(p.duracao||''))).length;
+  const missingDuration=elegiveis.filter(p=>inRange(p.data)&&!/^\d{2}:\d{2}:\d{2}$/.test(String(p.duracao||''))).length;
   const [, , , , pendentes, , naoInformados]=situacaoAcervo(elegiveis);
   if(naoInformados)rows.push([naoInformados+' '+(naoInformados===1?'palestra com material não informado':'palestras com material não informado'),'warn','/admin/palestras.html?filtro=materialNaoInformado&pendencia=1']);
   if(pendentes)rows.push([pendentes+' '+(pendentes===1?'palestra com PDF pendente':'palestras com PDF pendente'),'warn','/admin/palestras.html?filtro=pdfPendente&pendencia=1']);
-  if(missingDuration)rows.push([missingDuration+' '+(missingDuration===1?'apresentação sem duração':'apresentações sem duração'),'warn','/admin/palestras.html?filtro=semDuracao&ativas=1&pendencia=1']);
+  if(missingDuration)rows.push([missingDuration+' '+(missingDuration===1?'apresentação sem duração':'apresentações sem duração'),'warn','/admin/palestras.html?filtro=semDuracao&ativas=1&pendencia=1&inicio='+dateKey(rangeStart())+'&fim='+dateKey(rangeEnd())]);
   if(missingAudio)rows.push([missingAudio+' '+(missingAudio===1?'apresentação sem MP3':'apresentações sem MP3'),'warn','/admin/palestras.html?filtro=semAudio&ativas=1&pendencia=1']);
   if(missingVideo)rows.push([missingVideo+' '+(missingVideo===1?'apresentação sem vídeo':'apresentações sem vídeo'),'warn','/admin/palestras.html?filtro=semVideo&ativas=1&pendencia=1']);
  }else rows.push(['Acervo indisponível no momento','warn','/admin/palestras.html']);

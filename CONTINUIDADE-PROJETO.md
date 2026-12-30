@@ -2048,3 +2048,11 @@ Copiar o texto abaixo em um novo chat:
 - A pendência abre o Cadastro de Palestras já filtrado em **Sem duração**, preservando a distinção entre apresentações sem duração e eventos sem apresentação vinculada.
 - Arquivos alterados: `admin/dashboard.js`, `admin/palestras.html` e `admin/palestras.js`.
 - A alteração não preencheu nem alterou nenhuma duração; apenas tornou o problema visível para investigação.
+
+
+## 30/12/2026 — Correção do período da pendência de duração
+
+- Corrigida a contagem do Dashboard Administrativo: a pendência de duração agora respeita o período selecionado no dashboard, em vez de contar todo o histórico do acervo.
+- No ano de 2026, o quadro passa a mostrar os 12 registros sem duração identificados no período, mantendo separados os 2 eventos sem apresentação vinculada.
+- O link da pendência também transmite as datas do período ao Cadastro de Palestras, evitando que registros históricos fora do período sejam exibidos.
+- O commit anterior cb83313e55de46f10fe50dfc008d757081d84c58 foi corrigido nesta alteração.
