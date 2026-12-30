@@ -2038,5 +2038,5 @@ Copiar o texto abaixo em um novo chat:
 - **Correção:** admin/palestrante.js passa a considerar duracao válida para o tempo total, duração média e gráfico “Tempo de palestras”, independentemente da situação de gravação. A situação “Não foi gravada” continua preservada como informação do acervo quando não há duração.
 - **Resultado esperado:** as apresentações PAL-0084 e PAL-0085, com 50 minutos cada, passam a totalizar 1h40min e média de 50min no período correspondente.
 - Nenhum dado, vínculo ou situação de gravação foi alterado.
-- **Commit de código:** 3df089ae9ef32c770d31e861db5096b0cc323341.
+- **Commits de código:** 3df089ae9ef32c770d31e861db5096b0cc323341 (regra de cálculo) e 1dfbc4b521fca4d9cff4f0e9e96cb02de277e5e3 (atualização do cache do JavaScript).
 - Deploy automático do Cloudflare Pages deve ser confirmado separadamente.
