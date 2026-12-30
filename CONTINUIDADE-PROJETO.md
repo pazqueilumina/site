@@ -2062,3 +2062,10 @@ Copiar o texto abaixo em um novo chat:
 
 - Removida uma declaração duplicada de `dateKey` que impedia a execução do JavaScript do Dashboard Administrativo.
 - O erro deixava todos os indicadores presos em “Carregando”; nenhum dado foi alterado.
+
+
+## 30/12/2026 — Pendência de duração independente do vínculo de Agenda
+
+- A contagem de apresentações sem duração passou a usar diretamente as apresentações ativas do acervo dentro do período selecionado.
+- Essa pendência não depende da validação do vínculo com a Agenda; problemas de vínculo continuam sendo exibidos separadamente.
+- O filtro Sem duração também não exige vínculo válido com a Agenda, permitindo localizar todos os registros do período.
