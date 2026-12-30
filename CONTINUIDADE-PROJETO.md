@@ -2069,3 +2069,8 @@ Copiar o texto abaixo em um novo chat:
 - A contagem de apresentações sem duração passou a usar diretamente as apresentações ativas do acervo dentro do período selecionado.
 - Essa pendência não depende da validação do vínculo com a Agenda; problemas de vínculo continuam sendo exibidos separadamente.
 - O filtro Sem duração também não exige vínculo válido com a Agenda, permitindo localizar todos os registros do período.
+
+
+## 30/12/2026 — Atualização do cache do Dashboard Administrativo
+
+- Atualizado o identificador de cache de `admin/dashboard.js` para garantir que o navegador carregue a correção que conta as 12 apresentações sem duração, em vez da versão antiga que mostrava 3.
