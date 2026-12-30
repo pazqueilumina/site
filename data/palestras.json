@@ -2969,7 +2969,32 @@
         "audio": "2026-12-26T02:43:52.280Z"
       },
       "duracao": "00:37:48"
+    },
+    {
+      "pid": "PAL-0113",
+      "titulo": "Ano Novo, Vida Nova: O que Precisamos Transformar em Nós?",
+      "ativo": true,
+      "eventoId": "evt-0025",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-28",
+      "dataAproximada": false,
+      "situacaoGravacao": "gravada",
+      "serie": "temas",
+      "centroId": "grupo-espirita-fabiano",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "youtubeId": "33ohR8OcX3w",
+      "duracao": "01:00:29",
+      "publicacoes": {
+        "video": "2026-12-30T00:23:30.936Z"
+      }
     }
   ],
-  "maiorIdPalestra": 112
+  "maiorIdPalestra": 113
 }
