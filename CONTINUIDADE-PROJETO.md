@@ -2074,3 +2074,9 @@ Copiar o texto abaixo em um novo chat:
 ## 30/12/2026 — Atualização do cache do Dashboard Administrativo
 
 - Atualizado o identificador de cache de `admin/dashboard.js` para garantir que o navegador carregue a correção que conta as 12 apresentações sem duração, em vez da versão antiga que mostrava 3.
+
+
+## 30/12/2026 — Filtro dos registros sem duração
+
+- Corrigida a navegação do quadro Pendências: ao clicar em “apresentações sem duração”, o Cadastro de Palestras agora inicializa o filtro “Sem duração” e aplica o período selecionado.
+- Antes, o parâmetro era enviado na URL, mas não estava incluído na lista de filtros aceitos pela página; por isso o cadastro abria em “Todas”.
