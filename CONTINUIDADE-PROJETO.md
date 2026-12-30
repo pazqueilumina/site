@@ -2030,3 +2030,13 @@ Copiar o texto abaixo em um novo chat:
 - Nenhum áudio, vídeo, PDF, vínculo, título, data ou outro registro foi alterado.
 - **Commit de dados:** `711b0e8eb6520672d096199722369bdb3670b4ab`.
 - Deploy automático do Cloudflare Pages deve ser confirmado separadamente.
+
+
+## 30/12/2026 — Dashboard: duração registrada sem gravação
+
+- **Problema:** o Dashboard do Palestrante descartava a duração sempre que situacaoGravacao era nao-gravada, mesmo quando havia uma duração manualmente registrada no acervo.
+- **Correção:** admin/palestrante.js passa a considerar duracao válida para o tempo total, duração média e gráfico “Tempo de palestras”, independentemente da situação de gravação. A situação “Não foi gravada” continua preservada como informação do acervo quando não há duração.
+- **Resultado esperado:** as apresentações PAL-0084 e PAL-0085, com 50 minutos cada, passam a totalizar 1h40min e média de 50min no período correspondente.
+- Nenhum dado, vínculo ou situação de gravação foi alterado.
+- **Commit de código:** 3df089ae9ef32c770d31e861db5096b0cc323341.
+- Deploy automático do Cloudflare Pages deve ser confirmado separadamente.
