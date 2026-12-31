@@ -1083,6 +1083,7 @@ function renderAnnualInsights(items,media){
   const kmText=measured.length?km.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km':'— km';
   summary.append(metric('Atividades realizadas',nf(items.length),centerCount+' Centros Espíritas'),metric('Tempo de palestras',total(media),'Duração média de '+avg),metric('Quilometragem presencial',kmText,nf(measured.length)+' viagens · ida e volta','is-distance'));
   retroHost.append(summary);
+  const retroTitle=$('speakerRetroSection').querySelector('.speaker-retro-widget h2 span');if(retroTitle)retroTitle.textContent=applied.year+', em perspectiva';
   const chartPanel=el('section',null,'speaker-retro-panel speaker-retro-activity');
   chartPanel.append(el('h3','O ritmo do ano'),el('p','Atividades realizadas em cada mês'));
   const chart=el('div',null,'speaker-retro-chart');
@@ -1093,17 +1094,21 @@ function renderAnnualInsights(items,media){
   const lower=el('div',null,'speaker-retro-bottom');
   const formatPanel=el('section',null,'speaker-retro-panel speaker-retro-formats');formatPanel.append(el('h3','Onde estivemos'));
   const physical=items.filter(p=>modalidadeApresentacao(p)==='presencial').length,online=data.online;
-  formatPanel.append(el('div',null,'speaker-retro-format-line'));
-  const formatRows=formatPanel.lastChild;
-  formatRows.append(el('span','Presenciais'),el('strong',nf(physical)));formatRows.append(el('span','On-line'),el('strong',nf(online)));
+  const formatBody=el('div',null,'speaker-retro-format-body');
+  const formatDonut=el('div',null,'speaker-retro-donut');formatDonut.setAttribute('aria-hidden','true');
+  const totalFormat=physical+online,physicalPct=totalFormat?100*physical/totalFormat:0;
+  formatDonut.style.background='conic-gradient(#3679d2 0 '+physicalPct+'%, #8b6ad5 '+physicalPct+'% 100%)';formatDonut.append(el('span'));
+  const formatRows=el('div',null,'speaker-retro-format-rows');
+  for(const [label,count] of [['Presenciais',physical],['On-line',online]]){const row=el('div',null,'speaker-retro-format-line');row.append(el('span',label),el('strong',nf(count)));formatRows.append(row);}
+  formatBody.append(formatDonut,formatRows);formatPanel.append(formatBody);
   const topicPanel=el('section',null,'speaker-retro-panel speaker-retro-topics');topicPanel.append(el('h3','Temas que marcaram o ano'));
   const topicCounts=new Map();for(const p of items){const name=topicNames[p.serie]||p.serie||'Tema não informado';topicCounts.set(name,(topicCounts.get(name)||0)+1);}
   const topics=[...topicCounts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR')).slice(0,3),topicMax=Math.max(1,...topics.map(x=>x[1]));
-  for(const [name,count] of topics){const row=el('div',null,'speaker-retro-topic');row.append(el('span',name));const track=el('div',null,'speaker-retro-topic-track'),fill=el('span');fill.style.width=(100*count/topicMax)+'%';track.append(fill);row.append(track,el('strong',nf(count)));topicPanel.append(row);}
+  for(const [index,[name,count]] of topics.entries()){const row=el('div',null,'speaker-retro-topic');row.append(el('span',name));const track=el('div',null,'speaker-retro-topic-track'),fill=el('span');fill.style.width=(100*count/topicMax)+'%';fill.style.backgroundColor=['#2e9b72','#d49742','#4f91a5'][index%3];track.append(fill);row.append(track,el('strong',nf(count)));topicPanel.append(row);}
   const shortsList=Array.isArray(shorts)?shorts:[];
   const shortPanel=el('section',null,'speaker-retro-panel speaker-retro-shorts-panel');
   shortPanel.append(el('h3','Shorts'));
-  if(applied.year===2026){const active=shortsList.filter(s=>s&&s.ativo!==false).length;shortPanel.append(el('strong',nf(active)));}
+  if(applied.year===2026){const active=shortsList.filter(s=>s&&s.ativo!==false).length;shortPanel.append(el('strong',nf(active)),el('small','considerados em 2026'));}
   middle.append(chartPanel,formatPanel);lower.append(topicPanel,shortPanel);retroHost.append(middle,lower);
   return;
  }

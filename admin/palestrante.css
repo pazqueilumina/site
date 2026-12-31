@@ -480,3 +480,12 @@ body.speaker-retrospective #dashMainContent>.speaker-row:not(#speakerRetroSectio
 .speaker-retro-shorts-panel{background:#f4f7fc;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .speaker-retro-shorts-panel>strong{margin-top:18px;color:#6443af;font-size:clamp(30px,4vw,44px);font-variant-numeric:tabular-nums}
 @media(max-width:850px){.speaker-retro-middle,.speaker-retro-bottom{grid-template-columns:1fr}}
+
+
+/* Rosca, rótulo de Shorts e acabamento da composição retrospectiva. */
+.speaker-retro-format-body{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:18px;margin-top:22px}
+.speaker-retro-donut{width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.speaker-retro-donut>span{width:66px;aspect-ratio:1;border-radius:50%;background:#fff}
+.speaker-retro-format-rows{min-width:0}
+.speaker-retro-shorts-panel>small{margin-top:4px;color:#687995;font-size:12px}
+@media(max-width:520px){.speaker-retro-format-body{grid-template-columns:84px minmax(0,1fr);gap:12px}.speaker-retro-donut{width:82px}.speaker-retro-donut>span{width:50px}}
