@@ -375,7 +375,8 @@ const DADOS = {
       "horario": "17:00",
       "titulo": "O Fenômeno da Morte",
       "local": "Lar Paulo de Tarso",
-      "endereco": "Rua Souza Lima, 433, Copacabana, Rio de Janeiro"
+      "endereco": "Rua Souza Lima, 433, Copacabana, Rio de Janeiro",
+      "localId": "lar-paulo-de-tarso"
     },
     {
       "id": "evt-0008",

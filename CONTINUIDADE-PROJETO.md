@@ -2102,3 +2102,10 @@ Copiar o texto abaixo em um novo chat:
 - PAL-0103 (O Fenômeno da Morte, 04/11) e PAL-0114 (O Verdadeiro Sentido do Natal, 19/12) receberam `duracao: "00:50:00"`.
 - A atividade O Cristo que precisamos descobrir (16/12, Lar Paulo de Tarso) estava apenas na Agenda, evento `evt-6e9557ee-e448-48f4-b63d-d70f1924d25a`. Criado PAL-0115 com vínculo confirmado e duração de 50 minutos. Adotado o tema padrão Reflexões; gravação e material permanecem não informados, sem inventar vínculos de mídia.
 - Simulação da consolidação real: 114 atividades, 114 durações, 95h45min; nenhuma duplicação. Apenas os dois campos de duração, o novo registro e o contador de ID foram modificados no acervo. Validação isolada dos três registros aprovada; na execução local do validador completo houve a mesma rejeição de vídeo PAL-0096 antes e depois, não relacionada a esta alteração. Não foi alterado nenhum vídeo ou PDF existente. Deploy deve ser confirmado separadamente.
+
+
+## 31/12/2026 — Vínculo do Lar Paulo de Tarso
+
+- PAL-0103 (O Fenômeno da Morte, 04/11/2026, 17h) já estava vinculada à Agenda evt-0007, cujo nome e endereço estavam corretos. Faltava o identificador do local tanto no evento quanto na palestra. Confirmado o cadastro existente `lar-paulo-de-tarso` em data/locais.json.
+- Preenchidos somente `localId` no evento e `centroId` no acervo. Nenhum novo local, evento ou palestra criado. Mantidos título, data, horário, duração de 50 minutos, gravação e PDF.
+- Simulação do Dashboard do Palestrante de 2026: 114 atividades, 37 com centro presencial identificado, zero atividades sem centro informado pela regra do destaque. Deploy deve ser confirmado separadamente.
