@@ -2147,3 +2147,10 @@ Copiar o texto abaixo em um novo chat:
 - Resumo em três colunas: atividades + Centros Espíritas distintos, duração total + média, quilometragem presencial + viagens. Inclui gráfico mensal com rótulos, modalidades presenciais/on-line, três temas principais e uma faixa compacta com contagem de Shorts ativos em 2026.
 - Quilometragem usa o cálculo já existente do Dashboard, com rotas de ida e volta. Shorts vêm de `data/shorts.json`; não é exibida duração de Shorts.
 - Commit: `42dab6b4ff8edfe87fa0643b847f8bb5cb2b431d`. Deploy Cloudflare Pages produção confirmado como success (deploy `3a00cf24-719a-48dd-b767-2d9015be7551`). Nenhum teste automatizado executado nesta alteração.
+
+
+## 31/12/2026 — Ajuste pós-verificação da Retrospectiva
+
+- Conferência visual revelou que os blocos do dashboard anual antigo continuavam visíveis no modo Retrospectiva; passaram a ser ocultados somente nesse modo. Mensal e Ano inteiro permanecem intactos.
+- O total de quilometragem da Retrospectiva agora acompanha a atualização assíncrona das rotas já usadas pelo indicador existente. Cache de JS/CSS incrementado para garantir recarga.
+- Correção publicada no commit `23bcb48ab9f913358983f5001554eee896940ccd`; atualização de cache no commit `73b420eeec1b0fc6187f6311e27d17dffb88d459`. Deploy do segundo commit confirmado em produção como sucesso.
