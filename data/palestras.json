@@ -2772,7 +2772,8 @@
       "statusAudio": "sem-fonte",
       "statusPdf": "existente",
       "titulo": "O Fenômeno da Morte",
-      "youtubeId": ""
+      "youtubeId": "",
+      "situacaoGravacao": "nao-gravada"
     },
     {
       "pid": "PAL-0105",
@@ -2997,9 +2998,9 @@
       "pid": "PAL-0113",
       "plataformaOnline": "",
       "publicacoes": {
+        "video": "2026-12-30T00:23:30.936Z",
         "audio": "2026-12-30T00:26:25.852Z",
-        "pdf": "2026-12-31T19:28:37.830Z",
-        "video": "2026-12-30T00:23:30.936Z"
+        "pdf": "2026-12-31T19:28:37.830Z"
       },
       "serie": "temas",
       "situacaoAgenda": "vinculada",
