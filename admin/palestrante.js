@@ -1088,8 +1088,9 @@ function renderAnnualInsights(items,media){
   const chart=el('div',null,'speaker-retro-chart');
   const max=Math.max(1,...data.months.map(m=>m.count));
   for(const m of data.months){const col=el('div',null,'speaker-retro-month-bar'+(m.count===max&&m.count?' is-peak':''));const value=el('strong',nf(m.count));const track=el('div',null,'speaker-retro-track');const fill=el('span',null,'speaker-retro-fill');fill.style.height=(m.count?Math.max(5,100*m.count/max):0)+'%';track.append(fill);col.append(value,track,el('small',speakerMonths[m.month].slice(0,3)));chart.append(col);}
-  chartPanel.append(chart);retroHost.append(chartPanel);
-  const lower=el('div',null,'speaker-retro-lower');
+  chartPanel.append(chart);
+  const middle=el('div',null,'speaker-retro-middle');
+  const lower=el('div',null,'speaker-retro-bottom');
   const formatPanel=el('section',null,'speaker-retro-panel speaker-retro-formats');formatPanel.append(el('h3','Onde estivemos'));
   const physical=items.filter(p=>modalidadeApresentacao(p)==='presencial').length,online=data.online;
   formatPanel.append(el('div',null,'speaker-retro-format-line'));
@@ -1100,8 +1101,10 @@ function renderAnnualInsights(items,media){
   const topics=[...topicCounts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR')).slice(0,3),topicMax=Math.max(1,...topics.map(x=>x[1]));
   for(const [name,count] of topics){const row=el('div',null,'speaker-retro-topic');row.append(el('span',name));const track=el('div',null,'speaker-retro-topic-track'),fill=el('span');fill.style.width=(100*count/topicMax)+'%';track.append(fill);row.append(track,el('strong',nf(count)));topicPanel.append(row);}
   const shortsList=Array.isArray(shorts)?shorts:[];
-  if(applied.year===2026){const active=shortsList.filter(s=>s&&s.ativo!==false).length;const strip=el('p',null,'speaker-retro-shorts');strip.append(el('strong',nf(active)),el('span','Shorts'));topicPanel.append(strip);}
-  lower.append(formatPanel,topicPanel);retroHost.append(lower);
+  const shortPanel=el('section',null,'speaker-retro-panel speaker-retro-shorts-panel');
+  shortPanel.append(el('h3','Shorts'));
+  if(applied.year===2026){const active=shortsList.filter(s=>s&&s.ativo!==false).length;shortPanel.append(el('strong',nf(active)));}
+  middle.append(chartPanel,formatPanel);lower.append(topicPanel,shortPanel);retroHost.append(middle,lower);
   return;
  }
  const record=data.months.filter(m=>m.seconds===data.maxHours&&m.seconds>0);
