@@ -2139,3 +2139,11 @@ Copiar o texto abaixo em um novo chat:
 - Em validação local do catálogo, a mesma rejeição de vídeo PAL-0096 ocorreu antes/depois do preenchimento de durações; investigar somente se solicitado ou se comprovadamente bloquear uma operação. Não remover ou substituir vídeo automaticamente. Conferir o contexto real do validador antes de concluir que há erro de produção.
 - Demais ideias e tarefas históricas: revisar a seção de pendências gerais à luz do HEAD e das decisões posteriores; não reintroduzir tarefas canceladas/concluídas. Pendências antigas de design, mapa, impressão, e-mails e estatísticas não autorizaram novas ações. Rotinas existentes de auditoria/backup preservadas.
 - Este fechamento não autoriza alteração funcional, nova compilação, deploy, remoção de dados nem mudança de credenciais. Próximo chat: ler ambos os documentos integralmente por blocos, conferir os HEADs e deploy e aguardar próximo pedido de André.
+
+
+## 31/12/2026 — Retrospectiva própria no Dashboard do Palestrante
+
+- Refatorado exclusivamente o modo Retrospectiva em `admin/palestrante.js` e `admin/palestrante.css`; `admin/palestrante.html` recebeu atualização de cache. Mensal e Ano inteiro preservados.
+- Resumo em três colunas: atividades + Centros Espíritas distintos, duração total + média, quilometragem presencial + viagens. Inclui gráfico mensal com rótulos, modalidades presenciais/on-line, três temas principais e uma faixa compacta com contagem de Shorts ativos em 2026.
+- Quilometragem usa o cálculo já existente do Dashboard, com rotas de ida e volta. Shorts vêm de `data/shorts.json`; não é exibida duração de Shorts.
+- Commit: `42dab6b4ff8edfe87fa0643b847f8bb5cb2b431d`. Deploy Cloudflare Pages produção confirmado como success (deploy `3a00cf24-719a-48dd-b767-2d9015be7551`). Nenhum teste automatizado executado nesta alteração.
