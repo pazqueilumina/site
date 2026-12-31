@@ -644,7 +644,7 @@ const DADOS = {
       "id": "evt-10013248",
       "data": "2027-02-27",
       "horario": "20:00",
-      "titulo": "Tema a definir",
+      "titulo": "O Livro dos Espíritos",
       "local": "Consolador - Comunidade Espírita Cristã",
       "localId": "consolador-comunidade-espirita-crista"
     },
