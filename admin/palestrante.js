@@ -29,7 +29,7 @@ const topicNames={'doutrina':'Doutrina e História','temas':'Reflexões','ultimo
 function tituloFraseApresentacao(titulo) {
   return formatarTituloSite(titulo);
 }
-let records=[],materials=[],agendaEvents=[],places=new Map(),placeDetails=new Map(),error=null,range={kind:'month'},applied={month:new Date().getMonth(),year:new Date().getFullYear(),start:'',end:''};
+let records=[],materials=[],agendaEvents=[],shorts=[],places=new Map(),placeDetails=new Map(),error=null,range={kind:'month'},applied={month:new Date().getMonth(),year:new Date().getFullYear(),start:'',end:''};
 const today=()=>{const d=new Date();d.setHours(23,59,59,999);return d;};
 const midnight=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 function boundaries(){
@@ -599,6 +599,7 @@ function renderJourneys(){
  const longest=[...measured].sort((a,b)=>b.km-a.km)[0];
  set('journeyTotal',measured.length?kmText(totalKm):'— km');
  set('journeyCount',nf(trips.length));
+ if(document.body.classList.contains('speaker-retrospective')){const box=document.querySelector('.speaker-retro-distance');if(box){box.querySelector('strong').textContent=measured.length?kmText(totalKm):'— km';box.querySelector('small').textContent=nf(measured.length)+' viagens · ida e volta';}}
  set('journeyAverage',measured.length?kmText(totalKm/measured.length):'— km');
  set('journeyMax',longest?kmText(longest.km):'— km');
  set('journeyMaxPlace',longest?longest.venue.nome:'Destino');
@@ -1073,6 +1074,36 @@ function renderAnnualInsights(items,media){
  $('speakerRetroSection').hidden=!retro;
  if(!yearMode)return;
  const data=annualOverview(items,media),host=clear('speakerInsightsContent'),retroHost=clear('speakerRetroContent');
+ if(retro){
+  const summary=el('div',null,'speaker-retro-summary');
+  const metric=(label,value,detail,cls='')=>{const card=el('section',null,'speaker-retro-stat '+cls);card.append(el('span',label),el('strong',value),el('small',detail));return card;};
+  const centerCount=$('kCentros')?.textContent||'—';
+  const known=knownSeconds(media),avg=known.length?hm(seconds(media)/known.length):'—';
+  const journeys=journeyTrips(),measured=journeys.trips.filter(t=>t.km!==null),km=measured.reduce((sum,t)=>sum+t.km,0);
+  const kmText=measured.length?km.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km':'— km';
+  summary.append(metric('Atividades realizadas',nf(items.length),centerCount+' Centros Espíritas'),metric('Tempo de palestras',total(media),'Duração média de '+avg),metric('Quilometragem presencial',kmText,nf(measured.length)+' viagens · ida e volta','is-distance'));
+  retroHost.append(summary);
+  const chartPanel=el('section',null,'speaker-retro-panel speaker-retro-activity');
+  chartPanel.append(el('h3','O ritmo do ano'),el('p','Atividades realizadas em cada mês'));
+  const chart=el('div',null,'speaker-retro-chart');
+  const max=Math.max(1,...data.months.map(m=>m.count));
+  for(const m of data.months){const col=el('div',null,'speaker-retro-month-bar'+(m.count===max&&m.count?' is-peak':''));const value=el('strong',nf(m.count));const track=el('div',null,'speaker-retro-track');const fill=el('span',null,'speaker-retro-fill');fill.style.height=(m.count?Math.max(5,100*m.count/max):0)+'%';track.append(fill);col.append(value,track,el('small',speakerMonths[m.month].slice(0,3)));chart.append(col);}
+  chartPanel.append(chart);retroHost.append(chartPanel);
+  const lower=el('div',null,'speaker-retro-lower');
+  const formatPanel=el('section',null,'speaker-retro-panel speaker-retro-formats');formatPanel.append(el('h3','Onde estivemos'));
+  const physical=items.filter(p=>modalidadeApresentacao(p)==='presencial').length,online=data.online;
+  formatPanel.append(el('div',null,'speaker-retro-format-line'));
+  const formatRows=formatPanel.lastChild;
+  formatRows.append(el('span','Presenciais'),el('strong',nf(physical)));formatRows.append(el('span','On-line'),el('strong',nf(online)));
+  const topicPanel=el('section',null,'speaker-retro-panel speaker-retro-topics');topicPanel.append(el('h3','Temas que marcaram o ano'));
+  const topicCounts=new Map();for(const p of items){const name=topicNames[p.serie]||p.serie||'Tema não informado';topicCounts.set(name,(topicCounts.get(name)||0)+1);}
+  const topics=[...topicCounts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR')).slice(0,3),topicMax=Math.max(1,...topics.map(x=>x[1]));
+  for(const [name,count] of topics){const row=el('div',null,'speaker-retro-topic');row.append(el('span',name));const track=el('div',null,'speaker-retro-topic-track'),fill=el('span');fill.style.width=(100*count/topicMax)+'%';track.append(fill);row.append(track,el('strong',nf(count)));topicPanel.append(row);}
+  const shortsList=Array.isArray(shorts)?shorts:[];
+  if(applied.year===2026){const active=shortsList.filter(s=>s&&s.ativo!==false).length;const strip=el('p',null,'speaker-retro-shorts');strip.append(el('strong',nf(active)),el('span','Shorts'));topicPanel.append(strip);}
+  lower.append(formatPanel,topicPanel);retroHost.append(lower);
+  return;
+ }
  const record=data.months.filter(m=>m.seconds===data.maxHours&&m.seconds>0);
  const makeMetric=(label,value,detail,extra='')=>{const box=el('div',null,'speaker-insight-metric '+extra);box.append(el('span',label),el('strong',value),el('small',detail));return box;};
  const names=arr=>arr.map(m=>speakerMonths[m.month]).join(', ');
@@ -1082,23 +1113,18 @@ function renderAnnualInsights(items,media){
  grid.append(makeMetric('Mês menos ativo',data.bottom.length?nf(data.bottom[0].count):'—',data.bottom.length?names(data.bottom)+' · meses com atividades':'Sem atividades'));
  host.append(grid);
  const zero=data.months.filter(m=>m.count===0);if(zero.length)host.append(el('p','Sem atividades registradas: '+names(zero)+'.','speaker-insight-note'));
- const online=el('div',null,'speaker-online-summary');online.append(el('h3','Participações on-line · '+nf(data.online)+' no total'));
+ const onlineBox=el('div',null,'speaker-online-summary');onlineBox.append(el('h3','Participações on-line · '+nf(data.online)+' no total'));
  const rows=el('div',null,'speaker-online-bars');
- for(const [name,count] of [...data.channels.entries()].sort((a,b)=>b[1]-a[1])){
-  const row=el('div',null,'speaker-online-row');row.append(el('span',name),el('div',null,'speaker-online-track'),el('strong',nf(count)));
-  const bar=el('span',null,'speaker-online-fill');bar.style.width=(data.online?100*count/data.online:0)+'%';row.children[1].append(bar);rows.append(row);
- }
- if(!data.online)rows.append(el('p','Nenhuma participação on-line no ano.'));
- online.append(rows);host.append(online);
+ for(const [name,count] of [...data.channels.entries()].sort((a,b)=>b[1]-a[1])){const row=el('div',null,'speaker-online-row');row.append(el('span',name),el('div',null,'speaker-online-track'),el('strong',nf(count)));const bar=el('span',null,'speaker-online-fill');bar.style.width=(data.online?100*count/data.online:0)+'%';row.children[1].append(bar);rows.append(row);}
+ if(!data.online)rows.append(el('p','Nenhuma participação on-line no ano.'));onlineBox.append(rows);host.append(onlineBox);
  const headline=el('div',null,'speaker-retro-headline');
  headline.append(makeMetric('Atividades em '+applied.year,nf(items.length),'Total consolidado'),makeMetric('Horas registradas',total(media),nf(knownSeconds(media).length)+' durações'),makeMetric('Recorde de horas',data.maxHours?hm(data.maxHours):'—',record.length?names(record):'Sem dados'));
- retroHost.append(headline);
- const heading=el('h3','Os doze meses de '+applied.year);retroHost.append(heading);
+ retroHost.append(headline,el('h3','Os doze meses de '+applied.year));
  const months=el('div',null,'speaker-retro-months');
  for(const m of data.months){const card=el('div',null,'speaker-retro-month'+(m.count===data.maxCount&&m.count?' is-peak':''));card.append(el('span',speakerMonths[m.month].slice(0,3)),el('strong',nf(m.count)),el('small',m.seconds?hm(m.seconds):'Sem duração'));months.append(card);}
  retroHost.append(months);
- const summary=el('p','Maior atividade: '+(data.top.length?names(data.top)+' ('+nf(data.maxCount)+')':'sem registros')+' · Menor atividade com registros: '+(data.bottom.length?names(data.bottom)+' ('+nf(data.bottom[0].count)+')':'sem registros')+'.','speaker-insight-note');retroHost.append(summary);
- const retroOnline=online.cloneNode(true);retroHost.append(retroOnline);
+ const summaryText=el('p','Maior atividade: '+(data.top.length?names(data.top)+' ('+nf(data.maxCount)+')':'sem registros')+' · Menor atividade com registros: '+(data.bottom.length?names(data.bottom)+' ('+nf(data.bottom[0].count)+')':'sem registros')+'.','speaker-insight-note');retroHost.append(summaryText);
+ const retroOnline=onlineBox.cloneNode(true);retroHost.append(retroOnline);
 }
 function restaurarPainelAnual(){
  const host=$('speakerInsightsContent'),modal=$('modalidades'),centres=$('speakerCentresRow'),retro=$('speakerRetroSection'),main=$('dashMainContent');
@@ -1155,6 +1181,7 @@ async function load(){
   places=new Map(l.locais.map(x=>[x.id,x.nome]));
   placeDetails=new Map(l.locais.map(x=>[x.id,x]));
   agendaEvents=a.agenda.filter(x=>date(x.data)&&x.horario&&x.titulo&&x.local).sort((x,y)=>x.data.localeCompare(y.data)||x.horario.localeCompare(y.horario));
+  shorts=await fetch('/data/shorts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>Array.isArray(d?.shorts)?d.shorts:[]).catch(()=>[]);
   const merged=consolidarAtividades(acervo,agendaEvents,journeyBrazilNow());
   records=merged.records;materials=merged.materials;
   // Preservar os tiles já carregados; coordenadas antigas são revalidadas pelo cadastro.

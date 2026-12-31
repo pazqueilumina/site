@@ -429,3 +429,36 @@ body.speaker-year-view .speaker-donut-summary-stat{padding:12px 14px;border:1px 
 @media(max-width:850px){
  body.speaker-year-view .speaker-donut-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
+
+/* Retrospectiva anual: síntese própria, com a paleta azul e roxa do Dashboard. */
+body.speaker-retrospective #speakerCompareRow{display:none!important}
+.speaker-retro-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 0 20px;border:1px solid #dce5f4;border-radius:12px;background:#fff;overflow:hidden}
+.speaker-retro-stat{display:flex;min-width:0;flex-direction:column;gap:8px;padding:22px 24px;border-right:1px solid #e2e8f1;color:#244165}
+.speaker-retro-stat:last-child{border-right:0}
+.speaker-retro-stat>span{font-size:12px;font-weight:700;color:#526781}
+.speaker-retro-stat>strong{font-size:clamp(25px,3vw,40px);line-height:1.12;color:#102f5d;font-variant-numeric:tabular-nums;white-space:nowrap}
+.speaker-retro-stat>small{font-size:12px;color:#687995}
+.speaker-retro-stat.is-distance>strong{color:#6443af}
+.speaker-retro-panel{min-width:0;padding:18px 20px;border:1px solid #dce5f4;border-radius:12px;background:#fff}
+.speaker-retro-panel h3{margin:0 0 5px;color:#173f77;font-size:18px}
+.speaker-retro-panel>p{margin:0;color:#687995;font-size:12px}
+.speaker-retro-chart{height:190px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:clamp(5px,1.25vw,16px);margin:20px 4px 0}
+.speaker-retro-month-bar{height:100%;min-width:0;display:grid;grid-template-rows:18px minmax(50px,1fr) 18px;justify-items:center;align-items:end;gap:5px}
+.speaker-retro-month-bar>strong{align-self:end;color:#526781;font-size:11px;font-variant-numeric:tabular-nums}
+.speaker-retro-track{height:100%;width:min(100%,34px);display:flex;align-items:end;overflow:hidden;border-radius:6px 6px 3px 3px;background:#edf2f9}
+.speaker-retro-fill{display:block;width:100%;min-height:0;border-radius:6px 6px 3px 3px;background:#8b6ad5}
+.speaker-retro-month-bar.is-peak .speaker-retro-fill{background:#3679d2}
+.speaker-retro-month-bar>small{align-self:start;color:#687995;font-size:10px;text-transform:uppercase}
+.speaker-retro-lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.speaker-retro-format-line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-top:12px}
+.speaker-retro-format-line>span{padding:10px 12px;border-radius:8px;background:#f2f5fb;color:#526781;font-size:13px}
+.speaker-retro-format-line>strong{color:#173f77;font-size:16px;font-variant-numeric:tabular-nums}
+.speaker-retro-topic{display:grid;grid-template-columns:minmax(100px,150px) minmax(60px,1fr) 30px;gap:10px;align-items:center;margin-top:16px;color:#526781;font-size:12px}
+.speaker-retro-topic-track{height:9px;overflow:hidden;border-radius:9px;background:#eaf0f8}
+.speaker-retro-topic-track>span{display:block;height:100%;border-radius:9px;background:#327cdb}
+.speaker-retro-topic:nth-of-type(3) .speaker-retro-topic-track>span{background:#8b6ad5}
+.speaker-retro-topic>strong{text-align:right;color:#244165;font-variant-numeric:tabular-nums}
+.speaker-retro-shorts{display:flex;align-items:baseline;gap:9px;margin:18px 0 0!important;padding-top:12px;border-top:1px solid #e7edf5;color:#687995}
+.speaker-retro-shorts strong{font-size:22px;color:#6443af;font-variant-numeric:tabular-nums}
+@media(max-width:850px){.speaker-retro-summary{grid-template-columns:1fr}.speaker-retro-stat{border-right:0;border-bottom:1px solid #e2e8f1}.speaker-retro-stat:last-child{border-bottom:0}.speaker-retro-lower{grid-template-columns:1fr}}
+@media(max-width:520px){.speaker-retro-chart{gap:3px;margin-left:0;margin-right:0}.speaker-retro-month-bar>small{font-size:9px}.speaker-retro-stat{padding:18px}.speaker-retro-topic{grid-template-columns:minmax(82px,110px) minmax(50px,1fr) 24px;gap:7px}}
