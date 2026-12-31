@@ -40,7 +40,7 @@ export function validarCadastro(dados) {
   if(p.ativo!==undefined&&typeof p.ativo!=='boolean')throw new Error('Status da palestra inválido em '+p.pid);
   if(typeof p.titulo!=='string'||!p.titulo.trim()||p.titulo.length>300)throw new Error('Título inválido em '+p.pid);
   if(p.situacaoGravacao!==undefined&&!['nao-informado','gravada','nao-gravada'].includes(p.situacaoGravacao))throw new Error('Situação da gravação inválida em '+p.pid);
-  if(p.situacaoGravacao==='nao-gravada'&&(p.youtubeId||p.videoUrl||p.audio||p.duracao))throw new Error('Revise a gravação antes de adicionar vídeo, MP3 ou duração em '+p.pid);
+  if(p.situacaoGravacao==='nao-gravada'&&(p.youtubeId||p.videoUrl||p.audio))throw new Error('Revise a gravação antes de adicionar vídeo ou MP3 em '+p.pid);
   if(p.youtubeId){if(!/^[a-zA-Z0-9_-]{11}$/.test(p.youtubeId)||videos.has(p.youtubeId))throw new Error('YouTube inválido ou repetido em '+p.pid);videos.add(p.youtubeId);}
   if(p.videoUrl!==undefined){
    const video=globalThis.PqiVideo.parse(p.videoUrl);

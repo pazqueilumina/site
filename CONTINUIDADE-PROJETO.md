@@ -2087,3 +2087,10 @@ Copiar o texto abaixo em um novo chat:
 - Preenchida a duração de 50 minutos nas 10 apresentações de 2026 que estavam sem duração e tinham `situacaoGravacao: nao-gravada`.
 - IDs alterados: PAL-0086, PAL-0087, PAL-0088, PAL-0089, PAL-0091, PAL-0092, PAL-0095, PAL-0101, PAL-0108, PAL-0109.
 - Nenhum vídeo, áudio, PDF, vínculo, título, data ou situação de gravação foi alterado.
+
+
+## 31/12/2026 — Permite duração manual em apresentação não gravada
+
+- Corrigida a validação do cadastro de palestras: apresentações com situação “não gravada” podem ter duração manual, como os 50 minutos definidos para os registros sem gravação.
+- Vídeo e MP3 continuam bloqueados quando a situação é “não gravada”.
+- A correção evita que o cadastro inteiro seja rejeitado ao salvar qualquer palestra por causa de PAL-0084, PAL-0085 ou dos demais registros com duração manual e sem gravação.
