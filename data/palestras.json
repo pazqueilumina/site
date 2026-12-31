@@ -2701,7 +2701,10 @@
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:03:17",
-      "publicacoes": {"audio":"2026-12-31T20:24:54.923Z","video":"2026-12-31T20:04:49.855Z"}
+      "publicacoes": {
+        "video": "2026-12-31T20:04:49.855Z",
+        "audio": "2026-12-31T20:24:54.923Z"
+      }
     },
     {
       "pid": "PAL-0101",
@@ -3012,7 +3015,31 @@
       "statusPdf": "existente",
       "titulo": "Ano Novo, Vida Nova: O que Precisamos Transformar em Nós?",
       "youtubeId": "33ohR8OcX3w"
+    },
+    {
+      "pid": "PAL-0114",
+      "titulo": "O Verdadeiro Sentido do Natal",
+      "ativo": true,
+      "eventoId": "evt-0022",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-19",
+      "dataAproximada": false,
+      "situacaoGravacao": "nao-informado",
+      "serie": "temas",
+      "centroId": "centro-espirita-cristofilos",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0107.pdf",
+      "materialApresentacao": "possui",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "existente",
+      "youtubeId": "",
+      "publicacoes": {
+        "pdf": "2026-12-31T20:29:01.722Z"
+      }
     }
   ],
-  "maiorIdPalestra": 113
+  "maiorIdPalestra": 114
 }
