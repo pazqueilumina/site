@@ -462,3 +462,8 @@ body.speaker-retrospective #speakerCompareRow{display:none!important}
 .speaker-retro-shorts strong{font-size:22px;color:#6443af;font-variant-numeric:tabular-nums}
 @media(max-width:850px){.speaker-retro-summary{grid-template-columns:1fr}.speaker-retro-stat{border-right:0;border-bottom:1px solid #e2e8f1}.speaker-retro-stat:last-child{border-bottom:0}.speaker-retro-lower{grid-template-columns:1fr}}
 @media(max-width:520px){.speaker-retro-chart{gap:3px;margin-left:0;margin-right:0}.speaker-retro-month-bar>small{font-size:9px}.speaker-retro-stat{padding:18px}.speaker-retro-topic{grid-template-columns:minmax(82px,110px) minmax(50px,1fr) 24px;gap:7px}}
+
+
+/* In Retrospectiva, show its own composition without the annual dashboard behind it. */
+body.speaker-retrospective #dashMainContent>.speaker-kpis,
+body.speaker-retrospective #dashMainContent>.speaker-row:not(#speakerRetroSection){display:none!important}

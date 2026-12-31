@@ -599,7 +599,7 @@ function renderJourneys(){
  const longest=[...measured].sort((a,b)=>b.km-a.km)[0];
  set('journeyTotal',measured.length?kmText(totalKm):'— km');
  set('journeyCount',nf(trips.length));
- if(document.body.classList.contains('speaker-retrospective')){const box=document.querySelector('.speaker-retro-distance');if(box){box.querySelector('strong').textContent=measured.length?kmText(totalKm):'— km';box.querySelector('small').textContent=nf(measured.length)+' viagens · ida e volta';}}
+ if(document.body.classList.contains('speaker-retrospective')){const box=document.querySelector('.speaker-retro-stat.is-distance');if(box){box.querySelector('strong').textContent=measured.length?kmText(totalKm):'— km';box.querySelector('small').textContent=nf(measured.length)+' viagens · ida e volta';}}
  set('journeyAverage',measured.length?kmText(totalKm/measured.length):'— km');
  set('journeyMax',longest?kmText(longest.km):'— km');
  set('journeyMaxPlace',longest?longest.venue.nome:'Destino');
