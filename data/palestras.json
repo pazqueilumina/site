@@ -2692,18 +2692,16 @@
       "youtubeId": "0rNS9IG8b3I",
       "serie": "temas",
       "centroId": "",
-      "audio": "",
-      "audioPlataforma": "",
+      "audio": "https://audio.pazqueilumina.com.br/PAL-0100.mp3",
+      "audioPlataforma": "Cloudflare R2",
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "pendente",
+      "statusAudio": "existente",
       "statusPdf": "sem-arquivo",
       "situacaoGravacao": "gravada",
       "duracao": "01:03:17",
-      "publicacoes": {
-        "video": "2026-12-31T20:04:49.855Z"
-      }
+      "publicacoes": {"audio":"2026-12-31T20:24:54.923Z","video":"2026-12-31T20:04:49.855Z"}
     },
     {
       "pid": "PAL-0101",
