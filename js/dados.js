@@ -605,7 +605,7 @@ const DADOS = {
       "id": "evt-3b789d16-be74-4724-8b07-433dd6ac3eea",
       "data": "2027-01-26",
       "horario": "11:30",
-      "titulo": "A definir",
+      "titulo": "A Crise Climática à Luz da Fé Raciocinada",
       "local": "Centro Espírita Tarefeiros do Bem",
       "localId": "centro-espirita-tarefeiros-do-bem"
     },
