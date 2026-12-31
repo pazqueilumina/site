@@ -2983,30 +2983,31 @@
       "duracao": "00:37:48"
     },
     {
-      "pid": "PAL-0113",
-      "titulo": "Ano Novo, Vida Nova: O que Precisamos Transformar em Nós?",
+      "apresentacaoOriginal": "",
       "ativo": true,
-      "eventoId": "evt-0025",
-      "situacaoAgenda": "vinculada",
-      "plataformaOnline": "",
-      "data": "2026-12-28",
-      "dataAproximada": false,
-      "situacaoGravacao": "gravada",
-      "serie": "temas",
-      "centroId": "grupo-espirita-fabiano",
       "audio": "https://audio.pazqueilumina.com.br/PAL-0113.mp3",
       "audioPlataforma": "Cloudflare R2",
-      "pdf": "",
-      "materialApresentacao": "possui",
-      "apresentacaoOriginal": "",
-      "statusAudio": "existente",
-      "statusPdf": "sem-arquivo",
-      "youtubeId": "33ohR8OcX3w",
+      "centroId": "grupo-espirita-fabiano",
+      "data": "2026-12-28",
+      "dataAproximada": false,
       "duracao": "01:00:29",
+      "eventoId": "evt-0025",
+      "materialApresentacao": "possui",
+      "pdf": "https://pazqueilumina.com.br/pdf/ARQ-0113.pdf",
+      "pid": "PAL-0113",
+      "plataformaOnline": "",
       "publicacoes": {
         "audio": "2026-12-30T00:26:25.852Z",
+        "pdf": "2026-12-31T19:28:37.830Z",
         "video": "2026-12-30T00:23:30.936Z"
-      }
+      },
+      "serie": "temas",
+      "situacaoAgenda": "vinculada",
+      "situacaoGravacao": "gravada",
+      "statusAudio": "existente",
+      "statusPdf": "existente",
+      "titulo": "Ano Novo, Vida Nova: O que Precisamos Transformar em Nós?",
+      "youtubeId": "33ohR8OcX3w"
     }
   ],
   "maiorIdPalestra": 113
