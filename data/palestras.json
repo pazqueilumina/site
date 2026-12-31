@@ -2689,7 +2689,7 @@
       "plataformaOnline": "",
       "data": "2026-11-13",
       "dataAproximada": false,
-      "youtubeId": "",
+      "youtubeId": "0rNS9IG8b3I",
       "serie": "temas",
       "centroId": "",
       "audio": "",
@@ -2697,8 +2697,13 @@
       "pdf": "",
       "materialApresentacao": "nao-utiliza",
       "apresentacaoOriginal": "",
-      "statusAudio": "sem-fonte",
-      "statusPdf": "sem-arquivo"
+      "statusAudio": "pendente",
+      "statusPdf": "sem-arquivo",
+      "situacaoGravacao": "gravada",
+      "duracao": "01:03:17",
+      "publicacoes": {
+        "video": "2026-12-31T20:04:49.855Z"
+      }
     },
     {
       "pid": "PAL-0101",
