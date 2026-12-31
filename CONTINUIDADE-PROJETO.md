@@ -2109,3 +2109,10 @@ Copiar o texto abaixo em um novo chat:
 - PAL-0103 (O Fenômeno da Morte, 04/11/2026, 17h) já estava vinculada à Agenda evt-0007, cujo nome e endereço estavam corretos. Faltava o identificador do local tanto no evento quanto na palestra. Confirmado o cadastro existente `lar-paulo-de-tarso` em data/locais.json.
 - Preenchidos somente `localId` no evento e `centroId` no acervo. Nenhum novo local, evento ou palestra criado. Mantidos título, data, horário, duração de 50 minutos, gravação e PDF.
 - Simulação do Dashboard do Palestrante de 2026: 114 atividades, 37 com centro presencial identificado, zero atividades sem centro informado pela regra do destaque. Deploy deve ser confirmado separadamente.
+
+
+## 31/12/2026 — Regularização das pendências PAL-0114 e PAL-0115
+
+- André confirmou que PAL-0114 (O Verdadeiro Sentido do Natal) e PAL-0115 (O Cristo que precisamos descobrir) não foram gravadas; PAL-0115 não utilizou material de apresentação.
+- Definida `situacaoGravacao: nao-gravada` nos dois registros e `materialApresentacao: nao-utiliza` exclusivamente em PAL-0115. Mantidos PDF de PAL-0114, 50 minutos em ambas, vínculos e demais campos.
+- Conferência dos registros ativos: zero sem MP3/vídeo que não estejam marcados como não gravados, zero material não informado. Nenhum arquivo alterado ou excluído. Deploy deve ser confirmado separadamente.
