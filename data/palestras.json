@@ -2779,7 +2779,8 @@
       "statusPdf": "existente",
       "titulo": "O Fenômeno da Morte",
       "youtubeId": "",
-      "situacaoGravacao": "nao-gravada"
+      "situacaoGravacao": "nao-gravada",
+      "duracao": "00:50:00"
     },
     {
       "pid": "PAL-0105",
@@ -3038,8 +3039,31 @@
       "youtubeId": "",
       "publicacoes": {
         "pdf": "2026-12-31T20:29:01.722Z"
-      }
+      },
+      "duracao": "00:50:00"
+    },
+    {
+      "pid": "PAL-0115",
+      "titulo": "O Cristo que precisamos descobrir",
+      "ativo": true,
+      "eventoId": "evt-6e9557ee-e448-48f4-b63d-d70f1924d25a",
+      "situacaoAgenda": "vinculada",
+      "plataformaOnline": "",
+      "data": "2026-12-16",
+      "dataAproximada": false,
+      "situacaoGravacao": "nao-informado",
+      "serie": "temas",
+      "centroId": "lar-paulo-de-tarso",
+      "audio": "",
+      "audioPlataforma": "",
+      "pdf": "",
+      "materialApresentacao": "nao-informado",
+      "apresentacaoOriginal": "",
+      "statusAudio": "sem-fonte",
+      "statusPdf": "sem-arquivo",
+      "youtubeId": "",
+      "duracao": "00:50:00"
     }
   ],
-  "maiorIdPalestra": 114
+  "maiorIdPalestra": 115
 }

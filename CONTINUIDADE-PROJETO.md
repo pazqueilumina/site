@@ -2094,3 +2094,11 @@ Copiar o texto abaixo em um novo chat:
 - Corrigida a validação do cadastro de palestras: apresentações com situação “não gravada” podem ter duração manual, como os 50 minutos definidos para os registros sem gravação.
 - Vídeo e MP3 continuam bloqueados quando a situação é “não gravada”.
 - A correção evita que o cadastro inteiro seja rejeitado ao salvar qualquer palestra por causa de PAL-0084, PAL-0085 ou dos demais registros com duração manual e sem gravação.
+
+
+## 31/12/2026 — Completar duração das três atividades restantes de 2026
+
+- André solicitou 50 minutos para cada uma das três atividades sem duração no Dashboard do Palestrante (114 atividades, 111 registros com duração).
+- PAL-0103 (O Fenômeno da Morte, 04/11) e PAL-0114 (O Verdadeiro Sentido do Natal, 19/12) receberam `duracao: "00:50:00"`.
+- A atividade O Cristo que precisamos descobrir (16/12, Lar Paulo de Tarso) estava apenas na Agenda, evento `evt-6e9557ee-e448-48f4-b63d-d70f1924d25a`. Criado PAL-0115 com vínculo confirmado e duração de 50 minutos. Adotado o tema padrão Reflexões; gravação e material permanecem não informados, sem inventar vínculos de mídia.
+- Simulação da consolidação real: 114 atividades, 114 durações, 95h45min; nenhuma duplicação. Apenas os dois campos de duração, o novo registro e o contador de ID foram modificados no acervo. Validação isolada dos três registros aprovada; na execução local do validador completo houve a mesma rejeição de vídeo PAL-0096 antes e depois, não relacionada a esta alteração. Não foi alterado nenhum vídeo ou PDF existente. Deploy deve ser confirmado separadamente.
